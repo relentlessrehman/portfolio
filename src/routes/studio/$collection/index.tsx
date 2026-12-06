@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { collectionRegistry, isCollectionKey } from '#/content/studio/registry'
 import { readCollection, writeCollection } from '#/server/studio'
 import { collectionForms } from '#/features/studio/components/forms'
+import { seoHead } from '#/lib/seo/meta'
 import { Section } from '#/components/shared/Section'
 import { buttonVariants } from '#/components/ui/button'
 import { Button } from '#/components/ui/button'
@@ -17,16 +18,15 @@ export const Route = createFileRoute('/studio/$collection/')({
     const data = await readCollection({ data: params.collection })
     return { collection: params.collection, data }
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData
-          ? `${collectionRegistry[loaderData.collection].label} — Studio`
-          : 'Studio',
-      },
-      { name: 'robots', content: 'noindex' },
-    ],
-  }),
+  head: ({ loaderData }) =>
+    seoHead({
+      title: loaderData
+        ? `${collectionRegistry[loaderData.collection].label} - Studio`
+        : 'Studio',
+      description: 'Local development collection editor.',
+      path: loaderData ? `/studio/${loaderData.collection}` : '/studio',
+      noIndex: true,
+    }),
   component: CollectionIndex,
 })
 
@@ -108,7 +108,7 @@ function ListEditor({ collection, initial }: { collection: CollectionKey; initia
         + New {singular}
       </Link>
       {items.length === 0 ? (
-        <p className="text-body text-muted-foreground">Nothing here yet — add the first one.</p>
+        <p className="text-body text-muted-foreground">Nothing here yet - add the first one.</p>
       ) : (
         <ul className="grid gap-3">
           {items.map((item, index) => (

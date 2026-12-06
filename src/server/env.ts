@@ -47,7 +47,7 @@ export function getDashboardPassword(): string | undefined {
 
 /**
  * Private key used to seal the dashboard's session cookie (TanStack Start's
- * useSession). Must be at least 32 characters — unrelated to
+ * useSession). Must be at least 32 characters - unrelated to
  * DASHBOARD_PASSWORD, generate with e.g. `openssl rand -hex 32`.
  */
 export function getDashboardSessionSecret(): string | undefined {

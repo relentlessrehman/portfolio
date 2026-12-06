@@ -2,6 +2,9 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight, BadgeCheck } from 'lucide-react'
 import { content } from '#/content'
 import { seoHead } from '#/lib/seo/meta'
+import { webPageJsonLd } from '#/lib/seo/jsonld'
+import { JsonLd } from '#/components/shared/JsonLd'
+import { Breadcrumbs } from '#/components/shared/Breadcrumbs'
 import { Container } from '#/components/shared/Container'
 import { SectionHeader } from '#/components/shared/SectionHeader'
 import { Reveal } from '#/components/motion/Reveal'
@@ -20,6 +23,18 @@ export const Route = createFileRoute('/certifications')({
 function CertificationsPage() {
   return (
     <Container className="py-section-sm">
+      <div className="mb-8 print:hidden">
+        <Breadcrumbs
+          items={[{ name: 'Home', path: '/' }, { name: 'Certifications' }]}
+        />
+      </div>
+      <JsonLd
+        data={webPageJsonLd({
+          path: '/certifications',
+          name: 'Certifications & Credentials — Abdul Rehman',
+          description: 'Verified certifications and credentials.',
+        })}
+      />
       <SectionHeader as="h1" eyebrow="Certifications" title="Credentials" />
 
       {content.certifications.length > 0 ? (
@@ -30,9 +45,14 @@ function CertificationsPage() {
                 delay={index * 0.06}
                 className="flex h-full gap-4 rounded-md border border-border bg-surface p-6"
               >
-                <BadgeCheck className="mt-1 size-5 shrink-0 text-accent" aria-hidden />
+                <BadgeCheck
+                  className="mt-1 size-5 shrink-0 text-accent"
+                  aria-hidden
+                />
                 <div>
-                  <h2 className="text-body font-medium text-foreground">{certification.name}</h2>
+                  <h2 className="text-body font-medium text-foreground">
+                    {certification.name}
+                  </h2>
                   <p className="mt-0.5 text-small text-muted-foreground">
                     {certification.issuer}
                     {certification.year ? ` · ${certification.year}` : ''}
@@ -54,11 +74,14 @@ function CertificationsPage() {
           ))}
         </ul>
       ) : (
-        <div className="rounded-md border border-border bg-surface p-10 text-center">
+        <div className="rounded-2xl border border-border bg-[#0c101d]/75 p-10 text-center">
           <p className="text-body-lg text-muted-foreground">
-            Certifications are in progress — check back soon.
+            Certifications are in progress. Check back soon.
           </p>
-          <Link to="/skills" className="mt-3 inline-block text-body text-accent hover:underline">
+          <Link
+            to="/skills"
+            className="mt-3 inline-block text-body text-accent hover:underline"
+          >
             See my skills instead
           </Link>
         </div>

@@ -2,7 +2,11 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Mail } from 'lucide-react'
 import { content, featuredSocials } from '#/content'
 import { seoHead } from '#/lib/seo/meta'
+import { webPageJsonLd } from '#/lib/seo/jsonld'
+import { JsonLd } from '#/components/shared/JsonLd'
+import { Breadcrumbs } from '#/components/shared/Breadcrumbs'
 import { Container } from '#/components/shared/Container'
+import { SectionHeader } from '#/components/shared/SectionHeader'
 import { CopyButton } from '#/components/shared/CopyButton'
 import { buttonVariants } from '#/components/ui/button'
 import { ContactForm } from '#/features/contact/components/ContactForm'
@@ -17,7 +21,6 @@ export const Route = createFileRoute('/contact')({
   component: ContactPage,
 })
 
-/** The film ends with an invitation; the form lives here (DESIGN.md §12) */
 function ContactPage() {
   const { profile } = content
   const nonEmailSocials = featuredSocials.filter(
@@ -26,17 +29,27 @@ function ContactPage() {
 
   return (
     <Container className="py-section-sm">
-      <p className="nav-label text-subtle-foreground">Contact</p>
-      <h1 className="mt-4 max-w-[14ch] font-display text-display uppercase">
-        Let&apos;s build something worthwhile.
-      </h1>
-      <p className="mt-6 max-w-xl text-body-lg text-muted-foreground">
-        {profile.availability.label}. If you&apos;re hiring interns, building
-        something interesting, or want to talk engineering, my inbox is open. I
-        read every message.
-      </p>
+      <div className="mb-8 print:hidden">
+        <Breadcrumbs
+          items={[{ name: 'Home', path: '/' }, { name: 'Contact' }]}
+        />
+      </div>
+      <JsonLd
+        data={webPageJsonLd({
+          path: '/contact',
+          name: `Contact ${profile.name}`,
+          description: `${profile.availability.label}.`,
+          type: 'ContactPage',
+        })}
+      />
+      <SectionHeader
+        as="h1"
+        eyebrow="Contact"
+        title="Let's build something worthwhile."
+        description={`${profile.availability.label}. If you are hiring engineers who own architecture, implementation, and shipping end to end, my inbox is open.`}
+      />
 
-      <div className="mt-10 flex flex-wrap items-center gap-3">
+      <div className="mt-6 flex flex-wrap items-center gap-3">
         <a
           href={`mailto:${profile.email}`}
           className={buttonVariants({ variant: 'primary', size: 'lg' })}
@@ -54,7 +67,7 @@ function ContactPage() {
               href={link.url}
               target="_blank"
               rel="noreferrer"
-              className="nav-label text-muted-foreground hover:text-foreground"
+              className="nav-label text-muted-foreground transition-colors hover:text-accent"
             >
               {link.label} ↗
             </a>
@@ -64,7 +77,7 @@ function ContactPage() {
 
       <section
         aria-labelledby="message-title"
-        className="mt-16 max-w-xl border-t border-hairline pt-10"
+        className="mt-14 max-w-xl border-t border-hairline pt-10"
       >
         <h2
           id="message-title"

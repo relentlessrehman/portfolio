@@ -45,7 +45,7 @@ export function Pic({
   )
 }
 
-/** The Core as a still CSS render — static mode, poster, brand mark */
+/** The Core as a still CSS render - static mode, poster, brand mark */
 export function Orb({
   className,
   style,
@@ -122,7 +122,7 @@ export function Scene({
 }
 
 /**
- * Text that rises from behind a mask — the film's typographic reveal.
+ * Text that rises from behind a mask - the film's typographic reveal.
  * `by="char"` keeps letters of a word together (no mid-word breaks); `line`
  * treats the whole string as one unit. Assistive tech reads one clean string.
  */
@@ -144,7 +144,7 @@ export function Mask({
       <span className="sr-only">{text}</span>
       <span aria-hidden className="f-masktext__vis">
         {words.map((word, w) => (
-          // the space lives between word boxes — inside an inline-block it would collapse
+          // the space lives between word boxes - inside an inline-block it would collapse
           <Fragment key={w}>
             <span className="f-mask-word">
               {by === 'char' ? (

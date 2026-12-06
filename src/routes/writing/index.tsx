@@ -3,7 +3,10 @@ import { z } from 'zod'
 import { Clock } from 'lucide-react'
 import { allTags, posts } from '#/features/writing/lib/posts'
 import { seoHead } from '#/lib/seo/meta'
+import { collectionPageJsonLd } from '#/lib/seo/jsonld'
 import { cn } from '#/lib/utils'
+import { JsonLd } from '#/components/shared/JsonLd'
+import { Breadcrumbs } from '#/components/shared/Breadcrumbs'
 import { Container } from '#/components/shared/Container'
 import { SectionHeader } from '#/components/shared/SectionHeader'
 import { Reveal } from '#/components/motion/Reveal'
@@ -15,12 +18,13 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute('/writing/')({
   validateSearch: searchSchema,
-  head: () =>
+  head: ({ match }) =>
     seoHead({
       title: 'Software Engineering Blog',
       description:
-        'Software engineering articles by Abdul Rehman, NUST student and Stayza founder: React, TypeScript, offline search, and building practical products.',
+        'Software engineering articles by Abdul Rehman, NUST SEECS student and Stayza founder: React, TypeScript, offline C++ search, and product architecture.',
       path: '/writing',
+      robots: match.search.tag ? 'noindex, follow' : undefined,
     }),
   component: WritingIndex,
 })
@@ -31,16 +35,34 @@ function WritingIndex() {
 
   return (
     <Container className="py-section-sm">
+      <div className="mb-8 print:hidden">
+        <Breadcrumbs
+          items={[{ name: 'Home', path: '/' }, { name: 'Writing' }]}
+        />
+      </div>
+      <JsonLd
+        data={collectionPageJsonLd({
+          path: '/writing',
+          name: 'Software Engineering Blog — Abdul Rehman',
+          description:
+            'Technical articles and architectural notes by Abdul Rehman.',
+          items: posts.map((post) => ({
+            name: post.title,
+            url: `/writing/${post.slug}`,
+            description: post.description,
+          })),
+        })}
+      />
       <SectionHeader
         as="h1"
         eyebrow="Writing"
-        title="Notes & articles"
-        description="Things I've learned building software, written down so I actually retain them."
+        title="Engineering notes & articles"
+        description="Architectural decisions, search engine internals, and lessons written down from building real systems."
       />
 
       {allTags.length > 0 ? (
         <div className="mb-10 flex flex-wrap items-center gap-2">
-          <span className="mr-1 font-mono text-mono-sm text-subtle-foreground uppercase">
+          <span className="mr-1 font-mono text-[11px] tracking-[0.12em] text-subtle-foreground uppercase">
             Tags
           </span>
           {allTags.map((option) => {
@@ -51,10 +73,10 @@ function WritingIndex() {
                 to="/writing"
                 search={isActive ? {} : { tag: option }}
                 className={cn(
-                  'rounded-full border px-3 py-1.5 font-mono text-mono-sm transition-colors duration-(--duration-fast)',
+                  'rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors duration-(--duration-fast)',
                   isActive
                     ? 'border-accent bg-accent-muted text-accent'
-                    : 'border-border text-muted-foreground hover:border-border-strong hover:text-foreground',
+                    : 'border-border bg-[#0c101d]/60 text-muted-foreground hover:border-border-strong hover:text-foreground',
                 )}
               >
                 {option}
@@ -65,24 +87,24 @@ function WritingIndex() {
       ) : null}
 
       {filtered.length > 0 ? (
-        <ol className="space-y-5">
+        <ol className="space-y-4">
           {filtered.map((post, index) => (
             <li key={post.slug}>
               <Reveal delay={index * 0.05}>
                 <Link
                   to="/writing/$slug"
                   params={{ slug: post.slug }}
-                  className="group block rounded-md border border-border bg-surface p-6 transition-[border-color] duration-(--duration-base) hover:border-border-strong"
+                  className="group block rounded-2xl border border-border bg-[#0c101d]/75 p-6 transition-[border-color,transform] duration-(--duration-base) hover:-translate-y-0.5 hover:border-accent"
                 >
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    <h2 className="font-display text-title-2 text-foreground group-hover:text-accent">
+                    <h2 className="font-display text-title-2 font-semibold tracking-[-0.025em] text-foreground transition-colors group-hover:text-accent">
                       {post.title}
                     </h2>
                   </div>
                   <p className="mt-2 max-w-prose text-body text-muted-foreground">
                     {post.description}
                   </p>
-                  <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-subtle-foreground">
+                  <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-subtle-foreground">
                     <time dateTime={post.publishedAt}>
                       {formatDate(post.publishedAt)}
                     </time>
@@ -91,7 +113,7 @@ function WritingIndex() {
                       {post.readingStats.minutes} min read
                     </span>
                     {post.tags.length > 0 ? (
-                      <span className="font-mono">{post.tags.join(' · ')}</span>
+                      <span>{post.tags.join(' · ')}</span>
                     ) : null}
                   </p>
                 </Link>
@@ -100,7 +122,7 @@ function WritingIndex() {
           ))}
         </ol>
       ) : (
-        <div className="rounded-md border border-border bg-surface p-10 text-center">
+        <div className="rounded-2xl border border-border bg-[#0c101d]/75 p-10 text-center">
           <p className="text-body-lg text-muted-foreground">
             No posts with this tag yet.
           </p>

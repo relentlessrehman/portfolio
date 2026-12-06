@@ -12,7 +12,7 @@ let adminClient: SupabaseClient | undefined
 
 /**
  * Anonymous-role client for public writes (contact form, analytics).
- * RLS on both tables permits INSERT only — see supabase/schema.sql.
+ * RLS on both tables permits INSERT only - see supabase/schema.sql.
  */
 export function getPublicSupabaseClient(): SupabaseClient | undefined {
   if (!isSupabaseConfigured()) return undefined
@@ -29,7 +29,7 @@ export function getPublicSupabaseClient(): SupabaseClient | undefined {
 }
 
 /**
- * Service-role client that bypasses RLS — server-only, used exclusively by
+ * Service-role client that bypasses RLS - server-only, used exclusively by
  * the authenticated dashboard (Phase 9). Never import this from client code.
  */
 export function getAdminSupabaseClient(): SupabaseClient | undefined {

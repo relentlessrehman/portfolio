@@ -32,7 +32,7 @@ export function FilmBackdrop() {
 }
 
 /**
- * Fixed props layer (z 2): objects that live across scenes — the laptop
+ * Fixed props layer (z 2): objects that live across scenes - the laptop
  * (04→06), the outline morph (06), the phone (06→07). Decorative duplicates of
  * content that also exists in the semantic DOM and the case studies.
  */

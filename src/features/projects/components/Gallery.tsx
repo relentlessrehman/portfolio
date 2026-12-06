@@ -7,7 +7,7 @@ const SWIPE_THRESHOLD_PX = 48
 
 /**
  * Image grid with a native <dialog> lightbox: arrow-key navigation,
- * touch swipe, captions, and a thumbnail strip. No dependencies —
+ * touch swipe, captions, and a thumbnail strip. No dependencies -
  * the platform dialog handles focus trapping and Esc.
  */
 export function Gallery({ images, title }: { images: Array<GalleryImage>; title: string }) {

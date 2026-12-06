@@ -1,6 +1,6 @@
 {
   "short_name": "Abdul Rehman",
-  "name": "Abdul Rehman — Full Stack Developer & CS Student at NUST",
+  "name": "Abdul Rehman — Founder of Stayza · Full-Stack & Systems Engineer",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -15,6 +15,6 @@
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#050507",
-  "background_color": "#050507"
+  "theme_color": "#08090D",
+  "background_color": "#08090D"
 }

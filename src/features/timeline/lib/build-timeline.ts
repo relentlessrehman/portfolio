@@ -23,7 +23,7 @@ export interface TimelineEvent {
 /**
  * When two events land on the same title in the same year (e.g. an
  * achievement that just restates a founder experience), the lower-priority
- * one is dropped — see {@link dedupe}.
+ * one is dropped - see {@link dedupe}.
  */
 const categoryPriority: Record<TimelineCategory, number> = {
   experience: 0,
@@ -48,7 +48,7 @@ function dedupe(events: Array<TimelineEvent>): Array<TimelineEvent> {
 }
 
 /**
- * The unified timeline is 100% derived — education, experience, projects,
+ * The unified timeline is 100% derived - education, experience, projects,
  * achievements, certifications, and manual milestones merge into one
  * stream. Nothing here is hand-maintained (SPEC-REVIEW.md §4).
  */
@@ -89,7 +89,7 @@ export function buildTimeline(): Array<TimelineEvent> {
     })
   }
 
-  // Founder experiences already cover "started" for their own project — no
+  // Founder experiences already cover "started" for their own project - no
   // need to also say "Started building X" the same month.
   const founderOrgs = new Set(
     publishedExperience
@@ -98,7 +98,7 @@ export function buildTimeline(): Array<TimelineEvent> {
   )
 
   for (const project of content.projects) {
-    // Small coursework/utility projects clutter the story — keep them on
+    // Small coursework/utility projects clutter the story - keep them on
     // /projects, only surface featured ones on the timeline.
     if (project.featured && !founderOrgs.has(project.name.toLowerCase())) {
       events.push({
@@ -172,7 +172,7 @@ function periodOf(date: string): { key: string; label: string } {
 
 /**
  * Events grouped by period (month where the date has one, year otherwise),
- * newest first — drives the /timeline layout.
+ * newest first - drives the /timeline layout.
  */
 export function timelineByPeriod(): Array<{ key: string; label: string; events: Array<TimelineEvent> }> {
   const groups: Array<{ key: string; label: string; events: Array<TimelineEvent> }> = []

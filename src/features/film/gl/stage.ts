@@ -5,7 +5,7 @@
  *   Ripple  the scene-03 impact rings (analytic shader on one plane)
  *
  * Lazy-loaded after first paint (Performance §3). It only reads a plain state
- * object each frame — no React, no layout reads. Budgets and the measured GPU
+ * object each frame - no React, no layout reads. Budgets and the measured GPU
  * costs behind these choices: docs/redesign/PERFORMANCE.md §1.3.
  */
 import {
@@ -25,7 +25,7 @@ import {
 } from 'three'
 import type { FilmMode } from '../engine/mode'
 
-/** What the stage draws — written by the engine each frame, damped here */
+/** What the stage draws - written by the engine each frame, damped here */
 export interface GLState {
   /** Core centre, fractions of the layer viewport (0 = centre, y down) */
   x: number
@@ -49,7 +49,7 @@ export interface GLState {
 }
 
 export interface StageView {
-  /** Layer (small-viewport) size in CSS px — the coordinate space of GLState */
+  /** Layer (small-viewport) size in CSS px - the coordinate space of GLState */
   width: number
   height: number
 }
@@ -58,7 +58,7 @@ export interface Stage {
   readonly canvas: HTMLCanvasElement
   ready: Promise<void>
   render: (target: GLState, view: StageView, now: number, force: boolean) => boolean
-  /** Pointer position, -0.5..0.5 of the viewport (fine pointers only) — gentle parallax */
+  /** Pointer position, -0.5..0.5 of the viewport (fine pointers only) - gentle parallax */
   setPointer: (x: number, y: number) => void
   resize: () => void
   /** Steps quality down one rung; returns false when nothing is left to drop */
@@ -103,7 +103,7 @@ void main() {
  *   a caustic crescent inside the lower right (light focused through the drop)
  *   a mostly clear body with a lavender transmitted gradient, darker inner ring
  *   a whisper of dispersion at the very edge
- * No environment sampling — nothing can blow out into a hard wedge.
+ * No environment sampling - nothing can blow out into a hard wedge.
  */
 const CORE_FRAG = /* glsl */ `
 uniform float uTime; uniform float uDark; uniform float uAlpha; uniform float uEmit;

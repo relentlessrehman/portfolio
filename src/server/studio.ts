@@ -1,5 +1,5 @@
 /*
- * Studio server functions — the only place content JSON files are written.
+ * Studio server functions - the only place content JSON files are written.
  * Local-editing tool only: every handler refuses to run once the site is
  * built for production, so none of this ships as a live write endpoint.
  */
@@ -144,7 +144,7 @@ export const createPost = createServerFn({ method: 'POST' })
     const frontmatter: PostFrontmatter = {
       title,
       description:
-        'TODO — one or two sentences, shows in cards, meta tags, and RSS.',
+        'TODO - one or two sentences, shows in cards, meta tags, and RSS.',
       publishedAt: new Date().toISOString().slice(0, 10),
       tags: [],
       relatedProjects: [],

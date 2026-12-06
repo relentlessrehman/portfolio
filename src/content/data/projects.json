@@ -3,7 +3,7 @@
     "slug": "stayza",
     "name": "Stayza",
     "tagline": "Verified, commission-free student housing in Pakistan",
-    "summary": "A trusted accommodation marketplace for students: verified hostels, shared flats and private rooms with direct owner contact and zero commission. I founded it and run product, engineering, hiring and QA.",
+    "summary": "A verified student accommodation marketplace across 8 Pakistani cities and 260 campuses: verified hostels, shared flats, and private rooms with direct WhatsApp owner contact, a 14-day owner availability confirmation rule, and zero student commission.",
     "status": "production",
     "featured": true,
     "featuredOrder": 1,
@@ -17,7 +17,7 @@
       "start": "2026-04"
     },
     "publishedAt": "2026-07",
-    "updatedAt": "2026-10",
+    "updatedAt": "2026-12",
     "stages": [
       {
         "stage": "idea",
@@ -52,6 +52,7 @@
       "Tailwind CSS",
       "Supabase",
       "PostgreSQL",
+      "PostGIS",
       "Leaflet",
       "Resend",
       "Vercel"
@@ -72,21 +73,50 @@
     },
     "caseStudy": {
       "overview": [
-        "Stayza is a full stack web platform designed to simplify hostel discovery for students. As the founder and developer, I built the application from the ground up, including authentication, hostel listings, verification workflows, dashboards, deployment, and ongoing product improvements."
+        "Stayza is a full-stack student accommodation marketplace designed and operated across 8 Pakistani cities and 260 university campuses. Built from first principles by Abdul Rehman as Founder & CEO, it replaces fragmented broker-driven hostel hunting with verified listings, structured comparisons, and direct owner contact at 0% student commission.",
+        "Students can browse verified hostels, shared flats, and private rooms near their campus and connect directly with property owners via WhatsApp without intermediary fees."
       ],
       "problem": [
-        "Students searching for accommodation often rely on scattered information from social media, messaging groups, and personal recommendations. Stayza centralizes hostel information into a single platform, making it easier to discover, compare, and connect with hostel owners."
+        "Students relocating across Pakistan often rely on scattered social media posts, informal messaging groups, and unverified word-of-mouth referrals. Pricing, safety, proximity to campus, and actual room availability are frequently opaque or outdated.",
+        "General property portals are not tailored to student priorities such as walking distance to university campuses, shared accommodation options, and verified landlord identity."
+      ],
+      "architecture": [
+        "Stayza runs on a React, TypeScript, and TanStack Start application backed by Supabase, PostgreSQL, and PostGIS. Campus coordinates across 260 university locations and 8 cities power geospatial proximity queries and Leaflet map views, alongside Roman Urdu search normalization.",
+        "PostgreSQL Row-Level Security (RLS) policies isolate student, hostel owner, and admin capabilities at the database layer, while a privacy-conscious analytics pipeline tracks search and listing performance without exposing sensitive user records."
       ],
       "implementation": [
-        "Developed the frontend with React and TypeScript, integrated Supabase for authentication and backend services, designed the PostgreSQL database, implemented role based access control, and deployed the application to production using Vercel."
+        "Built and shipped stayza.pk end to end: role-based access control, owner onboarding workflows, CNIC identity checks, multi-tier property verification (Address Checked, Video Verified walkthroughs, and on-site Stayza Inspected checks), and a 14-day owner availability confirmation rule to keep vacant bed counts current.",
+        "Integrated Resend for transactional email workflows and deployed on Vercel with production monitoring, QA processes, and operational documentation for a 10-person intern team across engineering, QA, and growth."
+      ],
+      "challenges": [
+        {
+          "challenge": "Stale listings and unverified accommodation claims erode student trust quickly.",
+          "whyItMattered": "Students relocating to a new city make high-stakes housing decisions and cannot afford wasted visits or misleading photos.",
+          "solution": "Designed a three-tier verification model (CNIC & address check, time-stamped video walkthrough, and on-site inspection) paired with a 14-day owner availability confirmation rule.",
+          "outcome": "Listing credibility and bed-availability freshness are enforced directly in the platform workflow."
+        },
+        {
+          "challenge": "Supporting multi-role access and analytics securely in PostgreSQL.",
+          "whyItMattered": "Students, property owners, and internal reviewers share the same database while needing strict data isolation.",
+          "solution": "Authored explicit PostgreSQL Row-Level Security policies per role and separated public listing reads from owner and admin mutations.",
+          "outcome": "Data boundaries are enforced by the database engine regardless of client code paths."
+        }
+      ],
+      "lessons": [
+        "Marketplace trust is an engineering and operations problem together: schema rules like 14-day confirmation and verification tiers must match real-world field onboarding.",
+        "Clear relational schemas and database-enforced RLS policies scale far better than ad-hoc application-layer permission checks."
       ]
     },
     "gallery": [],
     "film": "hero",
     "metrics": [
       {
-        "label": "Commits",
-        "value": "800+"
+        "label": "Cities",
+        "value": "8"
+      },
+      {
+        "label": "Campuses",
+        "value": "260"
       },
       {
         "label": "Verification tiers",
@@ -97,6 +127,143 @@
         "value": "0%"
       }
     ]
+  },
+  {
+    "slug": "dukaanos",
+    "name": "DukaanOS",
+    "tagline": "Voice-first AI digital munshi for Pakistani micro-retailers",
+    "summary": "Voice-first AI digital munshi PWA for Pakistani micro-retailers. Manage sales, udhaar, inventory, and halal-aware financial insights through Urdu and Roman Urdu, with PakPhone phonetic matching, handwritten parchi OCR, IndexedDB offline queue, and SHA-256 hash-chained PostgreSQL ledgers.",
+    "status": "production",
+    "featured": false,
+    "film": "experiment",
+    "categories": [
+      "web-app",
+      "fintech",
+      "ai"
+    ],
+    "role": "Developer",
+    "teamSize": 1,
+    "timeline": {
+      "start": "2026-12"
+    },
+    "publishedAt": "2026-12",
+    "updatedAt": "2026-12",
+    "techStack": [
+      "TypeScript",
+      "Next.js",
+      "PostgreSQL",
+      "Supabase",
+      "Tailwind CSS"
+    ],
+    "links": {
+      "live": "https://dukaanos-xi.vercel.app",
+      "github": "https://github.com/rehmanoncloud9/dukaanos"
+    },
+    "caseStudy": {
+      "overview": [
+        "DukaanOS is a voice-first AI digital munshi progressive web application built for Pakistani micro-retailers and showcased during the GDGoC NUST x Capital Youth Expo 2026 FinTech innovation sprint.",
+        "It lets shopkeepers record sales, udhaar (credit), and inventory updates naturally in code-switched Urdu and Roman Urdu while maintaining tamper-evident financial records."
+      ],
+      "problem": [
+        "Micro-retailers in Pakistan typically track daily sales and customer credit in handwritten paper ledgers (parchis) because conventional accounting software requires English fluency, constant connectivity, and desktop data entry."
+      ],
+      "architecture": [
+        "Built with Next.js, TypeScript, Tailwind CSS, and Supabase PostgreSQL, paired with a client-side IndexedDB offline queue so transactions keep working across intermittent shop connectivity.",
+        "Every financial entry links into a SHA-256 hash-chained PostgreSQL ledger for verifiable auditability."
+      ],
+      "implementation": [
+        "Implemented code-switched Urdu and Roman Urdu voice/text capture, PakPhone phonetic contact matching for local customer names, handwritten parchi OCR ingestion, halal-aware financial summaries, and offline-to-cloud synchronization."
+      ],
+      "lessons": [
+        "Designing software for micro-retailers requires offline resilience and Roman Urdu / phonetic tolerance as core architectural constraints, not afterthoughts."
+      ]
+    },
+    "gallery": []
+  },
+  {
+    "slug": "password-security-lab",
+    "name": "Password Security Analyzer",
+    "tagline": "Privacy-first password security assessment and 3D learning platform",
+    "summary": "Privacy-first password security assessment and 3D learning platform featuring pattern-aware analysis, policy evaluation, secure hashing experiments, and controlled offline attack simulations. Built with React 19, Three.js, and Web Crypto.",
+    "status": "production",
+    "featured": false,
+    "film": "experiment",
+    "categories": [
+      "web-app",
+      "security"
+    ],
+    "role": "Solo developer",
+    "teamSize": 1,
+    "timeline": {
+      "start": "2026-12"
+    },
+    "publishedAt": "2026-12",
+    "updatedAt": "2026-12",
+    "techStack": [
+      "React",
+      "Three.js",
+      "Web Crypto"
+    ],
+    "links": {
+      "github": "https://github.com/rehmanoncloud9/password-security-lab"
+    },
+    "caseStudy": {
+      "overview": [
+        "Password Security Analyzer is a browser-local privacy-first security assessment and 3D learning platform built with React 19, Three.js, and the Web Crypto API."
+      ],
+      "problem": [
+        "Conventional password meters reduce security to naive character-count or entropy heuristics, hiding why predictable patterns crack quickly and how salting and slow key derivation protect stored credentials."
+      ],
+      "architecture": [
+        "All password analysis, hashing experiments, and simulated offline cracking demonstrations run strictly client-side in the browser using Web Crypto primitives with zero network transmission."
+      ],
+      "implementation": [
+        "Coupled pattern-aware policy evaluation and hashing/KDF demonstrations with an interactive Three.js 3D lattice visualization in React 19."
+      ],
+      "lessons": [
+        "Interactive visual simulations paired with client-side Web Crypto execution let learners inspect cryptographic tradeoffs safely without transmitting sensitive input."
+      ]
+    },
+    "gallery": []
+  },
+  {
+    "slug": "limittrack",
+    "name": "LimitTrack",
+    "tagline": "Rate-limit reset tracker for AI coding tool accounts",
+    "summary": "Track reset times for rate-limited AI coding tool accounts (Antigravity, Codex, Claude Code) across multiple emails with live countdowns, one-click logging, and native desktop notifications under MIT license.",
+    "status": "maintained",
+    "featured": false,
+    "film": "experiment",
+    "categories": [
+      "desktop-app",
+      "tooling"
+    ],
+    "role": "Solo developer",
+    "teamSize": 1,
+    "timeline": {
+      "start": "2026-11"
+    },
+    "publishedAt": "2026-11",
+    "updatedAt": "2026-11",
+    "techStack": [
+      "TypeScript",
+      "React"
+    ],
+    "links": {
+      "github": "https://github.com/rehmanoncloud9/limittrack"
+    },
+    "caseStudy": {
+      "overview": [
+        "LimitTrack is an open-source desktop utility under the MIT license that tracks usage quota and rate-limit reset cycles for AI coding tool accounts (such as Antigravity, Codex, and Claude Code) across multiple email profiles."
+      ],
+      "problem": [
+        "Developers switching between multiple AI coding assistants and accounts frequently lose track of when rolling usage windows reset, interrupting deep engineering sessions."
+      ],
+      "implementation": [
+        "Built in TypeScript and React with live per-account countdown rings, one-click usage logging, and native desktop notifications across Windows, macOS, and Linux."
+      ]
+    },
+    "gallery": []
   },
   {
     "slug": "campusflow",
@@ -142,6 +309,7 @@
       "TypeScript",
       "React Native",
       "Expo",
+      "Kotlin",
       "SQLite",
       "Supabase"
     ],
@@ -164,14 +332,22 @@
     ],
     "caseStudy": {
       "overview": [
-        "CampusFlow answers one question a timetable never does: \"What am I supposed to do right now, and where do I go next?\" The core interaction is Open, Glance, Know, Go."
+        "CampusFlow is an offline-first Android schedule assistant built with React Native, Expo, TypeScript, SQLite, and native Kotlin widgets, shipped as CampusFlow by Stayza.",
+        "It answers one question a static timetable never does: \"What is happening right now, and where do I go next?\" The core interaction is Open, Glance, Know, Go."
       ],
       "problem": [
-        "Timetables are static grids. A student at 10:56 AM does not need the whole week; they need the next class, the room, and how long until they should leave. Calendar apps get part of the way there but cannot represent free periods, room-to-room transitions or one-off exceptions without clutter."
+        "University timetables are static grids. A student checking their phone between lectures does not want to scan a full week—they need the current class, the next room, transition walking time, and accurate handling of cancelled lectures, lab swaps, and makeup sessions."
+      ],
+      "architecture": [
+        "Guest-first local SQLite storage keeps the schedule engine 100% functional offline with optional Supabase cloud synchronization across devices.",
+        "A deterministic TypeScript schedule engine derives NOW/NEXT states, free periods, exception overrides, and countdowns directly from the system clock, bridged to native Kotlin 4x2 Medium and Small Android home-screen widgets."
       ],
       "implementation": [
-        "Built with Expo and React Native in TypeScript. Schedules live in local SQLite so the app works fully offline, with optional Supabase sync. A schedule engine derives NOW/NEXT states and countdowns from the clock instead of storing them, and a native Android widget shows the next class on the home screen.",
-        "Getting a timetable in is the usual churn point, so CampusFlow ships an LLM-assisted import: run the provided prompt against a photo of your timetable in any chat app and paste the JSON back."
+        "Planned via formal PRD v2.2 and TRD v1.1 specifications before implementation, and verified with 17 test suites and 156 passing automated tests covering schedule state transitions and edge cases.",
+        "Includes an LLM-assisted timetable import workflow: students run a structured prompt against a photo of their university timetable and paste the resulting conflict-checked JSON directly into the app."
+      ],
+      "lessons": [
+        "Writing the state-transition test suite alongside the PRD/TRD caught midnight wraparound, overlapping lab swaps, and exception-precedence edge cases before Android packaging."
       ]
     },
     "gallery": []
@@ -222,17 +398,52 @@
     ],
     "caseStudy": {
       "overview": [
-        "Madad (مدد, \"help\") is a local-first study search engine. It is deliberately not a chatbot: the contribution is the search and retrieval system. An optional Ask Mode over a local LLM is a thin demonstration layer on top."
+        "Madad (مدد, \"help\") is a local-first hybrid study search engine built for university students. It indexes an entire semester of lecture slides, PDFs, Word documents, and scanned notes—roughly 39,000 chunks across 11 courses—and returns ranked answers in milliseconds without uploading private files to external cloud services.",
+        "Developed as the joint semester project for CS250 (Data Structures) and CS272 (Artificial Intelligence) at NUST SEECS, the core engineering contribution is the search and retrieval system rather than a wrapper chatbot."
       ],
       "problem": [
-        "Students collect hundreds of course files a semester across LMS downloads, chat groups and folders. Before an exam, finding the one slide that explains a concept, or every past question on a topic, takes hours."
+        "Students accumulate hundreds of course documents across LMS downloads, messaging groups, and nested folders. Before exams, locating the exact slide explaining a concept like third normal form or finding every related lecture across courses is slow and error-prone."
       ],
       "architecture": [
-        "Two independently testable halves joined by a frozen, versioned file contract (CRC32-checked). The Python Brain handles ingestion, parsing, OCR, chunking, TF-IDF and embeddings, topic classifiers and evaluation. It never searches.",
-        "The C++ Engine never embeds or trains. It builds every index from scratch: an FNV-1a hash table with chaining, an inverted index with BM25, KD-tree, LSH and HNSW for vectors, a trie for autocomplete, an AVL tree, a binary heap for top-K, and a concept graph with BFS, DFS and Dijkstra learning paths."
+        "Two independently testable halves joined by a frozen, CRC32-verified versioned file contract: the Python Brain handles document ingestion, parsing, OCR, chunking, TF-IDF and semantic embeddings, topic classification, and evaluation (369 Brain tests). It never executes search queries.",
+        "The C++ Engine never embeds or trains. It builds every core data structure from scratch: an FNV-1a hash table with chaining, an inverted index with BM25 ranking, KD-tree, LSH, and HNSW for vector retrieval, a trie for prefix autocomplete, an AVL tree, a binary heap for top-K selection, and a concept graph with BFS, DFS, and Dijkstra learning paths (11,221 engine self-checks)."
       ],
       "implementation": [
-        "Hybrid search fuses BM25 and semantic results. Budgets: keyword search under 50 ms and semantic under 100 ms at 10,000 chunks, autocomplete under 10 ms. Built as the joint semester project for CS250 (Data Structures) and CS272 (Artificial Intelligence)."
+        "Hybrid retrieval fuses lexical BM25 scores with semantic vector similarity so queries succeed whether a student remembers exact terminology or only the underlying concept.",
+        "Designed around strict local latency budgets at 10,000 chunks: keyword search under 50 ms, semantic search under 100 ms, and prefix autocomplete under 10 ms."
+      ],
+      "tradeoffs": [
+        {
+          "decision": "Splitting Python ingestion from a custom C++ search engine via a binary file contract",
+          "options": [
+            {
+              "name": "Frozen CRC32 binary contract + custom C++ engine",
+              "pros": [
+                "Python ecosystem handles messy PDF/OCR/embedding ingestion cleanly",
+                "C++ delivers predictable low-latency retrieval and explicit memory control",
+                "Both halves can be tested and benchmarked independently"
+              ],
+              "cons": [
+                "Requires strict schema versioning across both codebases"
+              ],
+              "chosen": true
+            },
+            {
+              "name": "Pure Python search or hosted vector database",
+              "pros": [
+                "Faster initial prototyping"
+              ],
+              "cons": [
+                "Higher runtime latency or requires network access and external data upload"
+              ],
+              "chosen": false
+            }
+          ],
+          "reason": "Separating offline ingestion from real-time retrieval preserves Python's document-processing strengths while keeping query latency fast and completely offline."
+        }
+      ],
+      "lessons": [
+        "Enforcing a versioned, checksummed file contract between ingestion and retrieval turns a complex hybrid search pipeline into two clean, independently verifiable systems."
       ]
     },
     "links": {
@@ -310,7 +521,9 @@
       "Folder Classification",
       "Python Automation"
     ],
-    "links": {},
+    "links": {
+      "github": "https://github.com/rehmanoncloud9/course-file-organizer"
+    },
     "caseStudy": {
       "overview": [
         "A lightweight Python utility that automatically organizes academic files into a structured directory hierarchy."
@@ -447,7 +660,7 @@
       { "label": "License", "value": "MIT" }
     ],
     "seo": {
-      "title": "SnapType — Free Windows Text Expander",
+      "title": "SnapType: Free Windows Text Expander",
       "description": "SnapType is a free, open-source Windows text expander built by Abdul Rehman. Expand shortcuts across apps with local snippets, per-app rules and instant undo.",
       "keywords": [
         "SnapType",
@@ -527,5 +740,74 @@
     },
     "gallery": [],
     "film": "none"
+  },
+  {
+    "slug": "fractal-lab",
+    "name": "Fractal Lab",
+    "tagline": "Audio-reactive generative fractal visualizer",
+    "summary": "Audio-reactive generative fractal visualizer exploring real-time mathematical rendering and interactive parameter modulation in the browser.",
+    "status": "maintained",
+    "featured": false,
+    "film": "experiment",
+    "categories": [
+      "web-app",
+      "graphics"
+    ],
+    "role": "Solo developer",
+    "teamSize": 1,
+    "timeline": {
+      "start": "2026-09"
+    },
+    "publishedAt": "2026-09",
+    "updatedAt": "2026-09",
+    "techStack": [
+      "JavaScript"
+    ],
+    "links": {
+      "github": "https://github.com/rehmanoncloud9/fractal-lab-design"
+    },
+    "caseStudy": {
+      "overview": [
+        "Fractal Lab is an audio-reactive generative fractal visualizer built to explore responsive mathematical shaders and frequency-driven geometry."
+      ],
+      "implementation": [
+        "Couples real-time audio spectrum analysis with generative fractal parameter sweeps at interactive frame rates."
+      ]
+    },
+    "gallery": []
+  },
+  {
+    "slug": "carrent",
+    "name": "CarRent",
+    "tagline": "Dual-mode desktop application for car rental operations",
+    "summary": "Dual-mode desktop application for car rental operations management built with Qt and C++, handling fleet tracking, bookings, and role-based workflows.",
+    "status": "archived",
+    "featured": false,
+    "film": "experiment",
+    "categories": [
+      "desktop-app"
+    ],
+    "role": "Developer",
+    "teamSize": 1,
+    "timeline": {
+      "start": "2025-12"
+    },
+    "publishedAt": "2025-12",
+    "updatedAt": "2025-12",
+    "techStack": [
+      "C++"
+    ],
+    "links": {
+      "github": "https://github.com/rehmanoncloud9/CarRent"
+    },
+    "caseStudy": {
+      "overview": [
+        "CarRent is a dual-mode desktop operations manager built in Qt and C++ for vehicle fleet availability, rentals, and billing."
+      ],
+      "implementation": [
+        "Implemented separate customer and operator views with structured state management in C++ and Qt."
+      ]
+    },
+    "gallery": []
   }
 ]

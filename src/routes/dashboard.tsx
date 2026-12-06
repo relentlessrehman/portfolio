@@ -7,15 +7,20 @@ import {
   getDashboardData,
   getDashboardSecurityQuestions,
 } from '#/server/dashboard'
+import { seoHead } from '#/lib/seo/meta'
 import { Container } from '#/components/shared/Container'
 import { Button, buttonVariants } from '#/components/ui/button'
 import type { DashboardData } from '#/server/dashboard'
 import type { FormEvent } from 'react'
 
 export const Route = createFileRoute('/dashboard')({
-  head: () => ({
-    meta: [{ title: 'Dashboard — Abdul Rehman' }, { name: 'robots', content: 'noindex' }],
-  }),
+  head: () =>
+    seoHead({
+      title: 'Dashboard',
+      description: 'Private analytics and message dashboard.',
+      path: '/dashboard',
+      noIndex: true,
+    }),
   component: DashboardPage,
 })
 
@@ -26,9 +31,10 @@ function DashboardPage() {
   const [password, setPassword] = useState('')
   const [answer1, setAnswer1] = useState('')
   const [answer2, setAnswer2] = useState('')
-  const [questions, setQuestions] = useState<{ question1: string; question2: string } | null>(
-    null,
-  )
+  const [questions, setQuestions] = useState<{
+    question1: string
+    question2: string
+  } | null>(null)
   const [data, setData] = useState<DashboardData | null>(null)
   const fetchData = useServerFn(getDashboardData)
   const fetchQuestions = useServerFn(getDashboardSecurityQuestions)
@@ -81,8 +87,12 @@ function DashboardPage() {
   if (phase === 'unavailable') {
     return (
       <Container className="py-section-sm">
-        <h1 className="text-title-1 font-semibold text-foreground">Dashboard unavailable</h1>
-        <p className="mt-3 text-body text-muted-foreground">This page isn't set up yet.</p>
+        <h1 className="text-title-1 font-semibold text-foreground">
+          Dashboard unavailable
+        </h1>
+        <p className="mt-3 text-body text-muted-foreground">
+          This page isn't set up yet.
+        </p>
       </Container>
     )
   }
@@ -98,7 +108,9 @@ function DashboardPage() {
   if (phase === 'signed-out' || phase === 'unauthorized') {
     return (
       <Container className="py-section-sm">
-        <h1 className="text-title-1 font-semibold text-foreground">Dashboard sign-in</h1>
+        <h1 className="text-title-1 font-semibold text-foreground">
+          Dashboard sign-in
+        </h1>
         {phase === 'unauthorized' ? (
           <p className="mt-3 text-body text-danger">
             Wrong password or answer. All three must be correct.
@@ -116,7 +128,9 @@ function DashboardPage() {
           {questions ? (
             <>
               <label className="grid gap-1.5">
-                <span className="text-small text-muted-foreground">{questions.question1}</span>
+                <span className="text-small text-muted-foreground">
+                  {questions.question1}
+                </span>
                 <input
                   type="text"
                   required
@@ -126,7 +140,9 @@ function DashboardPage() {
                 />
               </label>
               <label className="grid gap-1.5">
-                <span className="text-small text-muted-foreground">{questions.question2}</span>
+                <span className="text-small text-muted-foreground">
+                  {questions.question2}
+                </span>
                 <input
                   type="text"
                   required
@@ -148,14 +164,24 @@ function DashboardPage() {
   return (
     <Container className="py-section-sm">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-title-1 font-semibold text-foreground">Dashboard</h1>
+        <h1 className="text-title-1 font-semibold text-foreground">
+          Dashboard
+        </h1>
         <div className="flex items-center gap-2">
           {import.meta.env.DEV ? (
-            <Link to="/studio" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+            <Link
+              to="/studio"
+              className={buttonVariants({ variant: 'secondary', size: 'sm' })}
+            >
               Open Studio
             </Link>
           ) : null}
-          <Button type="button" variant="ghost" size="sm" onClick={handleSignOut}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={handleSignOut}
+          >
             Sign out
           </Button>
         </div>
@@ -163,10 +189,15 @@ function DashboardPage() {
 
       <section className="mt-10">
         <h2 className="text-title-3 font-semibold text-foreground">
-          Page views <span className="text-muted-foreground">({data!.totalViews} logged)</span>
+          Page views{' '}
+          <span className="text-muted-foreground">
+            ({data!.totalViews} logged)
+          </span>
         </h2>
         {data!.topPages.length === 0 ? (
-          <p className="mt-3 text-body text-muted-foreground">No page views logged yet.</p>
+          <p className="mt-3 text-body text-muted-foreground">
+            No page views logged yet.
+          </p>
         ) : (
           <ul className="mt-4 grid gap-1.5">
             {data!.topPages.map((page) => (
@@ -174,8 +205,12 @@ function DashboardPage() {
                 key={page.path}
                 className="flex items-center justify-between gap-4 rounded-md border border-border bg-surface px-4 py-2.5"
               >
-                <span className="font-mono text-mono-sm text-foreground">{page.path}</span>
-                <span className="text-small text-muted-foreground">{page.views}</span>
+                <span className="font-mono text-mono-sm text-foreground">
+                  {page.path}
+                </span>
+                <span className="text-small text-muted-foreground">
+                  {page.views}
+                </span>
               </li>
             ))}
           </ul>
@@ -183,17 +218,27 @@ function DashboardPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-title-3 font-semibold text-foreground">Contact messages</h2>
+        <h2 className="text-title-3 font-semibold text-foreground">
+          Contact messages
+        </h2>
         {data!.contactMessages.length === 0 ? (
-          <p className="mt-3 text-body text-muted-foreground">No messages yet.</p>
+          <p className="mt-3 text-body text-muted-foreground">
+            No messages yet.
+          </p>
         ) : (
           <ul className="mt-4 grid gap-3">
             {data!.contactMessages.map((message) => (
-              <li key={message.id} className="rounded-md border border-border bg-surface p-4">
+              <li
+                key={message.id}
+                className="rounded-md border border-border bg-surface p-4"
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="text-body font-medium text-foreground">
                     {message.name}{' '}
-                    <a href={`mailto:${message.email}`} className="text-accent hover:underline">
+                    <a
+                      href={`mailto:${message.email}`}
+                      className="text-accent hover:underline"
+                    >
                       {message.email}
                     </a>
                   </p>
@@ -201,7 +246,9 @@ function DashboardPage() {
                     {new Date(message.created_at).toLocaleString()}
                   </time>
                 </div>
-                <p className="mt-2 text-small text-muted-foreground">{message.message}</p>
+                <p className="mt-2 text-small text-muted-foreground">
+                  {message.message}
+                </p>
               </li>
             ))}
           </ul>

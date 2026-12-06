@@ -1,8 +1,14 @@
 [
   {
+    "date": "2026-12-05",
+    "title": "Portfolio v3 architecture & site-wide redesign",
+    "description": "Unified all pages under the Orbital Void v3 design system with hardware-adaptive Three.js WebGL scenes, smart step-stop scroll braking, rubber-band overscroll physics, and updated Nov-Dec 2026 builds (DukaanOS, Password Security Analyzer, LimitTrack).",
+    "tag": "changed"
+  },
+  {
     "date": "2026-07-05",
     "title": "Evidence pages and mobile navigation",
-    "description": "About, experience, education, skills, achievements, timeline, uses, now, and changelog pages. New mobile bottom navigation and redesigned hero.",
+    "description": "About, experience, education, skills, achievements, timeline, uses, now, and changelog pages. Added mobile navigation and project case study pages.",
     "tag": "added"
   },
   {

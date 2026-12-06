@@ -10,13 +10,13 @@ export interface SearchEntry {
   title: string
   subtitle?: string
   href: string
-  /** Extra fuzzy-matchable text (tags, tech stack, category) — not shown, just searched */
+  /** Extra fuzzy-matchable text (tags, tech stack, category) - not shown, just searched */
   keywords: Array<string>
 }
 
 /**
  * The palette's page list reuses footerGroups, which already hides pages
- * with no content (SPEC-REVIEW.md §3) — one gating rule, not two.
+ * with no content (SPEC-REVIEW.md §3) - one gating rule, not two.
  */
 function pageEntries(): Array<SearchEntry> {
   const fromFooter = footerGroups

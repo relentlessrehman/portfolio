@@ -12,7 +12,7 @@ interface CredentialItem {
 }
 
 /**
- * Scannable fact cards, not abstract counters — every value here is a real
+ * Scannable fact cards, not abstract counters - every value here is a real
  * credential a recruiter can verify, pulled straight from content data.
  */
 export function Credentials() {

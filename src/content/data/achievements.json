@@ -1,5 +1,11 @@
 [
   {
+    "id": "gdgoc-capital-youth-expo",
+    "title": "GDGoC NUST x Capital Youth Expo 2026",
+    "description": "FinTech track innovation sprint with DukaanOS",
+    "year": 2026
+  },
+  {
     "id": "stayza-founder",
     "title": "Founded Stayza",
     "description": "Founded and launched Stayza, a student hostel discovery platform, taking it from concept to a production-ready platform with a custom domain.",
@@ -13,7 +19,8 @@
   },
   {
     "id": "pieas-nstc",
-    "title": "Ranked Among the Top 55 in the PIEAS National Science Talent Contest"
+    "title": "Ranked Among the Top 55 in the PIEAS National Science Talent Contest",
+    "description": "99.32 percentile in PIEAS entry test"
   },
   {
     "id": "stem-uaf",

@@ -323,7 +323,7 @@ behind the subject's shoulder.
 | Sep 2025 | Joins BS Computer Science, SEECS, NUST |
 | Apr 2026 | Founds Stayza (now in production) |
 | May 2026 | Raabta AI, Google Antigravity National Hackathon |
-| Jul 2026 | Madad · Web Development Intern, MarketBrainsCo |
+| Jul 2026 | Madad (CS250 + CS272) |
 | Aug 2026 | LimitTrack released |
 | Sep 2026 | CampusFlow v1.0 for Android, by Stayza |
 | Next | More to come |

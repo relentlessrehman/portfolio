@@ -1,5 +1,5 @@
 /*
- * Film runtime — lazy chunk loaded after hydration (Performance §3).
+ * Film runtime - lazy chunk loaded after hydration (Performance §3).
  *
  *   wheel / touch ─► scroll-control (speed cap, stops) ─► Lenis ─► scrollY
  *   scrollY ─► filmTime() ─► tl.time(T)  (DOM choreography + Core state)
@@ -7,7 +7,7 @@
  *
  * One RAF (gsap.ticker). No React state on scroll. The first frame is pure
  * CSS, so building the timeline waits for idle time or the first sign of
- * intent — it never competes with first paint. dispose() undoes everything.
+ * intent - it never competes with first paint. dispose() undoes everything.
  */
 import gsap from 'gsap'
 import Lenis from 'lenis'
@@ -354,7 +354,7 @@ frame avg ${avg.toFixed(1)}ms  p95 ${p95.toFixed(1)}ms  (${sorted.length})`
 
   /* ── Boot ────────────────────────────────────────────────────── */
   // The timeline is built once, after the display font (its metrics decide every
-  // measured anchor) and after the browser goes idle — or immediately on intent.
+  // measured anchor) and after the browser goes idle - or immediately on intent.
   let fontsLoaded = document.fonts.status === 'loaded'
   void Promise.race([
     document.fonts.ready,

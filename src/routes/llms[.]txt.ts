@@ -2,22 +2,45 @@ import { createFileRoute } from '@tanstack/react-router'
 import { content } from '#/content'
 import { posts } from '#/features/writing/lib/posts'
 
-/** Optional navigation aid for readers and tools; not a search ranking signal. */
+/** Optional tool-friendly navigation index; not a search ranking signal. */
 export function buildLlmsText() {
-  const { profile, seo } = content
+  const { profile, seo, education, socials } = content
   const link = (path: string) => new URL(path, seo.url).href
+  const nust = education.find((e) => e.id === 'nust-bscs')
+  const externalProfiles = socials
+    .filter((s) => s.platform !== 'email')
+    .map((s) => `- [${s.label}](${s.url}): ${s.handle ?? s.url}`)
+
   return [
     `# ${profile.name}`,
     '',
     `> ${profile.shortBio}`,
     '',
-    `Location: ${profile.location}.`,
-    'This is Abdul Rehman’s personal portfolio and software engineering blog. Project status and implementation details are documented in each case study.',
+    `- Role: ${profile.role}`,
+    `- Location: ${profile.location}`,
+    ...(nust
+      ? [
+          `- Education: ${nust.degree}, ${nust.institution}${nust.school ? ` (${nust.school})` : ''}, expected ${nust.period.end}`,
+        ]
+      : []),
+    `- Core domains: ${profile.interests.join(', ')}`,
     '',
-    '## Profile',
-    `- [About the author](${link('/about')}): Background, interests, and current focus.`,
-    `- [Contact](${link('/contact')}): Internships and collaborations.`,
-    `- [Skills](${link('/skills')}): Technologies and engineering interests.`,
+    'This is the canonical personal portfolio and software engineering blog of Abdul Rehman.',
+    'Every claim, project status, and technical specification is documented in its case study.',
+    '',
+    '## Profile & navigation',
+    `- [Home](${link('/')}): Portfolio overview, selected work, and background.`,
+    `- [All Projects](${link('/projects')}): Filterable engineering case studies.`,
+    `- [About](${link('/about')}): Background, capabilities, engineering principles, and interests.`,
+    `- [Experience](${link('/experience')}): Founder and engineering leadership roles.`,
+    `- [Education](${link('/education')}): Academic background at NUST SEECS.`,
+    `- [Skills](${link('/skills')}): Technologies backed by shipped project evidence.`,
+    `- [Achievements](${link('/achievements')}): Competition results and milestones.`,
+    `- [Timeline](${link('/timeline')}): Chronological stream of milestones and releases.`,
+    `- [Résumé](${link('/resume')}): PDF and print-ready web résumé.`,
+    `- [Now](${link('/now')}): Current engineering focus.`,
+    `- [Uses](${link('/uses')}): Tools and production stack.`,
+    `- [Contact](${link('/contact')}): Internships and engineering collaborations.`,
     '',
     '## Project case studies',
     ...content.projects.map(
@@ -30,6 +53,9 @@ export function buildLlmsText() {
       (post) =>
         `- [${post.title}](${link(`/writing/${post.slug}`)}): ${post.description}`,
     ),
+    '',
+    '## Verified external profiles',
+    ...externalProfiles,
     '',
     '## Feeds and discovery',
     `- [All articles](${link('/writing')})`,

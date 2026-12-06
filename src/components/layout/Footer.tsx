@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import { content, featuredSocials } from '#/content'
 import { footerGroups } from '#/config/nav'
+import { BrandMark } from '#/components/shared/BrandMark'
 import { MotionToggle } from './MotionToggle'
 
-/** End credits (STORYBOARD 14): every page, the people-facing links, the colophon */
 export function Footer() {
   const year = new Date().getFullYear()
 
@@ -11,9 +11,12 @@ export function Footer() {
     <footer className="credits print:hidden">
       <div className="credits__inner">
         <div className="credits__lead">
-          <p className="credits__name">{content.profile.name}</p>
-          <p className="nav-label text-subtle-foreground">
-            Software engineer · Product builder · Founder
+          <div className="flex items-center gap-2.5">
+            <BrandMark size={22} className="text-[#E9EAF0]" />
+            <p className="credits__name">Abdul Rehman</p>
+          </div>
+          <p className="text-small text-subtle-foreground">
+            Stayza · Islamabad
           </p>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             {featuredSocials.map((link) => (
@@ -22,9 +25,9 @@ export function Footer() {
                   href={link.url}
                   target={link.platform === 'email' ? undefined : '_blank'}
                   rel="noreferrer"
-                  className="nav-label text-muted-foreground hover:text-foreground"
+                  className="nav-label text-muted-foreground transition-colors hover:text-accent"
                 >
-                  {link.label}
+                  {link.label} ↗
                 </a>
               </li>
             ))}
@@ -44,14 +47,14 @@ export function Footer() {
                       {item.href.startsWith('/') && !item.href.includes('.') ? (
                         <Link
                           to={item.href}
-                          className="text-small text-muted-foreground hover:text-foreground"
+                          className="text-small text-muted-foreground transition-colors hover:text-accent"
                         >
                           {item.label}
                         </Link>
                       ) : (
                         <a
                           href={item.href}
-                          className="text-small text-muted-foreground hover:text-foreground"
+                          className="text-small text-muted-foreground transition-colors hover:text-accent"
                         >
                           {item.label}
                         </a>
@@ -67,8 +70,7 @@ export function Footer() {
 
       <div className="credits__base">
         <p className="text-small text-subtle-foreground">
-          © {year} {content.profile.name}. Built with TanStack Start, three.js
-          and GSAP. Set in Geist.
+          © {year} {content.profile.name}.
         </p>
         <MotionToggle className="text-subtle-foreground hover:text-foreground" />
       </div>

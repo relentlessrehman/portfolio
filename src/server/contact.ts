@@ -20,7 +20,7 @@ export const submitContactMessage = createServerFn({ method: 'POST' })
       }
     }
 
-    // Honeypot tripped — pretend success so the bot doesn't learn anything.
+    // Honeypot tripped - pretend success so the bot doesn't learn anything.
     if (parsed.data.company) return { ok: true }
 
     if (!isSupabaseConfigured()) {

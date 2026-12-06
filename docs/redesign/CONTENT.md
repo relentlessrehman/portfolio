@@ -30,8 +30,7 @@ the first-commit dates of the repo, used as start dates unless Abdul corrects th
 - **Name:** Abdul Rehman · **Positioning:** Software Engineer · Product Builder · Founder
 - **Education:** BS Computer Science, SEECS, NUST, Sep 2025 → 2029 (expected). FSc
   Pre-Engineering, Punjab College (2023–2025). Matriculation (2023).
-- **Experience:** Founder & CEO, Stayza (Apr 2026 →). Web Development Intern,
-  MarketBrainsCo (Jul 2026 →).
+- **Experience:** Founder & CEO, Stayza (Apr 2026 →).
 - **Achievements:** Top 55, PIEAS National Science Talent Contest · Winner, STEM
   Competition, UAF · Quaid-e-Azam Scout · Punjab Boy Scout · Google Antigravity
   National Hackathon participant (Raabta AI).
@@ -153,7 +152,7 @@ home and search). Remove or hide it before the portfolio links there prominently
 | Sep 2025 | BS Computer Science, SEECS, NUST |
 | Apr 2026 | Founds **Stayza** |
 | May 2026 | **Raabta AI**, Google Antigravity National Hackathon |
-| Jul 2026 | **Madad** (CS250 + CS272) · Web Development Intern, MarketBrainsCo |
+| Jul 2026 | **Madad** (CS250 + CS272) |
 | Aug 2026 | **LimitTrack** released |
 | Sep 2026 | **CampusFlow** v1.0 for Android, by Stayza |
 | Next | More to come |

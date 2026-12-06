@@ -21,7 +21,7 @@ export function CopyButton({ value, label }: CopyButtonProps) {
       window.clearTimeout(timeoutRef.current)
       timeoutRef.current = window.setTimeout(() => setCopied(false), 2000)
     } catch {
-      // Clipboard unavailable (permissions/insecure context) — leave the
+      // Clipboard unavailable (permissions/insecure context) - leave the
       // value visible next to the button as the fallback.
     }
   }

@@ -27,7 +27,7 @@ export const usesCategorySchema = z.object({
 })
 
 export const nowSchema = z.object({
-  /** "YYYY-MM-DD" — shown as "Last updated" on /now */
+  /** "YYYY-MM-DD" - shown as "Last updated" on /now */
   updatedAt: dateString,
   /** Optional free-form paragraph above the derived focus list */
   note: z.string().optional(),

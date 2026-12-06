@@ -4,14 +4,14 @@ import { cn } from '#/lib/utils'
 
 interface SkillIconCardProps {
   name: string
-  /** `learning` renders with a dashed border — under study, not claimed */
+  /** `learning` renders with a dashed border - under study, not claimed */
   variant?: 'default' | 'learning'
   /** `sm` fits inline tech-stack lists (project cards, experience); `md` (default) is for dedicated skill grids */
   size?: 'sm' | 'md'
   className?: string
 }
 
-/** Icon-forward skill card: mark on top, name below — built for fast scanning. */
+/** Icon-forward skill card: mark on top, name below - built for fast scanning. */
 export function SkillIconCard({ name, variant = 'default', size = 'md', className }: SkillIconCardProps) {
   const entry = getTechIcon(name)
   const Icon = entry?.icon ?? Code2

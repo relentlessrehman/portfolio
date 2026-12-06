@@ -8,7 +8,7 @@ import { Reveal } from '#/components/motion/Reveal'
 function formatPeriod(start: string, end?: string): string {
   const startYear = start.slice(0, 4)
   const endYear = end ? end.slice(0, 4) : 'Present'
-  return startYear === endYear ? startYear : `${startYear} — ${endYear}`
+  return startYear === endYear ? startYear : `${startYear} - ${endYear}`
 }
 
 export function ExperiencePreview() {

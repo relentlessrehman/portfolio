@@ -102,7 +102,7 @@ export const ABOUT_LINES = [
   'A problem solver.',
 ] as const
 
-/* Verified milestones — education.json, experience.json, achievements.json and
+/* Verified milestones - education.json, experience.json, achievements.json and
    first-commit dates of the project repos (CONTENT.md §4) */
 export const MILESTONES = [
   { when: '2023', what: 'Matriculation' },
@@ -114,7 +114,7 @@ export const MILESTONES = [
     what: 'Raabta AI at the Google Antigravity National Hackathon',
   },
   { when: 'Jun 2026', what: 'Smart Academic File Organizer' },
-  { when: 'Jul 2026', what: 'Madad. Web Development Intern at MarketBrainsCo' },
+  { when: 'Jul 2026', what: 'Madad, offline C++ and Python search engine' },
   { when: 'Sep 2026', what: 'CampusFlow, Android beta' },
   { when: 'Next', what: 'More to come' },
 ] as const

@@ -6,49 +6,24 @@
     "organizationUrl": "https://www.stayza.pk",
     "type": "founder",
     "start": "2026-04",
-    "summary": "Founded Stayza, a student hostel discovery platform, and led product development, engineering, hiring, quality assurance, and business operations from concept to launch.",
+    "summary": "Founded Stayza, a verified, commission-free student housing marketplace across 8 Pakistani cities and 260 university campuses, leading product architecture, full-stack engineering, hiring, QA, and field operations.",
     "highlights": [
-      "Built and launched the platform from the ground up, including frontend development, backend integration, and production deployment.",
-      "Implemented core features such as hostel listings, user authentication, role-based access, verification workflows, and an admin dashboard.",
-      "Managed recruitment by reviewing applications, interviewing candidates, onboarding interns, and coordinating team activities.",
-      "Led quality assurance through functional testing, bug tracking, and continuous product improvements.",
-      "Conducted market research, competitor analysis, and business development to support product growth."
+      "Architected and shipped stayza.pk end to end across 8 Pakistani cities and 260 campuses using React, TypeScript, TanStack Start, Supabase, PostgreSQL, and PostGIS.",
+      "Implemented two-tier verification (Video Verified and Stayza Inspected), a 14-day owner availability confirmation rule, and direct WhatsApp owner contact with 0% student commission.",
+      "Mapped 260 university campuses across 8 Pakistani cities and shipped Roman Urdu search with geospatial filtering.",
+      "Screened applicants, onboarded a 10-person intern team across engineering, QA, and growth, and led field onboarding in Islamabad."
     ],
     "techStack": [
       "React",
       "TypeScript",
+      "TanStack Start",
       "Tailwind CSS",
       "Supabase",
       "PostgreSQL",
+      "PostGIS",
       "Resend",
       "Vercel"
     ],
     "published": true
-  },
-  {
-    "id": "web-dev-internship",
-    "role": "Web Development Intern",
-    "organization": "MarketBrainsCo",
-    "type": "internship",
-    "start": "2026-07",
-    "summary": "Built and shipped frontend features for production web applications, integrated an AI-powered chatbot, and worked directly with the team to resolve bugs and improve performance.",
-    "highlights": [
-      "Built and refined production frontend components in React and TypeScript.",
-      "Integrated an AI-powered chatbot into the product's web application.",
-      "Implemented authentication and backend data flows using Supabase and PostgreSQL.",
-      "Shipped new features, resolved bugs, and improved application performance alongside the team."
-    ],
-    "techStack": [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "JavaScript",
-      "HTML",
-      "CSS"
-    ],
-    "published": true
-}
+  }
 ]

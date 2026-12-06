@@ -9,6 +9,12 @@ const seo = JSON.parse(
     'utf8',
   ),
 )
+const projects = JSON.parse(
+  await readFile(
+    new URL('../src/content/data/projects.json', import.meta.url),
+    'utf8',
+  ),
+)
 const directory = new URL('../src/content/writing/', import.meta.url)
 const articles = []
 for (const filename of await readdir(directory)) {
@@ -35,15 +41,40 @@ function attribute(tag, name) {
   return tag.match(new RegExp(`\\b${name}="([^"]*)"`, 'i'))?.[1]
 }
 
-for (const path of [
+const publicRoutes = [
   '/',
   '/about',
   '/projects',
   '/writing',
+  '/experience',
+  '/education',
+  '/skills',
+  '/achievements',
+  '/resume',
+  '/contact',
+  '/timeline',
+  '/now',
+  '/uses',
+  '/changelog',
+  '/certifications',
+  ...projects.map((p) => `/projects/${p.slug}`),
   ...articles.map((post) => post.path),
-]) {
+]
+
+const seenTitles = new Map()
+const seenDescriptions = new Map()
+
+for (const path of publicRoutes) {
   const { response, body } = await get(path)
   assert.equal(response.status, 200, path)
+
+  // Security headers check
+  assert.equal(
+    response.headers.get('x-content-type-options'),
+    'nosniff',
+    `${path}: X-Content-Type-Options`,
+  )
+
   const canonicals = [...body.matchAll(/<link\b[^>]*>/g)]
     .map(([tag]) => tag)
     .filter((tag) => attribute(tag, 'rel') === 'canonical')
@@ -53,6 +84,7 @@ for (const path of [
     `${seo.url}${path}`,
     `${path}: production canonical`,
   )
+
   const robots = [...body.matchAll(/<meta\b[^>]*>/g)]
     .map(([tag]) => tag)
     .filter((tag) => attribute(tag, 'name') === 'robots')
@@ -61,11 +93,64 @@ for (const path of [
     !attribute(robots[0], 'content').includes('noindex'),
     `${path}: public page indexable`,
   )
+
+  const titleMatch = body.match(/<title>([^<]*)<\/title>/i)
+  assert(
+    titleMatch && titleMatch[1].trim().length > 0,
+    `${path}: non-empty title`,
+  )
+  const title = titleMatch[1].trim()
+  assert(
+    !seenTitles.has(title),
+    `${path}: duplicate title "${title}" (already used on ${seenTitles.get(title)})`,
+  )
+  seenTitles.set(title, path)
+
+  const descTag = [...body.matchAll(/<meta\b[^>]*>/g)]
+    .map(([tag]) => tag)
+    .find((tag) => attribute(tag, 'name') === 'description')
+  assert(descTag, `${path}: meta description present`)
+  const desc = attribute(descTag, 'content')?.trim() ?? ''
+  assert(desc.length > 0, `${path}: non-empty description`)
+  assert(
+    !seenDescriptions.has(desc),
+    `${path}: duplicate description (already used on ${seenDescriptions.get(desc)})`,
+  )
+  seenDescriptions.set(desc, path)
+
+  // Exactly one H1 per page
+  const h1Matches = body.match(/<h1[\s>]/g) ?? []
+  assert.equal(
+    h1Matches.length,
+    1,
+    `${path}: expected 1 <h1>, got ${h1Matches.length}`,
+  )
+
+  // Primary content/sections must not be emitted with SSR opacity:0 (ignore decorative aria-hidden / pointer-events:none hover previews)
+  const visibleHtml = body
+    .replace(/<[^>]*\baria-hidden="true"[^>]*>/gi, '')
+    .replace(/<[^>]*pointer-events:\s*none[^>]*>/gi, '')
+  assert(
+    !/style="[^"]*opacity:\s*0[;"]/.test(visibleHtml),
+    `${path}: SSR HTML must not hide primary content with inline opacity:0`,
+  )
+
+  // Every img must have an alt attribute
+  for (const [imgTag] of body.matchAll(/<img\b[^>]*>/g)) {
+    assert(
+      /\balt="[^"]*"/i.test(imgTag),
+      `${path}: <img> missing alt attribute: ${imgTag}`,
+    )
+  }
+
+  // Parseable JSON-LD on every public page
   const structuredData = [
     ...body.matchAll(
       /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
     ),
   ].map((match) => JSON.parse(match[1]))
+  assert(structuredData.length >= 1, `${path}: at least one JSON-LD block`)
+
   const post = articles.find((article) => article.path === path)
   if (post) {
     const article = structuredData.find(
@@ -82,7 +167,6 @@ for (const path of [
       body.replace(/<[^>]*>/g, '').includes('About Abdul Rehman'),
       `${path}: author bio`,
     )
-    // Require real body paragraphs, beyond the article header and metadata.
     const articleMarkup =
       body.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? ''
     assert(
@@ -91,13 +175,20 @@ for (const path of [
     )
   }
   console.log(
-    `PASS ${path}: HTTP 200, canonical, indexing, structured data${post ? ', article body' : ''}`,
+    `PASS ${path}: HTTP 200, unique title/desc, H1, canonical, indexing, JSON-LD, visible SSR`,
   )
 }
 
 const { body: sitemap } = await get('/sitemap.xml')
 const { body: rss } = await get('/rss.xml')
 const { body: llms } = await get('/llms.txt')
+
+for (const project of projects) {
+  assert(
+    sitemap.includes(`${seo.url}/projects/${project.slug}`),
+    `/projects/${project.slug}: sitemap entry`,
+  )
+}
 for (const post of articles) {
   assert(
     sitemap.includes(`${seo.url}${post.path}`),
@@ -114,24 +205,67 @@ for (const match of sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) {
 }
 assert(
   !sitemap.includes('/studio') && !sitemap.includes('/dashboard'),
-  'Private routes excluded',
+  'Private routes excluded from sitemap',
 )
+
 const { body: robots } = await get('/robots.txt')
 assert(
   robots.includes(`Sitemap: ${seo.url}/sitemap.xml`),
   'Sitemap discovery in robots.txt',
 )
-const missing = await get('/writing/seo-check-nonexistent-article')
+for (const bot of [
+  'Googlebot',
+  'Bingbot',
+  'OAI-SearchBot',
+  'GPTBot',
+  'PerplexityBot',
+]) {
+  assert(robots.includes(`User-agent: ${bot}`), `robots.txt covers ${bot}`)
+}
+
+const missingArticle = await get('/writing/seo-check-nonexistent-article')
 assert.equal(
-  missing.response.status,
+  missingArticle.response.status,
   404,
   'Missing article must return HTTP 404',
 )
-const { body: dashboard } = await get('/dashboard')
-assert(
-  /name="robots"[^>]*content="noindex(?:, nofollow)?"/.test(dashboard),
-  'Dashboard remains noindex',
+const missingProject = await get('/projects/seo-check-nonexistent-project')
+assert.equal(
+  missingProject.response.status,
+  404,
+  'Missing project must return HTTP 404',
 )
+
+// Parameterized filter URL should remain canonical to /projects and noindex, follow
+const { body: filteredProjects } = await get('/projects?tech=React')
+assert(
+  /<link[^>]*rel="canonical"[^>]*href="https:\/\/iamabdulrehman\.vercel\.app\/projects"/.test(
+    filteredProjects,
+  ),
+  'Filtered /projects canonicalizes to /projects',
+)
+assert(
+  /name="robots"[^>]*content="noindex, follow"/.test(filteredProjects),
+  'Filtered /projects emits noindex, follow',
+)
+
+for (const privatePath of ['/dashboard', '/studio']) {
+  const { response, body } = await get(privatePath)
+  assert(
+    /name="robots"[^>]*content="noindex, nofollow"/.test(body),
+    `${privatePath} remains noindex, nofollow`,
+  )
+  assert.equal(
+    response.headers.get('x-robots-tag'),
+    'noindex, nofollow',
+    `${privatePath} X-Robots-Tag header`,
+  )
+  assert(
+    !body.includes(`property="og:url" content="${seo.url}/"`),
+    `${privatePath} must not inherit homepage og:url`,
+  )
+}
+
 console.log(
-  `PASS discovery: ${articles.length} published articles in sitemap/RSS/llms.txt; valid dates; missing article 404; private dashboard noindex`,
+  `PASS discovery & QA: ${publicRoutes.length} public routes, ${projects.length} projects, ${articles.length} articles, headers, 404s, filtered canonical, and private noindex verified`,
 )

@@ -1,25 +1,34 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { seoHead } from '#/lib/seo/meta'
-import {
-  featuredWorkJsonLd,
-  personJsonLd,
-  websiteJsonLd,
-} from '#/lib/seo/jsonld'
+import { homePageJsonLd } from '#/lib/seo/jsonld'
 import { JsonLd } from '#/components/shared/JsonLd'
-import { FilmPage } from '#/features/film/components/FilmPage'
+import { PortfolioV3 } from '#/features/portfolio-v3/PortfolioV3'
 
 export const Route = createFileRoute('/')({
-  head: () => seoHead({ path: '/' }),
+  staticData: { bare: true },
+  head: () => {
+    const seo = seoHead({ path: '/' })
+    return {
+      meta: seo.meta,
+      links: [
+        ...seo.links,
+        {
+          rel: 'preload',
+          as: 'image',
+          href: '/film/hero-portrait-1200.avif',
+          type: 'image/avif',
+        },
+      ],
+    }
+  },
   component: Home,
 })
 
 function Home() {
   return (
     <>
-      <JsonLd data={personJsonLd()} />
-      <JsonLd data={websiteJsonLd()} />
-      <JsonLd data={featuredWorkJsonLd()} />
-      <FilmPage />
+      <JsonLd data={homePageJsonLd()} />
+      <PortfolioV3 />
     </>
   )
 }

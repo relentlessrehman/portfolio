@@ -12,7 +12,7 @@ import type { Project } from '#/content/schemas/project'
 /**
  * Bento layout: the first featured project gets the large cell, the rest
  * stack beside it. Degrades gracefully to a single wide card or a plain
- * grid as the featured count changes — content decides, not code.
+ * grid as the featured count changes - content decides, not code.
  */
 export function FeaturedProjects() {
   if (featuredProjects.length === 0) return null
@@ -62,7 +62,7 @@ export function FeaturedProjects() {
   )
 }
 
-/** Case-study framed treatment for the lead project — problem, approach, stack, in one glance. */
+/** Case-study framed treatment for the lead project - problem, approach, stack, in one glance. */
 function LeadProjectCard({ project }: { project: Project }) {
   const problem = project.caseStudy?.problem?.[0]
   const approach = project.caseStudy?.implementation?.[0]

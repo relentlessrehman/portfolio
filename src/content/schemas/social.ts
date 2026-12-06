@@ -20,7 +20,7 @@ export const socialLinkSchema = z.object({
   platform: socialPlatformSchema,
   label: z.string().min(1),
   url: z.string().url(),
-  /** e.g. "@abdulrehman" — shown next to the label where useful */
+  /** e.g. "@abdulrehman" - shown next to the label where useful */
   handle: z.string().optional(),
   /** Highlighted links appear in the hero/footer; others only on Contact */
   featured: z.boolean().default(false),

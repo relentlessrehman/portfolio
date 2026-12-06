@@ -4,7 +4,7 @@ import { useServerFn } from '@tanstack/react-start'
 import { logPageEvent } from '#/server/analytics'
 
 /**
- * Cookie-less page-view logging — no client id, no cookie, no fingerprint,
+ * Cookie-less page-view logging - no client id, no cookie, no fingerprint,
  * just path + referrer. Skipped in development so local testing never
  * pollutes real analytics. No-ops silently if Supabase isn't configured.
  */

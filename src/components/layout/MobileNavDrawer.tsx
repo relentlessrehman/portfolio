@@ -6,9 +6,7 @@ import { OPEN_MOBILE_NAV_EVENT } from './nav-drawer-events'
 import { MotionToggle } from './MotionToggle'
 
 /**
- * Mobile-only "more" drawer — reachable from the Navbar's menu button.
- * Lists every page (via footerGroups) so mobile users aren't limited to
- * the four top-bar links or to scrolling down to the credits.
+ * Mobile navigation drawer listing every page across the portfolio.
  */
 export function MobileNavDrawer() {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -34,38 +32,38 @@ export function MobileNavDrawer() {
         if (event.target === dialogRef.current) close()
       }}
       aria-label="Site menu"
-      className="nav-drawer m-0 ml-auto h-dvh max-h-dvh w-[min(85vw,22rem)] max-w-none bg-transparent p-0 backdrop:bg-background/70"
+      className="nav-drawer m-0 ml-auto h-dvh max-h-dvh w-[min(85vw,22rem)] max-w-none bg-transparent p-0 backdrop:bg-[#03050c]/75 backdrop:backdrop-blur-md"
     >
-      <div className="glass glass-strong flex h-full flex-col overflow-y-auto rounded-l-3xl border-y-0 border-r-0 p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
-        <div className="flex items-center justify-between">
-          <span className="font-display text-title-3 text-foreground">
-            Menu
+      <div className="flex h-full flex-col overflow-y-auto rounded-l-2xl border-l border-border bg-[#0c101d] p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-foreground shadow-2xl">
+        <div className="flex items-center justify-between border-b border-hairline pb-4">
+          <span className="font-mono text-mono-sm tracking-widest text-accent uppercase">
+            Pages
           </span>
           <button
             type="button"
             onClick={close}
             aria-label="Close menu"
-            className="rounded-full p-2 text-muted-foreground transition-colors duration-(--duration-fast) hover:text-foreground"
+            className="rounded-lg border border-border p-1.5 text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
           >
-            <X className="size-5" aria-hidden />
+            <X className="size-4" aria-hidden />
           </button>
         </div>
 
-        <MotionToggle className="mt-4 -ml-3 text-muted-foreground" />
+        <MotionToggle className="mt-4 -ml-2 text-muted-foreground" />
 
-        <nav aria-label="All pages" className="mt-4 flex-1 space-y-7">
+        <nav aria-label="All pages" className="mt-4 flex-1 space-y-6">
           <div>
             <Link
               to="/"
               onClick={close}
-              className="block rounded-lg px-2 py-2.5 text-body text-foreground hover:bg-surface [&.active]:text-accent"
+              className="block rounded-lg px-2.5 py-2 text-body font-medium text-foreground hover:bg-surface-raised [&.active]:text-accent"
             >
-              Home
+              Home (3D Showcase)
             </Link>
             <Link
               to="/contact"
               onClick={close}
-              className="block rounded-lg px-2 py-2.5 text-body text-foreground hover:bg-surface"
+              className="block rounded-lg px-2.5 py-2 text-body font-medium text-foreground hover:bg-surface-raised [&.active]:text-accent"
             >
               Contact
             </Link>
@@ -74,7 +72,7 @@ export function MobileNavDrawer() {
           {footerGroups.map((group) =>
             group.items.length > 0 ? (
               <div key={group.title}>
-                <h2 className="mb-2 px-2 font-mono text-mono-sm tracking-widest text-subtle-foreground uppercase">
+                <h2 className="mb-2 px-2.5 font-mono text-[10.5px] tracking-widest text-subtle-foreground uppercase">
                   {group.title}
                 </h2>
                 <ul>
@@ -84,7 +82,7 @@ export function MobileNavDrawer() {
                         <Link
                           to={item.href}
                           onClick={close}
-                          className="block rounded-lg px-2 py-2.5 text-body text-muted-foreground hover:bg-surface hover:text-foreground [&.active]:text-accent"
+                          className="block rounded-lg px-2.5 py-2 text-small text-muted-foreground transition-colors hover:bg-surface-raised hover:text-accent [&.active]:text-accent"
                         >
                           {item.label}
                         </Link>
@@ -92,7 +90,7 @@ export function MobileNavDrawer() {
                         <a
                           href={item.href}
                           onClick={close}
-                          className="block rounded-lg px-2 py-2.5 text-body text-muted-foreground hover:bg-surface hover:text-foreground"
+                          className="block rounded-lg px-2.5 py-2 text-small text-muted-foreground transition-colors hover:bg-surface-raised hover:text-accent"
                         >
                           {item.label}
                         </a>

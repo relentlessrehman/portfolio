@@ -8,7 +8,7 @@ interface SitemapEntry {
 }
 
 /**
- * Mirrors the noIndex gating on each route (SPEC-REVIEW.md §3) — a page
+ * Mirrors the noIndex gating on each route (SPEC-REVIEW.md §3) - a page
  * that isn't indexed doesn't belong in the sitemap either.
  */
 function buildEntries(): Array<SitemapEntry> {

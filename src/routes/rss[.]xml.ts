@@ -36,7 +36,7 @@ function buildRss(): string {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     '  <channel>',
-    `    <title>${escapeXml(seo.siteName)} — Writing</title>`,
+    `    <title>${escapeXml(seo.siteName)} · Writing</title>`,
     `    <link>${seo.url}/writing</link>`,
     `    <description>${escapeXml(`Notes on software engineering by ${profile.name}.`)}</description>`,
     '    <language>en</language>',

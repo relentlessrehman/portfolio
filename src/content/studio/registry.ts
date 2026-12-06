@@ -1,5 +1,5 @@
 /*
- * Studio collection registry — the map between a content type, its JSON
+ * Studio collection registry - the map between a content type, its JSON
  * file, its Zod schema (used to validate before every write), and how a
  * "feed" list should render each entry as a card. Shared by the Studio UI
  * (client) and the Studio server functions (src/server/studio.ts); it has
@@ -122,7 +122,7 @@ export const collectionRegistry = {
     kind: 'list',
     file: 'projects.json',
     label: 'Projects',
-    description: 'Engineering case studies — the centerpiece of the site.',
+    description: 'Engineering case studies - the centerpiece of the site.',
     schema: z.array(projectSchema),
     itemLabel: (item) => item.name,
     itemSubtitle: (item) => item.tagline,
@@ -145,7 +145,7 @@ export const collectionRegistry = {
     kind: 'list',
     file: 'certifications.json',
     label: 'Certifications',
-    description: 'Empty is fine — hidden from nav and search until filled.',
+    description: 'Empty is fine - hidden from nav and search until filled.',
     schema: z.array(certificationSchema),
     itemLabel: (item) => item.name,
     itemSubtitle: (item) => item.issuer,
@@ -186,7 +186,7 @@ export const collectionRegistry = {
     kind: 'list',
     file: 'milestones.json',
     label: 'Milestones',
-    description: 'Timeline-only events — hackathons, offers, and moments.',
+    description: 'Timeline-only events - hackathons, offers, and moments.',
     schema: z.array(milestoneSchema),
     itemLabel: (item) => item.title,
     itemSubtitle: (item) => item.date,
@@ -196,7 +196,7 @@ export const collectionRegistry = {
     kind: 'list',
     file: 'open-source.json',
     label: 'Open Source',
-    description: 'Contributions to other projects — hidden from nav until filled.',
+    description: 'Contributions to other projects - hidden from nav until filled.',
     schema: z.array(openSourceContributionSchema),
     itemLabel: (item) => item.project,
     itemSubtitle: (item) => item.description,
@@ -206,7 +206,7 @@ export const collectionRegistry = {
     kind: 'list',
     file: 'reading.json',
     label: 'Reading',
-    description: 'Books and long-form pieces — hidden from nav until filled.',
+    description: 'Books and long-form pieces - hidden from nav until filled.',
     schema: z.array(readingItemSchema),
     itemLabel: (item) => item.title,
     itemSubtitle: (item) => item.author,
@@ -216,7 +216,7 @@ export const collectionRegistry = {
     kind: 'list',
     file: 'speaking.json',
     label: 'Speaking',
-    description: 'Talks and events — hidden from nav until filled.',
+    description: 'Talks and events - hidden from nav until filled.',
     schema: z.array(speakingEngagementSchema),
     itemLabel: (item) => item.title,
     itemSubtitle: (item) => item.event,
@@ -231,7 +231,7 @@ export const collectionRegistry = {
     kind: 'singleton',
     file: 'resume.json',
     label: 'Resume',
-    description: 'PDF versions — drop the file in /public/resume first.',
+    description: 'PDF versions - drop the file in /public/resume first.',
     schema: resumeSchema,
   },
 } as const satisfies Record<string, CollectionEntry>

@@ -61,7 +61,7 @@ export interface TechIconEntry {
     style?: CSSProperties
     'aria-hidden'?: boolean
   }>
-  /** Brand hex — omitted when the mark reads as neutral or the official
+  /** Brand hex - omitted when the mark reads as neutral or the official
    * color is too dark to survive on this site's near-black background. */
   color?: string
 }
@@ -70,7 +70,7 @@ export interface TechIconEntry {
  * Icon + brand color per skill/tech name. Keys must match `skill.name` and
  * project `techStack` entries exactly (content/schemas/skill.ts). Names with
  * no entry here (values, interests, free-text labels elsewhere) simply
- * render without an icon — this map only covers concrete technologies.
+ * render without an icon - this map only covers concrete technologies.
  */
 const techIcons: Record<string, TechIconEntry> = {
   // Languages

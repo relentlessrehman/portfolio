@@ -78,7 +78,7 @@ export const roadmapItemSchema = z.object({
   status: roadmapStatusSchema.default('planned'),
 })
 
-/* ── Architecture visualization — one field, four render modes ──────── */
+/* ── Architecture visualization - one field, four render modes ──────── */
 
 export const architectureSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('image'), image: imageSchema }),
@@ -105,7 +105,7 @@ export const architectureSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('placeholder') }),
 ])
 
-/* ── Structured engineering metrics — render automatically if present ─ */
+/* ── Structured engineering metrics - render automatically if present ─ */
 
 const count = z.number().int().min(0)
 const score = z.number().min(0).max(100)
@@ -127,7 +127,7 @@ const paragraphs = z.array(z.string().min(1))
 
 export const projectSchema = z
   .object({
-    /** Defaults to the slug — provide only if they must differ */
+    /** Defaults to the slug - provide only if they must differ */
     id: z.string().min(1).optional(),
     slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'kebab-case slug'),
     name: z.string().min(1),
@@ -156,7 +156,7 @@ export const projectSchema = z
       /** Override the computed "Development time" label, e.g. "4 days" for a hackathon */
       durationOverride: z.string().min(1).optional(),
     }),
-    /** Optional lifecycle stages — renders the project timeline section */
+    /** Optional lifecycle stages - renders the project timeline section */
     stages: z.array(projectStageSchema).default([]),
     version: z.string().optional(),
     /** First publication of this case study (JSON-LD datePublished) */
@@ -164,7 +164,7 @@ export const projectSchema = z
     /** Last substantive update (rendered + JSON-LD dateModified) */
     updatedAt: dateString.optional(),
     /**
-     * Names must match skill names in content/skills.ts — search-by-technology
+     * Names must match skill names in content/skills.ts - search-by-technology
      * and skill evidence both join on these strings.
      */
     techStack: z.array(z.string().min(1)).min(1),
@@ -226,7 +226,7 @@ export const projectSchema = z
   .transform((project) => ({ ...project, id: project.id ?? project.slug }))
 
 export type Project = z.infer<typeof projectSchema>
-/** Shape content authors write — defaulted/derived fields are optional */
+/** Shape content authors write - defaulted/derived fields are optional */
 export type ProjectInput = z.input<typeof projectSchema>
 export type ProjectStatus = z.infer<typeof projectStatusSchema>
 export type ProjectStage = z.infer<typeof projectStageSchema>

@@ -3,7 +3,7 @@ import { cn } from '#/lib/utils'
 
 interface TechBadgeProps {
   name: string
-  /** `learning` renders with a dashed border — under study, not claimed */
+  /** `learning` renders with a dashed border - under study, not claimed */
   variant?: 'default' | 'learning'
   className?: string
 }

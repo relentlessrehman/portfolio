@@ -1,5 +1,5 @@
 /*
- * Content registry — the only sanctioned way to read content.
+ * Content registry - the only sanctioned way to read content.
  *
  * Every module is validated with its Zod schema at module-evaluation time,
  * which happens during the build: invalid content fails the build with a
@@ -89,7 +89,7 @@ export const content = {
   resume: validate('resume.ts', resumeSchema, resumeData),
 } as const
 
-/* ── Derived accessors — one source of truth, computed views ────────── */
+/* ── Derived accessors - one source of truth, computed views ────────── */
 
 export const featuredSocials = content.socials.filter((link) => link.featured)
 
@@ -155,7 +155,7 @@ export function relatedProjects(slug: string, limit = 2) {
     .map((entry) => entry.project)
 }
 
-/** Every technology used across projects — drives the projects filter UI */
+/** Every technology used across projects - drives the projects filter UI */
 export const allProjectTechnologies = [
   ...new Set(content.projects.flatMap((project) => project.techStack)),
 ].sort((a, b) => a.localeCompare(b))

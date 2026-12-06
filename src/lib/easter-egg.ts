@@ -2,7 +2,7 @@ import { content } from '#/content'
 
 let printed = false
 
-/** Tasteful DevTools greeting — driven entirely by content, printed once. */
+/** Tasteful DevTools greeting - driven entirely by content, printed once. */
 export function printConsoleGreeting(): void {
   if (typeof window === 'undefined' || printed) return
   printed = true

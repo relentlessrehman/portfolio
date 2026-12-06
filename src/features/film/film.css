@@ -26,8 +26,8 @@ main:has(> .film) {
   --nav-h: 76px;
 }
 
-/* Type (DESIGN.md §8): Geist, semibold and tight at headline sizes — the
-   SF Pro Display school — with Geist Mono for every label and index. */
+/* Type (DESIGN.md §8): Geist, semibold and tight at headline sizes - the
+   SF Pro Display school - with Geist Mono for every label and index. */
 .f-display-xxl,
 .f-display-xl,
 .f-display-l {
@@ -239,7 +239,7 @@ main:has(> .film) {
   margin: 1.5rem 0;
 }
 
-/* ── Static (editorial) layout — the default ────────────────────────── */
+/* ── Static (editorial) layout - the default ────────────────────────── */
 
 .f-scene {
   position: relative;
@@ -1165,7 +1165,7 @@ main:has(> .film) {
   pointer-events: none !important;
 }
 
-/* chapter rail — a quiet row under the nav, top-right */
+/* chapter rail - a quiet row under the nav, top-right */
 :root[data-film^='film'] .f-rail {
   display: block;
   position: fixed;

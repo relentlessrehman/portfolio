@@ -117,7 +117,7 @@ describe('reading stats', () => {
 describe('date formatting', () => {
   it('formats a bounded timeline', () => {
     expect(formatTimeline({ start: '2025-03', end: '2025-08' })).toBe('2025')
-    expect(formatTimeline({ start: '2024', end: '2026' })).toBe('2024 — 2026')
+    expect(formatTimeline({ start: '2024', end: '2026' })).toBe('2024 - 2026')
   })
 
   it('formats duration inclusively and marks ongoing work', () => {

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { collectionRegistry, isCollectionKey } from '#/content/studio/registry'
 import { readCollection, writeCollection } from '#/server/studio'
 import { collectionForms } from '#/features/studio/components/forms'
+import { seoHead } from '#/lib/seo/meta'
 import { Section } from '#/components/shared/Section'
 import { BackLink, SaveBar, StudioGate, StudioHeader } from '#/features/studio/components/StudioChrome'
 
@@ -23,16 +24,15 @@ export const Route = createFileRoute('/studio/$collection/$itemIndex')({
     if (item === undefined) throw notFound()
     return { collection: params.collection, index, item }
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData
-          ? `${loaderData.index === null ? 'New' : 'Edit'} ${collectionRegistry[loaderData.collection].label} — Studio`
-          : 'Studio',
-      },
-      { name: 'robots', content: 'noindex' },
-    ],
-  }),
+  head: ({ loaderData, params }) =>
+    seoHead({
+      title: loaderData
+        ? `${loaderData.index === null ? 'New' : 'Edit'} ${collectionRegistry[loaderData.collection].label} - Studio`
+        : 'Studio',
+      description: 'Local development item editor.',
+      path: `/studio/${params.collection}/${params.itemIndex}`,
+      noIndex: true,
+    }),
   component: ItemEditor,
 })
 

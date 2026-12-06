@@ -1,5 +1,5 @@
 /*
- * Directed scrolling (owner decision, 2026-10-02 — DESIGN.md §3, ACCESSIBILITY.md §1).
+ * Directed scrolling (owner decision, 2026-10-02 - DESIGN.md §3, ACCESSIBILITY.md §1).
  *
  * The visitor still drives, but the film sets the pace:
  *   speed cap   every wheel/touch delta is clamped, so a hard flick can't skip scenes
@@ -72,7 +72,7 @@ export function createScrollControl(
     }, SETTLE_DELAY_MS)
   }
 
-  /* Returning false skips Lenis entirely — so we must cancel the native scroll ourselves */
+  /* Returning false skips Lenis entirely - so we must cancel the native scroll ourselves */
   function swallow(event: Event) {
     if (event.cancelable) event.preventDefault()
     return false
@@ -102,7 +102,7 @@ export function createScrollControl(
     if (released !== null && Math.abs(from - released) > vh * 0.05)
       released = null
 
-    // Touch release: Lenis would add uncapped inertia — we take it over
+    // Touch release: Lenis would add uncapped inertia - we take it over
     if (event.type === 'touchend') {
       const direction = Math.sign(lenis.velocity || data.deltaY)
       const inertia =

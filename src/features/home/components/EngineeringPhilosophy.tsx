@@ -26,7 +26,7 @@ const principles: Array<Principle> = [
   },
 ]
 
-/** Numbered principle cards — a different visual texture from the bordered surfaces elsewhere. */
+/** Numbered principle cards - a different visual texture from the bordered surfaces elsewhere. */
 export function EngineeringPhilosophy() {
   return (
     <Section>

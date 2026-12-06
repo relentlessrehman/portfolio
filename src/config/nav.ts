@@ -1,7 +1,5 @@
 /*
- * Navigation derives from what actually exists — sections with no
- * published content stay unlisted so the site never advertises an
- * empty page (SPEC-REVIEW.md §3).
+ * Navigation derives from published content so links never point at empty pages.
  */
 import { content } from '#/content'
 import { posts } from '#/features/writing/lib/posts'
@@ -15,15 +13,20 @@ function when(condition: boolean, item: NavItem): Array<NavItem> {
   return condition ? [item] : []
 }
 
-/** Top bar (DESIGN.md §10): four destinations, the rest live in the credits */
+/** Primary top navigation bar across all site pages */
 export const primaryNav: Array<NavItem> = [
-  { label: 'Work', href: '/projects' },
-  { label: 'About', href: '/about' },
+  { label: 'Projects', href: '/projects' },
   ...when(posts.length > 0, { label: 'Writing', href: '/writing' }),
-  { label: 'Contact', href: '/contact' },
+  { label: 'About', href: '/about' },
+  ...when(content.skills.length > 0, { label: 'Skills', href: '/skills' }),
+  { label: 'Timeline', href: '/timeline' },
+  ...when(content.resume.versions.length > 0, {
+    label: 'Résumé',
+    href: '/resume',
+  }),
 ]
 
-/** Footer link groups — entries appear only when their content exists */
+/** Footer link groups: entries appear only when their content exists */
 export interface FooterGroup {
   title: string
   items: Array<NavItem>
@@ -74,7 +77,7 @@ export const footerGroups: Array<FooterGroup> = [
         href: '/speaking',
       }),
       ...when(content.resume.versions.length > 0, {
-        label: 'Resume',
+        label: 'Résumé',
         href: '/resume',
       }),
     ],

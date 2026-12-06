@@ -16,9 +16,9 @@ export const imageSchema = z.object({
 export const profileSchema = z.object({
   /** Full display name, e.g. "Abdul Rehman" */
   name: z.string().min(1),
-  /** Professional identity line — used in meta titles and JSON-LD jobTitle */
+  /** Professional identity line - used in meta titles and JSON-LD jobTitle */
   role: z.string().min(1),
-  /** Hero statement — one sentence about what he does, not a job title */
+  /** Hero statement - one sentence about what he does, not a job title */
   headline: z.string().min(1),
   /**
    * Rotating hero subtitles. The first entry renders without JS,
@@ -32,7 +32,7 @@ export const profileSchema = z.object({
   mission: z.string().min(1),
   motto: z.string().min(1),
   values: z.array(z.string().min(1)),
-  /** What he's working on right now — feeds the Currently Building card and /now */
+  /** What he's working on right now - feeds the Currently Building card and /now */
   currentFocus: z.array(z.string().min(1)).min(1),
   interests: z.array(z.string().min(1)),
   spokenLanguages: z.array(
@@ -46,16 +46,16 @@ export const profileSchema = z.object({
   hometown: z.string().optional(),
   email: z.string().email(),
   phone: z.string().min(1).optional(),
-  /** Optional until a real image lands in /public — UI hides it when absent */
+  /** Optional until a real image lands in /public - UI hides it when absent */
   portrait: imageSchema.optional(),
   availability: z.object({
     status: availabilityStatusSchema,
     /** Short pill label, e.g. "Open to internships" */
     label: z.string().min(1),
-    /** The full list of what he's open to — rendered on Contact/About */
+    /** The full list of what he's open to - rendered on Contact/About */
     openTo: z.array(z.string().min(1)).default([]),
   }),
-  /** Year Abdul started programming — "years coding" stats derive from this */
+  /** Year Abdul started programming - "years coding" stats derive from this */
   codingSince: z.number().int().min(1990),
 })
 

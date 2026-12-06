@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { readPost, savePost } from '#/server/studio'
+import { seoHead } from '#/lib/seo/meta'
 import { Section } from '#/components/shared/Section'
 import {
   CheckboxField,
@@ -18,16 +19,15 @@ import {
 
 export const Route = createFileRoute('/studio/writing/$slug')({
   loader: ({ params }) => readPost({ data: params.slug }),
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData
-          ? `Edit “${loaderData.frontmatter.title}” — Studio`
-          : 'Studio',
-      },
-      { name: 'robots', content: 'noindex' },
-    ],
-  }),
+  head: ({ loaderData, params }) =>
+    seoHead({
+      title: loaderData
+        ? `Edit “${loaderData.frontmatter.title}” - Studio`
+        : 'Studio',
+      description: 'Local development MDX post editor.',
+      path: `/studio/writing/${params.slug}`,
+      noIndex: true,
+    }),
   component: PostEditor,
 })
 
@@ -73,7 +73,7 @@ function PostEditor() {
             label="Description"
             value={frontmatter.description}
             onChange={(v) => setFrontmatter({ ...frontmatter, description: v })}
-            hint={`${frontmatter.description.length}/300 — cards, meta tags, RSS`}
+            hint={`${frontmatter.description.length}/300 - cards, meta tags, RSS`}
             rows={2}
           />
           <div className="grid gap-4 sm:grid-cols-2">

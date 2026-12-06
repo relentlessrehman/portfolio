@@ -1,5 +1,5 @@
 /*
- * The film's scene registry — the single source of truth for order, acts,
+ * The film's scene registry - the single source of truth for order, acts,
  * scroll lengths and stops (docs/redesign/STORYBOARD.md). Lengths are how far
  * the user scrolls while a scene is pinned, in viewport heights; they become
  * CSS variables, so tuning pacing never touches choreography code.
@@ -15,7 +15,7 @@ export interface SceneConfig {
   /** Short scene name for the chapter rail and corner labels */
   name: string
   act: ActId
-  /** Pinned scroll length in vh — desktop/tablet and phone portrait */
+  /** Pinned scroll length in vh - desktop/tablet and phone portrait */
   length: { d: number; m: number }
   /**
    * Local progress values of the scene's HOLD frames. Directed scrolling stops
@@ -164,7 +164,7 @@ export const sceneIndexById = new Map(
   SCENES.map((scene, index) => [scene.id, index]),
 )
 
-/** Index of a scene by id — throws on a typo so choreography can't silently drift */
+/** Index of a scene by id - throws on a typo so choreography can't silently drift */
 export function sceneIndex(id: string): number {
   const index = sceneIndexById.get(id)
   if (index === undefined) throw new Error(`Unknown scene "${id}"`)
@@ -176,7 +176,7 @@ export function holdOf(scene: SceneConfig): number {
   return scene.stops[0] ?? 0
 }
 
-/** First scene of each act — chapter rail targets */
+/** First scene of each act - chapter rail targets */
 export const ACT_STARTS = ACTS.map((act) => ({
   ...act,
   sceneId: SCENES.find((scene) => scene.act === act.id)?.id ?? 'intro',

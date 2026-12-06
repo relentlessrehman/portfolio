@@ -2,6 +2,7 @@ import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { createPost, deletePost, listPosts } from '#/server/studio'
+import { seoHead } from '#/lib/seo/meta'
 import { Section } from '#/components/shared/Section'
 import { Button, buttonVariants } from '#/components/ui/button'
 import { BackLink, StudioGate, StudioHeader } from '#/features/studio/components/StudioChrome'
@@ -9,9 +10,13 @@ import { cn } from '#/lib/utils'
 
 export const Route = createFileRoute('/studio/writing/')({
   loader: () => listPosts(),
-  head: () => ({
-    meta: [{ title: 'Writing — Studio' }, { name: 'robots', content: 'noindex' }],
-  }),
+  head: () =>
+    seoHead({
+      title: 'Writing - Studio',
+      description: 'Local development writing editor.',
+      path: '/studio/writing',
+      noIndex: true,
+    }),
   component: WritingIndex,
 })
 
@@ -49,7 +54,7 @@ function WritingIndex() {
       <Section>
         <StudioHeader
           title="Writing"
-          description="Blog posts as MDX — title, description, tags, and body."
+          description="Blog posts as MDX - title, description, tags, and body."
           back={<BackLink to="/studio">Back to Studio</BackLink>}
         />
         <div className="mt-8 grid gap-4">
@@ -57,7 +62,7 @@ function WritingIndex() {
             {creating ? 'Creating…' : '+ New post'}
           </Button>
           {posts.length === 0 ? (
-            <p className="text-body text-muted-foreground">No posts yet — write the first one.</p>
+            <p className="text-body text-muted-foreground">No posts yet - write the first one.</p>
           ) : (
             <ul className="grid gap-3">
               {posts.map((post) => (

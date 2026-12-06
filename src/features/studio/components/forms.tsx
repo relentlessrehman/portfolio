@@ -73,28 +73,28 @@ export function ProfileForm({
         label="Role"
         value={value.role}
         onChange={(v) => set('role', v)}
-        hint="Professional identity line — used in meta titles and JSON-LD"
+        hint="Professional identity line - used in meta titles and JSON-LD"
         required
       />
       <TextField
         label="Headline"
         value={value.headline}
         onChange={(v) => set('headline', v)}
-        hint="Hero statement — one sentence about what you do, not a job title"
+        hint="Hero statement - one sentence about what you do, not a job title"
         required
       />
       <TextAreaField
         label="Short bio"
         value={value.shortBio}
         onChange={(v) => set('shortBio', v)}
-        hint={`${value.shortBio.length}/300 — cards and meta descriptions`}
+        hint={`${value.shortBio.length}/300 - cards and meta descriptions`}
         rows={3}
       />
       <ParagraphsField
         label="Rotating hero subtitles"
         value={value.subtitles}
         onChange={(v) => set('subtitles', v)}
-        hint="One per line — the first renders without JS, so it must stand alone"
+        hint="One per line - the first renders without JS, so it must stand alone"
       />
       <ParagraphsField
         label="About"
@@ -123,7 +123,7 @@ export function ProfileForm({
         label="Spoken languages"
         value={value.spokenLanguages}
         onChange={(v) => set('spokenLanguages', v)}
-        hint="One per line: Language | note — e.g. Italian | learning"
+        hint="One per line: Language | note - e.g. Italian | learning"
       />
       <FieldRow>
         <TextField
@@ -174,7 +174,7 @@ export function ProfileForm({
         value={value.codingSince}
         onChange={(v) => set('codingSince', v ?? value.codingSince)}
       />
-      <FieldGroup title="Portrait (optional — leave image path blank to hide)">
+      <FieldGroup title="Portrait (optional - leave image path blank to hide)">
         <FieldRow>
           <TextField
             label="Image path"
@@ -429,7 +429,7 @@ export function SkillsForm({
               const updated = updatedNames.map((name) => ({ name, category }))
               onChange({ ...value, skills: [...rest, ...updated] })
             }}
-            hint="One skill per line — spelling must match project techStack entries"
+            hint="One skill per line - spelling must match project techStack entries"
           />
         )
       })}
@@ -496,7 +496,7 @@ export function ExperienceForm({
           required
         />
         <TextField
-          label="End (optional — blank means present)"
+          label="End (optional - blank means present)"
           value={value.end ?? ''}
           onChange={(v) => onChange({ ...value, end: v || undefined })}
           hint="YYYY or YYYY-MM"
@@ -666,7 +666,7 @@ export function NowForm({ value, onChange }: { value: Now; onChange: (value: Now
         label="Last updated"
         value={value.updatedAt}
         onChange={(v) => onChange({ ...value, updatedAt: v })}
-        hint="YYYY-MM-DD — bump whenever your focus changes"
+        hint="YYYY-MM-DD - bump whenever your focus changes"
         required
       />
       <TextAreaField
@@ -944,7 +944,7 @@ export function ProjectForm({
         label="Tech stack"
         value={value.techStack}
         onChange={(v) => onChange({ ...value, techStack: v })}
-        hint="Must match names in Skills — drives search-by-technology and evidence"
+        hint="Must match names in Skills - drives search-by-technology and evidence"
       />
       <FieldGroup title="Links">
         <FieldRow>
@@ -963,7 +963,7 @@ export function ProjectForm({
         </FieldRow>
       </FieldGroup>
 
-      <FieldGroup title="Case study — narrative sections (add over time)">
+      <FieldGroup title="Case study - narrative sections (add over time)">
         <ParagraphsField
           label="Overview"
           value={caseStudy.overview ?? []}
@@ -1240,7 +1240,7 @@ export function ResumeForm({ value, onChange }: { value: Resume; onChange: (valu
         label="Versions"
         value={value.versions}
         onChange={(parsed) => onChange({ ...value, versions: parsed as Resume['versions'] })}
-        hint={'Array of { id, label, url, note? } — url must point under /public, e.g. /resume/abdul-rehman.pdf'}
+        hint={'Array of { id, label, url, note? } - url must point under /public, e.g. /resume/abdul-rehman.pdf'}
       />
     </div>
   )

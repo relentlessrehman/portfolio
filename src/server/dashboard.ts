@@ -1,6 +1,6 @@
-import { createHash, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { createServerFn } from '@tanstack/react-start'
-import { getSession, useSession } from '@tanstack/react-start/server'
+import { deleteCookie, getCookie, setCookie } from '@tanstack/react-start/server'
 import { getAdminSupabaseClient } from './supabase'
 import {
   getDashboardPassword,
@@ -28,15 +28,59 @@ export type DashboardResult =
   | { ok: true; data: DashboardData }
   | { ok: false; reason: 'not-configured' | 'unauthorized' }
 
-interface DashboardSessionData {
-  authenticated?: boolean
+const DASHBOARD_COOKIE_NAME = 'dashboard'
+const DASHBOARD_SESSION_MAX_AGE = 60 * 60 * 24 * 30
+
+interface DashboardSessionPayload {
+  authenticated: boolean
+  exp: number
 }
 
-function dashboardSessionConfig() {
-  return {
-    password: getDashboardSessionSecret()!,
-    name: 'dashboard',
-    maxAge: 60 * 60 * 24 * 30,
+function signSessionPayload(payloadB64: string, secret: string): string {
+  return createHmac('sha256', hash(secret)).update(payloadB64).digest('base64url')
+}
+
+function writeDashboardSessionCookie(): void {
+  const secret = getDashboardSessionSecret()
+  if (!secret) return
+  const payload: DashboardSessionPayload = {
+    authenticated: true,
+    exp: Date.now() + DASHBOARD_SESSION_MAX_AGE * 1000,
+  }
+  const payloadB64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url')
+  const sigB64 = signSessionPayload(payloadB64, secret)
+  setCookie(DASHBOARD_COOKIE_NAME, `${payloadB64}.${sigB64}`, {
+    httpOnly: true,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: DASHBOARD_SESSION_MAX_AGE,
+    secure: process.env.NODE_ENV === 'production',
+  })
+}
+
+function isDashboardSessionAuthenticated(): boolean {
+  const secret = getDashboardSessionSecret()
+  const raw = getCookie(DASHBOARD_COOKIE_NAME)
+  if (!secret || !raw) return false
+  const parts = raw.split('.')
+  if (parts.length !== 2) return false
+  const [payloadB64, sigB64] = parts
+  if (!payloadB64 || !sigB64) return false
+
+  const expectedSig = signSessionPayload(payloadB64, secret)
+  if (!secureEqual(sigB64, expectedSig)) return false
+
+  try {
+    const parsed = JSON.parse(
+      Buffer.from(payloadB64, 'base64url').toString('utf8'),
+    ) as Partial<DashboardSessionPayload>
+    return (
+      parsed.authenticated === true &&
+      typeof parsed.exp === 'number' &&
+      parsed.exp > Date.now()
+    )
+  } catch {
+    return false
   }
 }
 
@@ -53,7 +97,7 @@ function normalize(value: string): string {
   return value.trim().toLowerCase()
 }
 
-/** Question text only — safe to send to an unauthenticated client. Answers never leave the server. */
+/** Question text only - safe to send to an unauthenticated client. Answers never leave the server. */
 export const getDashboardSecurityQuestions = createServerFn({ method: 'GET' }).handler(
   (): { question1: string; question2: string } | null => {
     const question1 = getDashboardSecurityQuestion(1)
@@ -83,26 +127,23 @@ export const dashboardSignIn = createServerFn({ method: 'POST' })
     const answer2Ok = secureEqual(normalize(data.answer2), normalize(expectedAnswer2))
     if (!passwordOk || !answer1Ok || !answer2Ok) return { ok: false }
 
-    const session = await useSession<DashboardSessionData>(dashboardSessionConfig())
-    await session.update({ authenticated: true })
+    writeDashboardSessionCookie()
     return { ok: true }
   })
 
-export const dashboardSignOut = createServerFn({ method: 'POST' }).handler(async () => {
-  const session = await useSession<DashboardSessionData>(dashboardSessionConfig())
-  await session.clear()
+export const dashboardSignOut = createServerFn({ method: 'POST' }).handler(() => {
+  deleteCookie(DASHBOARD_COOKIE_NAME, { path: '/' })
 })
 
 /**
- * Reads the sealed session cookie set by dashboardSignIn — no token needs to
+ * Reads the signed session cookie set by dashboardSignIn - no token needs to
  * be sent from the client, the browser just carries the cookie automatically.
  */
 export const getDashboardData = createServerFn({ method: 'POST' }).handler(
   async (): Promise<DashboardResult> => {
     if (!isDashboardConfigured()) return { ok: false, reason: 'not-configured' }
 
-    const session = await getSession<DashboardSessionData>(dashboardSessionConfig())
-    if (!session.data.authenticated) return { ok: false, reason: 'unauthorized' }
+    if (!isDashboardSessionAuthenticated()) return { ok: false, reason: 'unauthorized' }
 
     const admin = getAdminSupabaseClient()!
     const [{ data: messages }, { data: events }] = await Promise.all([
@@ -130,7 +171,7 @@ export const getDashboardData = createServerFn({ method: 'POST' }).handler(
     return {
       ok: true,
       data: {
-        contactMessages: (messages ?? []) as Array<ContactMessageRow>,
+        contactMessages: messages ?? [],
         topPages,
         totalViews: events?.length ?? 0,
       },

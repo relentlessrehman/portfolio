@@ -3,7 +3,7 @@ import type { ChangeEvent, ReactNode } from 'react'
 
 /*
  * Shared form primitives for the Studio. Deliberately plain controlled
- * inputs (no form library) — this is a local, dev-only editing tool, not
+ * inputs (no form library) - this is a local, dev-only editing tool, not
  * a form users on the public site interact with.
  */
 
@@ -160,7 +160,7 @@ interface NoteListFieldProps {
   hint?: string
 }
 
-/** Line format: `Name | note | url` — note and url are optional. */
+/** Line format: `Name | note | url` - note and url are optional. */
 export function NoteListField({
   label,
   value,
@@ -252,7 +252,7 @@ interface JsonFieldProps {
   rows?: number
 }
 
-/** Advanced fallback for deeply nested structures — validated as JSON only; schema errors surface on save. */
+/** Advanced fallback for deeply nested structures - validated as JSON only; schema errors surface on save. */
 export function JsonField({ label, value, onChange, hint, rows = 12 }: JsonFieldProps) {
   return (
     <FieldShell label={label} hint={hint}>
@@ -264,7 +264,7 @@ export function JsonField({ label, value, onChange, hint, rows = 12 }: JsonField
           try {
             onChange(JSON.parse(event.target.value), null)
           } catch {
-            onChange(value, 'Invalid JSON — changes in this box were not applied.')
+            onChange(value, 'Invalid JSON - changes in this box were not applied.')
           }
         }}
       />

@@ -6,24 +6,30 @@ import { cn } from '#/lib/utils'
 export function NotFound() {
   return (
     <Container className="flex flex-col items-start justify-center py-section">
-      <p className="font-mono text-mono-sm tracking-widest text-accent uppercase">
-        404
+      <p className="inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+        <span className="h-[1.5px] w-5 bg-accent" aria-hidden />
+        404 · Not found
       </p>
       <h1 className="mt-4 font-display text-display text-foreground">
-        Page not found
+        Page not <em className="font-serif font-normal text-accent">found.</em>
       </h1>
       <p className="mt-4 max-w-md text-body-lg text-muted-foreground">
-        The page you're looking for doesn't exist or has moved.
+        The page you are looking for does not exist or has moved.
       </p>
-      <Link
-        to="/"
-        className={cn(
-          buttonVariants({ variant: 'secondary', size: 'md' }),
-          'mt-8',
-        )}
-      >
-        Back to home
-      </Link>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link
+          to="/"
+          className={cn(buttonVariants({ variant: 'primary', size: 'md' }))}
+        >
+          Back to home
+        </Link>
+        <Link
+          to="/projects"
+          className={cn(buttonVariants({ variant: 'secondary', size: 'md' }))}
+        >
+          View projects
+        </Link>
+      </div>
     </Container>
   )
 }

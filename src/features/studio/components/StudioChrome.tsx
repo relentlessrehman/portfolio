@@ -99,7 +99,7 @@ export function SaveBar({ onSave, onDelete, saving, status, errors }: SaveBarPro
             </Button>
           ) : null}
           {status === 'saved' ? (
-            <span className="text-small text-accent">Saved — reloading…</span>
+            <span className="text-small text-accent">Saved, reloading...</span>
           ) : null}
         </div>
       </div>

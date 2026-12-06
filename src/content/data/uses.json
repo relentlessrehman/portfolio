@@ -3,24 +3,28 @@
     "id": "editor",
     "title": "Editor & terminal",
     "items": [
-      { "name": "VS Code", "note": "Primary editor" },
-      { "name": "Git + GitHub", "note": "Version control and code review" }
+      { "name": "VS Code", "note": "Primary editor across TypeScript, C++, and Python" },
+      { "name": "Git + GitHub", "note": "Version control, CI checks, and code review" }
     ]
   },
   {
     "id": "stack",
-    "title": "Default stack",
+    "title": "Production & systems stack",
     "items": [
-      { "name": "React + TypeScript", "note": "UI with strict types" },
-      { "name": "Tailwind CSS", "note": "Design-token-driven styling" },
-      { "name": "Supabase", "note": "Postgres, auth, and storage" },
-      { "name": "Vercel", "note": "Deployment" },
-      { "name": "Resend", "note": "Transactional email" }
+      { "name": "React 19 + TypeScript", "note": "Strict typed UI across web and Three.js workbenches" },
+      { "name": "TanStack Start & Next.js", "note": "SSR, content-as-data routing, and full-stack web apps" },
+      { "name": "Tailwind CSS", "note": "Design-token-driven styling and responsive layouts" },
+      { "name": "C++ & Python", "note": "Offline hybrid search engines, data structures, and desktop tools" },
+      { "name": "React Native, Expo & Kotlin", "note": "Offline-first Android scheduling and native home-screen widgets" },
+      { "name": "PostgreSQL, PostGIS & SQLite", "note": "Relational schemas, RLS policies, geospatial queries, and local storage" },
+      { "name": "Supabase", "note": "Auth, storage, realtime sync, and edge workflows" },
+      { "name": "Three.js & Web Crypto", "note": "Hardware-adaptive 3D stages and client-side cryptography" },
+      { "name": "Vercel & Resend", "note": "Production deployment and transactional email" }
     ]
   },
   {
     "id": "design",
     "title": "Design",
-    "items": [{ "name": "Figma", "note": "UI design and prototyping" }]
+    "items": [{ "name": "Figma", "note": "Interface architecture and interactive prototyping" }]
   }
 ]

@@ -1,6 +1,6 @@
 /*
  * ── EDIT ME ─────────────────────────────────────────────────────────
- * Empty is fine — the page stays unlisted until something is here.
+ * Empty is fine - the page stays unlisted until something is here.
  * Edit via `npm run dev` → /studio, or edit data/open-source.json directly.
  *
  *   {

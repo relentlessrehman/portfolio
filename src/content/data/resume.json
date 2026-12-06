@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-07-10",
+  "updatedAt": "2026-12-06",
   "versions": [
     {
       "id": "pdf",
       "label": "Resume (PDF)",
       "url": "/resume/Abdul_Rehman_Resume.pdf",
-      "note": "ATS-friendly — use this for job applications"
+      "note": "ATS-friendly format for job and internship applications"
     },
     {
       "id": "html",
       "label": "Styled Resume",
       "url": "/resume/abdul-rehman.html",
-      "note": "Designed for browsing — not ATS-parseable"
+      "note": "Interactive print-ready web resume aligned with v3 portfolio"
     }
   ]
 }

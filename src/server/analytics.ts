@@ -9,7 +9,7 @@ export interface PageEventInput {
 
 /**
  * Cookie-less by design: no client-side identifier is generated or stored
- * (no cookie, no localStorage id, no fingerprint) — just a path, an optional
+ * (no cookie, no localStorage id, no fingerprint) - just a path, an optional
  * referrer, and a server-assigned timestamp. No-ops silently when Supabase
  * isn't configured, so analytics can never break the page for a visitor.
  */

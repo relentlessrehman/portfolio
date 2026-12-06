@@ -1,42 +1,42 @@
 {
   "name": "Abdul Rehman",
-  "role": "Computer Science Student at NUST · Full Stack Developer · Founder of Stayza",
-  "headline": "I build full stack products, end to end, and take them to production.",
+  "role": "Founder & CEO of Stayza · Full-Stack & Systems Engineer · NUST SEECS CS '29",
+  "headline": "I take ambiguous engineering problems from architecture to production.",
   "subtitles": [
-    "Computer Science student at SEECS, NUST, passionate about building full stack applications from idea to deployment.",
-    "Founder of Stayza, a platform that helps students discover and connect with hostels.",
-    "Focused on software engineering, scalable systems, and creating practical solutions with real world impact."
+    "Founder & CEO of Stayza, a verified, commission-free student housing marketplace across 8 Pakistani cities and 260 campuses.",
+    "Computer Science student at NUST SEECS in Islamabad building full-stack web platforms, offline C++ search engines, Android tools, and local-first FinTech systems.",
+    "Focused on software engineering, database internals, and shipping software that real people depend on."
   ],
-  "shortBio": "Computer Science student at NUST and founder of Stayza, a hostel discovery platform I built end to end. I care most about backend systems and shipping software that real people rely on.",
+  "shortBio": "Founder & CEO of Stayza and Computer Science student at NUST SEECS in Islamabad. I build full-stack web platforms, offline C++ search engines, Android tools, and local-first FinTech systems end to end.",
   "about": [
-    "I'm a Computer Science student at NUST, and the project that shaped how I think about engineering is Stayza, a hostel discovery platform I designed, built, and shipped to production on my own. The app itself matters less than what building it taught me: how systems actually fail, why simple structure beats clever structure, and what it takes to own something end to end.",
-    "I'm naturally curious about how things work under the hood. I'd rather understand why a system is designed a certain way, and how it could be made simpler or more reliable, than treat it as a black box. Most of what I know came from building real things rather than following tutorials, which means I've learned as much from debugging production issues at 2am as from any course.",
-    "Running Stayza meant more than writing code. I made product decisions, designed the user experience, tested releases, and shaped the platform around real feedback. That combination of backend architecture and product judgment is the kind of engineer I'm trying to become: someone who can take a vague problem and come back with something people actually use.",
-    "Right now I'm focused on growing Stayza, digging deeper into distributed systems and backend architecture, and becoming the kind of engineer who could build products used by millions, not just hundreds. Outside of code, I spend a lot of time reading about how well-built software is designed and picking apart products I like to figure out what makes them reliable at scale."
+    "I am a Computer Science student at NUST SEECS in Islamabad and the founder of Stayza, a verified student housing marketplace I designed, built, and operate across 8 Pakistani cities and 260 university campuses. Shipping Stayza end to end alongside over 2,000 GitHub contributions shaped how I think about software: how systems fail in the real world, why clear schemas beat clever abstractions, and what it takes to own a product from schema to UI.",
+    "I care deeply about how systems work underneath the interface. Whether writing an inverted BM25 index, HNSW vector graph, and FNV-1a hash table from scratch in C++ for Madad, building an offline-first Android schedule engine with native Kotlin widgets in CampusFlow, or designing SHA-256 hash-chained PostgreSQL ledgers for DukaanOS, I prefer understanding every layer rather than treating infrastructure as a black box.",
+    "Running Stayza also means owning product decisions, field onboarding in Islamabad, Row-Level Security policies, PostGIS geospatial pipelines, QA audits, and mentoring a 10-person intern team across engineering and growth.",
+    "Right now I am iterating on Stayza with real students and property owners, digging deeper into distributed systems, operating systems, and database internals, and looking for software engineering internships where I can contribute from day one."
   ],
-  "mission": "To build scalable software, solve meaningful problems, and continuously grow as an engineer while creating technology that makes a lasting impact.",
-  "motto": "Build with purpose. Learn continuously. Ship consistently.",
+  "mission": "To engineer reliable, understandable systems from first principles and ship practical products that solve real-world problems at scale.",
+  "motto": "Build with purpose. Learn from first principles. Ship consistently.",
   "values": [
-    "Ship before perfect.",
-    "Design for maintainability.",
+    "Own the system from schema to UI.",
+    "Understand the layer underneath.",
+    "Design for maintainability and speed on constrained hardware.",
     "Solve root causes, not symptoms.",
-    "Keep systems understandable.",
-    "Build for users, not portfolios."
+    "Build for real users, not demos."
   ],
   "currentFocus": [
-    "Iterating on Stayza with real users",
-    "Learning system design and scalable backend architecture",
-    "Exploring cloud deployment and infrastructure",
-    "Preparing for software engineering internships",
-    "Strengthening core software engineering fundamentals"
+    "Scaling Stayza across 8 Pakistani cities and 260 university campuses",
+    "Expanding CampusFlow (Android offline schedule assistant & Kotlin widgets)",
+    "Building Madad (offline hybrid Python + C++ course search engine)",
+    "Studying distributed systems, operating systems, and database internals",
+    "Preparing for software engineering internships"
   ],
   "interests": [
-    "Backend Engineering",
+    "Full-Stack Architecture",
+    "Systems & Search Engines",
     "Distributed Systems",
-    "Databases",
-    "Cloud Infrastructure",
-    "Product Engineering",
-    "AI Applications"
+    "PostgreSQL & PostGIS",
+    "Offline-First Mobile",
+    "Applied Cryptography"
   ],
   "spokenLanguages": [
     { "name": "English" },
@@ -45,16 +45,21 @@
   ],
   "location": "Islamabad, Pakistan",
   "email": "relentlessrehman@gmail.com",
+  "portrait": {
+    "src": "/film/hero-portrait-1200.webp",
+    "alt": "Abdul Rehman — Founder of Stayza and Software Engineer",
+    "width": 1093,
+    "height": 1439
+  },
   "availability": {
     "status": "open",
-    "label": "Open to internships and collaborations",
+    "label": "Open to software engineering internships and collaborations",
     "openTo": [
       "Software Engineering Internships",
-      "Full Stack Development Internships",
-      "Backend Development Internships",
-      "Frontend Development Internships",
+      "Full Stack Engineering Internships",
+      "Backend & Systems Engineering Internships",
+      "Frontend Engineering Internships",
       "Open Source Collaboration",
-      "Student Startup Collaborations",
       "Hackathons"
     ]
   },

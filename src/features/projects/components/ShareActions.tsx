@@ -12,7 +12,7 @@ interface ShareActionsProps {
 
 /** Copy URL, native share (when the platform supports it), GitHub, live demo. */
 export function ShareActions({ project, url }: ShareActionsProps) {
-  // navigator.share exists only on the client — gate after mount to keep SSR markup stable
+  // navigator.share exists only on the client - gate after mount to keep SSR markup stable
   const [canShare, setCanShare] = useState(false)
   useEffect(() => {
     setCanShare(typeof navigator.share === 'function')
@@ -28,7 +28,7 @@ export function ShareActions({ project, url }: ShareActionsProps) {
           size="md"
           onClick={() => {
             navigator.share({ title: project.name, text: project.summary, url }).catch(() => {
-              // User dismissed the share sheet — nothing to do
+              // User dismissed the share sheet - nothing to do
             })
           }}
         >

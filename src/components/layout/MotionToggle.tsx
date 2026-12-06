@@ -7,7 +7,7 @@ import {
 import { cn } from '#/lib/utils'
 
 /**
- * MOTION: ON / OFF — overrides the OS reduced-motion setting in both
+ * MOTION: ON / OFF overrides the OS reduced-motion setting in both
  * directions and switches the film live (ACCESSIBILITY.md §1).
  */
 export function MotionToggle({ className }: { className?: string }) {

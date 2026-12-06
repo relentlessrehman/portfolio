@@ -1,7 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { content } from '#/content'
 import { seoHead } from '#/lib/seo/meta'
+import { webPageJsonLd } from '#/lib/seo/jsonld'
 import { formatDate } from '#/lib/dates'
+import { JsonLd } from '#/components/shared/JsonLd'
+import { Breadcrumbs } from '#/components/shared/Breadcrumbs'
 import { Container } from '#/components/shared/Container'
 import { SectionHeader } from '#/components/shared/SectionHeader'
 import { Reveal } from '#/components/motion/Reveal'
@@ -28,6 +31,18 @@ const tagStyles: Record<ChangelogTag, string> = {
 function ChangelogPage() {
   return (
     <Container className="py-section-sm" size="prose">
+      <div className="mb-8 print:hidden">
+        <Breadcrumbs
+          items={[{ name: 'Home', path: '/' }, { name: 'Changelog' }]}
+        />
+      </div>
+      <JsonLd
+        data={webPageJsonLd({
+          path: '/changelog',
+          name: 'Changelog — Abdul Rehman',
+          description: 'Every meaningful update to this site, logged.',
+        })}
+      />
       <SectionHeader
         as="h1"
         eyebrow="Changelog"
@@ -59,9 +74,13 @@ function ChangelogPage() {
                   {entry.tag}
                 </span>
               </p>
-              <h2 className="mt-2 text-body font-medium text-foreground">{entry.title}</h2>
+              <h2 className="mt-2 font-display text-body font-semibold text-foreground">
+                {entry.title}
+              </h2>
               {entry.description ? (
-                <p className="mt-1 text-small text-muted-foreground">{entry.description}</p>
+                <p className="mt-1 text-small text-muted-foreground">
+                  {entry.description}
+                </p>
               ) : null}
             </Reveal>
           </li>

@@ -1,8 +1,8 @@
 /*
  * Presentation mode (Design §11, Engineering §3):
- *   film       full film — WebGL Core, scrubbed choreography
+ *   film       full film - WebGL Core, scrubbed choreography
  *   film-lite  same choreography, lighter rendering (low-tier devices, Save-Data)
- *   static     the editorial page — no JS, reduced motion, Motion off, no WebGL2
+ *   static     the editorial page - no JS, reduced motion, Motion off, no WebGL2
  *
  * MODE_SCRIPT runs inline in <head> before first paint so the layout never
  * changes after load. resolveFilmMode() is the same decision at runtime and may
@@ -59,7 +59,7 @@ export function setMotionPreference(value: 'on' | 'off') {
   try {
     window.localStorage.setItem(MOTION_STORAGE_KEY, value)
   } catch {
-    /* storage blocked — still switch for this page view */
+    /* storage blocked - still switch for this page view */
   }
   const mode = value === 'off' ? 'static' : resolveFilmMode()
   document.documentElement.dataset.film = mode

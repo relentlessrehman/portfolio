@@ -25,7 +25,7 @@ function isTypingTarget(target: EventTarget | null): boolean {
 }
 
 /**
- * Global search — Ctrl/Cmd+K (or a Navbar button) opens a native <dialog>
+ * Global search: Ctrl/Cmd+K (or a Navbar button) opens a native <dialog>
  * with a lazily-loaded Fuse index over projects, writing, skills, and pages.
  * Technology-aware: skill entries surface the projects that use them, and
  * project keywords include their tech stack, so searching "React" finds both.
@@ -135,11 +135,14 @@ export function CommandPalette() {
         if (event.target === dialogRef.current) close()
       }}
       aria-label="Search"
-      className="m-auto mt-[12vh] w-[min(92vw,38rem)] overflow-hidden rounded-lg border border-border bg-background p-0 backdrop:bg-background/85"
+      className="m-auto mt-[12vh] w-[min(92vw,36rem)] overflow-hidden rounded-2xl border border-border-strong bg-[#0c101d] p-0 text-foreground shadow-2xl backdrop:bg-[#03050c]/75 backdrop:backdrop-blur-md"
     >
       <div onKeyDown={handleKeyDown}>
         <div className="flex items-center gap-2.5 border-b border-border px-4">
-          <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+          <span className="font-mono text-mono-sm text-accent" aria-hidden>
+            ⌘K
+          </span>
+          <Search className="sr-only" aria-hidden />
           <input
             ref={inputRef}
             value={query}
@@ -156,7 +159,7 @@ export function CommandPalette() {
             aria-activedescendant={activeOptionId}
             aria-autocomplete="list"
           />
-          <kbd className="hidden shrink-0 rounded-sm border border-border px-1.5 py-0.5 font-mono text-mono-sm text-muted-foreground sm:inline">
+          <kbd className="hidden shrink-0 rounded-md border border-border px-2 py-1 font-mono text-[10px] text-muted-foreground uppercase sm:inline">
             Esc
           </kbd>
         </div>

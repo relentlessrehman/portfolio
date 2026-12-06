@@ -42,7 +42,7 @@ export function ContactForm() {
     return (
       <Reveal>
         <p role="status" className="text-body text-foreground">
-          ✓ Message sent — I'll get back to you soon.
+          ✓ Message sent. I'll get back to you soon.
         </p>
       </Reveal>
     )
@@ -106,7 +106,7 @@ export function ContactForm() {
         ) : null}
       </div>
 
-      {/* Honeypot — hidden from real visitors, often filled by bots */}
+      {/* Honeypot: hidden from real visitors, often filled by bots */}
       <input
         type="text"
         tabIndex={-1}
@@ -118,12 +118,12 @@ export function ContactForm() {
 
       {status === 'unavailable' ? (
         <p className="text-small text-muted-foreground">
-          Direct messaging isn't wired up yet — use the email button above instead.
+          Direct messaging is not wired up yet; use the email button above instead.
         </p>
       ) : null}
       {status === 'error' ? (
         <p className="text-small text-danger">
-          Something went wrong sending that — try the email button above instead.
+          Something went wrong sending that; try the email button above instead.
         </p>
       ) : null}
 

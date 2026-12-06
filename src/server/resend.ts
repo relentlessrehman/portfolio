@@ -3,7 +3,7 @@ import { getContactNotifyEmail, getResendApiKey, isResendConfigured } from './en
 import type { ContactFormValues } from '#/features/contact/lib/schema'
 
 /**
- * Best-effort email notification when a contact message arrives. Optional —
+ * Best-effort email notification when a contact message arrives. Optional -
  * the message is already saved to Supabase regardless of whether this
  * succeeds, so a Resend outage never loses a submission.
  */
@@ -19,6 +19,6 @@ export async function sendContactNotification(message: ContactFormValues): Promi
       text: `From: ${message.name} <${message.email}>\n\n${message.message}`,
     })
   } catch {
-    // Notification is a convenience, not the source of truth — swallow.
+    // Notification is a convenience, not the source of truth - swallow.
   }
 }

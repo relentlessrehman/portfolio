@@ -132,7 +132,7 @@ export function buildFilm(env: Env): Built {
     period: measureIn(scenes[sceneIndex('contact')], '[data-anchor="period"]'),
     periodFont: periodEl ? parseFloat(getComputedStyle(periodEl).fontSize) : 0,
     line: measureIn(scenes[sceneIndex('timeline')], '.f-tl__line'),
-    // how far each toolkit row overflows its frame — the drift that reveals it
+    // how far each toolkit row overflows its frame - the drift that reveals it
     toolkitOverflow: [
       ...(scenes[sceneIndex('toolkit')]?.querySelectorAll<HTMLElement>(
         '[data-f="tktrack"]',
@@ -158,7 +158,7 @@ export function buildFilm(env: Env): Built {
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
 
   // Scenes are built lazily (Performance §3): only the first scenes at boot, then
-  // each next scene while you're still in the one before it — no long task.
+  // each next scene while you're still in the one before it - no long task.
   const builders: Array<() => void> = [] // one per scene, in SCENES order
   let builtUpTo = -1
 
@@ -194,7 +194,7 @@ export function buildFilm(env: Env): Built {
       vars: gsap.TweenVars = {},
       ease = 'power2.in',
     ) => tl.to(targets, { opacity: 0, ...vars, duration, ease }, time)
-    /** Text rising from behind its mask (Mask primitive) — the film's type reveal */
+    /** Text rising from behind its mask (Mask primitive) - the film's type reveal */
     const rise = (
       targets: gsap.TweenTarget,
       time: number,
@@ -236,7 +236,7 @@ export function buildFilm(env: Env): Built {
     if (props.card) gsap.set(props.card, { opacity: 0 })
     if (props.glare) gsap.set(props.glare, { xPercent: -70 })
 
-    /* Depth: big titles in the back layer drift slowly against the scroll —
+    /* Depth: big titles in the back layer drift slowly against the scroll -
        the Core and the products move at their own pace in front of them */
     for (const id of ['stayza', 'campusflow', 'madad']) {
       const index = sceneIndex(id)
@@ -914,7 +914,7 @@ export function buildFilm(env: Env): Built {
       exit([...s('ttitle'), ...s('tl')], t(0.93), 0.06)
     })
 
-    /* ── 12 Toolkit — only what the projects use ── */
+    /* ── 12 Toolkit - only what the projects use ── */
     builders.push(() => {
       const i = sceneIndex('toolkit')
       const t = at(i)
@@ -938,7 +938,7 @@ export function buildFilm(env: Env): Built {
         })
         enter(row.querySelector('.f-tk-row__label'), start, 0.08, {})
       })
-      // rows drift in opposite directions while you scroll — every chip passes the eye
+      // rows drift in opposite directions while you scroll - every chip passes the eye
       s('tktrack').forEach((track, k) => {
         // reveal whatever overflows, and always move at least a tenth of the frame
         const overflow = geo.toolkitOverflow[k] ?? 0

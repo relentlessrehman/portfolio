@@ -1,64 +1,60 @@
 # Search and AI discoverability
 
-Production origin: https://iamabdulrehman.vercel.app
+Production origin: `https://iamabdulrehman.vercel.app`
 
-## What is maintained automatically
+## Architecture
 
-- `seoHead` builds titles, descriptions, one page canonical, indexing directives,
-  social previews, and article dates/tags.
-- JSON-LD identifies the author, website, project source code, articles, and
-  breadcrumbs. Facts must agree with the visible page.
-- Published MDX posts populate `/writing`, site search, `/rss.xml`, `/sitemap.xml`,
-  and the optional `/llms.txt` navigation index. Drafts are excluded.
-- Article `relatedProjects` slugs create case-study links. Shared tags and project
-  references determine related articles. Studio preserves these fields on save.
-- The sitemap omits month-only modification dates instead of inventing a day.
-  Set a full date only when a meaningful change actually occurred.
+- **`src/lib/seo/meta.ts` (`seoHead`)**: Generates unique document titles, meta descriptions, single canonical URLs, `robots` directives (`index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1` on public routes; `noindex, follow` on parameterized filter views; `noindex, nofollow` on `/dashboard`, `/studio/*`, and empty sections), Open Graph tags, and Twitter Cards.
+- **`src/lib/seo/jsonld.ts`**: Emits a unified Schema.org JSON-LD `@graph` anchored on stable `@id` URIs:
+  - `/#person` (`Person` — Abdul Rehman, NUST SEECS, Founder & CEO of Stayza, `sameAs` GitHub & LinkedIn)
+  - `/#website` (`WebSite`)
+  - `https://www.stayza.pk/#organization` (`Organization`, linked via `founder`)
+  - `ProfilePage` on `/` and `/about`
+  - `WebPage` + `WebApplication` / `MobileApplication` / `SoftwareApplication` + `SoftwareSourceCode` on `/projects/$slug`
+  - `BlogPosting` on `/writing/$slug` (with per-article OG images and `about` links to related projects)
+  - `CollectionPage`, `ContactPage`, `WebPage`, and `BreadcrumbList` across secondary routes
+- **Discovery endpoints**: `/robots.txt` (explicit `Googlebot`, `Bingbot`, `Applebot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `GPTBot`, `Google-Extended`, `ClaudeBot`, and `*` policies; disallows `/studio`, `/dashboard`, `/_serverFn`), `/sitemap.xml`, `/rss.xml`, and `/llms.txt`.
+- **Security & HTTP headers (`vite.config.ts` Nitro `routeRules`)**: Sets `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`, and `Permissions-Policy` globally, plus `X-Robots-Tag: noindex, nofollow` on `/dashboard`, `/studio`, `/_serverFn`, and `/resume/abdul-rehman.html`.
 
-## Publishing
+## Verification & Automated QA
 
-Run `npm run verify`, review the diff, then publish through the existing GitHub
-`main` → Vercel production integration. Confirm the Vercel deployment status for
-the exact commit and check the live URLs. Never force-push to publish content.
+Run `npm run verify` (route generation, TypeScript check, Vitest unit/schema tests, production Nitro build) and `node scripts/check-seo.mjs <origin>` against a running production build to verify:
 
-Inspect the final HTTP responses for article body text, canonical links, indexing
-directives, and parseable JSON-LD. A client-side screenshot alone cannot establish
-that the server delivered the article. Verify missing articles return HTTP 404.
+- HTTP 200 on every public route and HTTP 404 on missing slugs
+- Single production canonical URL, unique title/description, single `<h1>`, and non-empty `alt` attributes
+- Zero inline `opacity:0` in SSR HTML so crawlers and initial paint receive full readable content
+- Valid, parseable JSON-LD on every public route
+- `robots.txt`, `sitemap.xml` (no month-only `lastmod` dates, no private routes), `rss.xml`, `llms.txt`, and `X-Robots-Tag` headers on private routes
 
-## Follow-up in search tools
+## Search Console, Bing Webmaster Tools & IndexNow
 
-The site already includes a Google Search Console verification meta tag. A tag
-alone does not prove access to the verified property. In the property owner's
-Search Console account:
+The site includes the Google Search Console HTML verification meta tag in `src/routes/__root.tsx`. Presence of the tag does not verify external account access or submit URLs automatically.
 
-1. Submit `https://iamabdulrehman.vercel.app/sitemap.xml` in Sitemaps.
-2. Inspect the homepage, writing index, and new article URLs. Request indexing
-   where appropriate; submission does not guarantee indexing.
-3. Check Page Indexing for unexpected exclusions or duplicate canonicals.
-4. Use the Rich Results Test for article markup and PageSpeed Insights for
-   representative desktop/mobile pages.
-5. Compare impressions, clicks, queries, and click-through rates over time.
-   Avoid attributing short-term fluctuations to a single edit.
+In the property owner's accounts:
 
-The same sitemap can be submitted in Bing Webmaster Tools once property access
-is available. No search-tool submission has occurred merely because a sitemap is
-public or referenced in robots.txt.
+1. **Google Search Console**:
+   - Submit `https://iamabdulrehman.vercel.app/sitemap.xml` under **Sitemaps**.
+   - Use **URL Inspection** on `/`, `/about`, `/projects`, `/projects/stayza`, `/projects/campusflow`, `/projects/madad`, and `/writing`.
+   - Monitor **Performance** (including AI Overviews / AI Mode search appearance and query groups where exposed by Google Search Console), **Page Indexing**, and **Core Web Vitals** (LCP, INP, CLS).
+2. **Bing Webmaster Tools & IndexNow**:
+   - Import or verify `https://iamabdulrehman.vercel.app` and submit `/sitemap.xml`.
+   - Monitor **AI Performance** (Copilot / Bing AI citations and cited pages).
+   - For instant update notifications via IndexNow: set `INDEXNOW_KEY` in environment, publish the matching `public/<INDEXNOW_KEY>.txt` file, and run `npm run seo:indexnow -- /path/updated` only for genuinely added, modified, or removed URLs.
+3. **Analytics**:
+   - First-party cookie-less page-view tracking (`src/features/analytics/components/PageViewTracker.tsx`) records path and `document.referrer` (allowing measurement of referrals from search engines and AI assistants like `chatgpt.com` or `perplexity.ai` when referrers are passed).
 
-## Editorial rules
+## Editorial & External Authority Rules
 
-Write around real projects and answer a specific reader question near the start.
-Explain implementation choices, include sources for external technical claims,
-and distinguish targets from measurements. Link to supporting case studies.
-Use the actual publication date and update the modification date after substantive
-changes. Do not invent users, growth, benchmarks, credentials, or testimonials.
+- Keep every claim grounded in shipped software, real metrics, and verifiable academic or organizational facts. Never fabricate awards, credentials, users, or endorsements.
+- Maintain consistent identity, URLs, and descriptions across GitHub (`@rehmanoncloud9`), LinkedIn (`arehman-builds`), `stayza.pk`, NUST/community profiles, and this portfolio as the canonical source of truth.
+- `llms.txt` is an optional tool-friendly index, not a ranking factor. Google's AI features rely on standard technical SEO, crawlable HTML, and helpful original content.
 
-`llms.txt` is an optional tool-friendly index, not a ranking mechanism. Google says
-its AI search features use the usual SEO foundations and do not use special AI
-text files. No metadata file guarantees rankings, AI mentions, or citations.
+## References
 
-References:
-
-- [Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Google AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- [ProfilePage structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page)
 - [Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article)
 - [Building a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
-- [JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [OpenAI Crawlers documentation](https://platform.openai.com/docs/bots)
+- [Bing Webmaster Guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a)

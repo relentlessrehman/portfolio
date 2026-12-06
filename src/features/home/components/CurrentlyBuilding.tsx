@@ -6,7 +6,7 @@ import { Reveal } from '#/components/motion/Reveal'
 
 const MAX_FOCUS_ITEMS = 4
 
-/** Forward-looking focus list only — the project itself already got its moment in Featured Projects. */
+/** Forward-looking focus list only - the project itself already got its moment in Featured Projects. */
 export function CurrentlyBuilding() {
   if (content.profile.currentFocus.length === 0) return null
 

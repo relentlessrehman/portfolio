@@ -16,7 +16,7 @@ const categoryLabels: Record<SkillCategory, string> = {
   concepts: 'Concepts',
 }
 
-// Homepage stays to the tangible categories a recruiter scans fastest —
+// Homepage stays to the tangible categories a recruiter scans fastest;
 // the more abstract "concepts" list gets its full due on /skills.
 const categoryOrder: Array<SkillCategory> = ['language', 'frontend', 'backend', 'database', 'tools']
 const GRID_CLASS = 'grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6'
@@ -27,12 +27,12 @@ export function SkillsPreview() {
       <SectionHeader
         eyebrow="Skills"
         title="What I work with"
-        description="No fake percentages — every skill here is backed by real projects."
+        description="No fake percentages; every skill here is backed by real projects."
       />
 
       <div className="space-y-10">
         {categoryOrder.map((category, index) => {
-          // Skills that show up in more shipped projects rank first — real
+          // Skills that show up in more shipped projects rank first - real
           // usage decides emphasis, not a hand-picked "primary" flag.
           const group = content.skills
             .filter((skill) => skill.category === category)

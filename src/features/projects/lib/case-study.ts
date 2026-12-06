@@ -41,7 +41,7 @@ const sectionOrder = [
   ['futureImprovements', 'Future improvements', 'roadmap'],
 ] as const satisfies ReadonlyArray<readonly [keyof CaseStudy, string, SectionBody['kind']]>
 
-/** Sections that exist on this project, in canonical order — drives body + TOC */
+/** Sections that exist on this project, in canonical order: drives body + TOC */
 export function caseStudySections(project: Project): Array<CaseStudySection> {
   const caseStudy = project.caseStudy
   if (!caseStudy) return []
@@ -82,7 +82,7 @@ export function readingTimeMinutes(project: Project): number {
 export function formatTimeline(timeline: Project['timeline']): string {
   const start = timeline.start.slice(0, 4)
   const end = timeline.end ? timeline.end.slice(0, 4) : 'Present'
-  return start === end ? start : `${start} — ${end}`
+  return start === end ? start : `${start} - ${end}`
 }
 
 function toMonths(date: string, fallbackMonth: number): number {
@@ -90,7 +90,7 @@ function toMonths(date: string, fallbackMonth: number): number {
   return year * 12 + ((month || fallbackMonth) - 1)
 }
 
-/** Human development time, e.g. "4 mo" or "1 yr 3 mo" — ongoing counts to now */
+/** Human development time, e.g. "4 mo" or "1 yr 3 mo" (ongoing counts to now) */
 export function formatDuration(timeline: Project['timeline'], now = new Date()): string {
   if (timeline.durationOverride) return timeline.durationOverride
   const start = toMonths(timeline.start, 1)

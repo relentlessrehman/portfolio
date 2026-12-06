@@ -32,6 +32,7 @@ export const Route = createFileRoute('/writing/$slug')({
           title: loaderData.post.title,
           description: loaderData.post.description,
           path: `/writing/${loaderData.post.slug}`,
+          image: `/og/writing/${loaderData.post.slug}.png`,
           type: 'article',
           publishedAt: loaderData.post.publishedAt,
           updatedAt: loaderData.post.updatedAt ?? loaderData.post.publishedAt,
@@ -186,7 +187,7 @@ function PostPage() {
                     params={{ slug: project.slug }}
                     className="text-accent hover:underline"
                   >
-                    {project.name} — {project.tagline}
+                    {project.name}: {project.tagline}
                   </Link>
                 </li>
               ))}
@@ -236,7 +237,7 @@ function Article({ Mdx, onReady }: ArticleProps) {
   )
 }
 
-/** TOC derives from the rendered document itself — it can never drift. */
+/** TOC derives from the rendered document itself so it can never drift. */
 function collectHeadings(container: HTMLElement | null): Array<TocEntry> {
   if (!container) return []
   return [...container.querySelectorAll('h2[id]')].map((heading) => ({
