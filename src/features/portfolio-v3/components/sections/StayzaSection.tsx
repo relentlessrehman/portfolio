@@ -37,13 +37,13 @@ export function StayzaSection() {
         },
       ]}
       primaryAction={{
-        label: 'Visit stayza.pk ↗',
-        externalHref: 'https://www.stayza.pk',
-      }}
-      secondaryAction={{
         label: 'Case study →',
         to: '/projects/$slug',
         slug: 'stayza',
+      }}
+      secondaryAction={{
+        label: 'Visit stayza.pk ↗',
+        externalHref: 'https://www.stayza.pk',
       }}
     />
   )

@@ -44,7 +44,7 @@ const CATALOG_ITEMS: Array<CatalogItem> = [
     kind: 'Open-Source Tool',
     summary:
       'Open-source Windows text expander with application-specific shortcuts and offline execution.',
-    stack: 'Python · MIT',
+    stack: 'Python · Windows',
     date: 'Oct 2026',
     slug: 'snaptype',
     githubUrl: 'https://github.com/rehmanoncloud9/snaptype',
@@ -55,7 +55,7 @@ const CATALOG_ITEMS: Array<CatalogItem> = [
     kind: 'Desktop Utility',
     summary:
       'Desktop utility for monitoring usage quotas and reset cycles across AI coding tools.',
-    stack: 'TypeScript · Desktop',
+    stack: 'TypeScript · React',
     date: 'Nov 2026',
     slug: 'limittrack',
     githubUrl: 'https://github.com/rehmanoncloud9/limittrack',

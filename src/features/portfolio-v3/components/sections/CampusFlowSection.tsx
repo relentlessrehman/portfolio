@@ -32,13 +32,13 @@ export function CampusFlowSection() {
         },
       ]}
       primaryAction={{
-        label: 'Get the APK ↗',
-        externalHref: 'https://www.stayza.pk/campusflow',
-      }}
-      secondaryAction={{
         label: 'Case study →',
         to: '/projects/$slug',
         slug: 'campusflow',
+      }}
+      secondaryAction={{
+        label: 'Get the APK ↗',
+        externalHref: 'https://www.stayza.pk/campusflow',
       }}
     />
   )

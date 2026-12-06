@@ -16,5 +16,10 @@ export const Route = createFileRoute('/projects/madad/presentation')({
 })
 
 function MadadPresentation() {
-  return <Deck slides={madadSlides} />
+  return (
+    <Deck
+      slides={madadSlides}
+      backTo={{ to: '/projects/madad', label: 'Back to Madad' }}
+    />
+  )
 }

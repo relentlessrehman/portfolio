@@ -15,7 +15,7 @@ export const Route = createFileRoute('/experience')({
     seoHead({
       title: 'Experience',
       description:
-        'Founder, systems engineering, and community leadership roles held by Abdul Rehman.',
+        'Founder, full-stack, and systems engineering roles held by Abdul Rehman.',
       path: '/experience',
     }),
   component: ExperiencePage,
@@ -40,14 +40,14 @@ function ExperiencePage() {
           path: '/experience',
           name: 'Experience & Leadership — Abdul Rehman',
           description:
-            'Founder, systems engineering, and community leadership roles held by Abdul Rehman.',
+            'Founder, full-stack, and systems engineering roles held by Abdul Rehman.',
         })}
       />
       <SectionHeader
         as="h1"
         eyebrow="Experience & Leadership"
         title="Where I have built & led"
-        description="Founder ownership and technical leadership across production software and student developer communities."
+        description="Founder ownership and technical leadership across production software, hiring, and field operations."
       />
 
       <ol className="relative space-y-10 border-l border-border pl-8">
@@ -108,33 +108,6 @@ function ExperiencePage() {
             </Reveal>
           </li>
         ))}
-
-        <li className="relative">
-          <Reveal delay={0.14}>
-            <span
-              className="absolute top-2 -left-[37px] size-[11px] rounded-full border-2 border-background bg-accent-2"
-              aria-hidden
-            />
-            <p className="font-mono text-[11.5px] text-accent">2026 - 2027</p>
-            <h2 className="mt-1 font-display text-title-3 font-semibold text-foreground">
-              Curriculum Builder ·{' '}
-              <a
-                href="https://github.com/rehmanoncloud9/Learn-your-own-x"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-0.5 text-foreground underline-offset-4 hover:underline"
-              >
-                GDGoC NUST (Learn-your-own-x)
-                <ArrowUpRight className="size-3.5" aria-hidden />
-              </a>
-            </h2>
-            <p className="mt-2 max-w-prose text-body text-muted-foreground">
-              University-led technical initiative building open hands-on
-              learning modules to equip students across software and systems
-              engineering for the GDGoC 2026-27 tenure.
-            </p>
-          </Reveal>
-        </li>
       </ol>
     </Container>
   )

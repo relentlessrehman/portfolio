@@ -101,14 +101,26 @@ html.v3-page body {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: calc(18px + env(safe-area-inset-top, 0px)) clamp(20px, 4vw, 44px) 16px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) clamp(20px, 4vw, 44px) 14px;
+  border-bottom: 1px solid transparent;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--bg) 88%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 42%, transparent) 72%,
+    rgba(5, 7, 14, 0.72) 0%,
+    rgba(5, 7, 14, 0.25) 70%,
     transparent 100%
   );
+  transition:
+    background-color 0.28s var(--v3-ease-out),
+    border-color 0.28s var(--v3-ease-out),
+    backdrop-filter 0.28s var(--v3-ease-out);
   pointer-events: none;
+}
+
+#hdr.scrolled {
+  background: rgba(5, 7, 14, 0.84);
+  border-bottom-color: rgba(244, 246, 251, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
 #hdr > * {
@@ -169,6 +181,34 @@ html.v3-page body {
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.v3-hdr-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+  color: rgba(243, 241, 237, 0.78);
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background 0.25s;
+}
+
+.v3-hdr-search:hover {
+  color: var(--fg);
+  border-color: color-mix(in srgb, var(--fg) 34%, transparent);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.v3-hdr-search-kbd {
+  font: 500 11px / 1 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
 }
 
 .v3-hdr-btn {
@@ -347,23 +387,39 @@ html.v3-page body {
 }
 
 #rail a {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 4px 0;
-  opacity: 0.45;
+  opacity: 0.42;
+  outline: none;
   transition: opacity 0.25s;
 }
 
+#rail a:focus-visible i {
+  outline: 2px solid var(--ac);
+  outline-offset: 4px;
+}
+
 #rail a span {
+  position: absolute;
+  right: 36px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(7, 8, 13, 0.92);
+  border: 1px solid rgba(244, 246, 251, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   font: 500 10px / 1 'JetBrains Mono', monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: var(--fg);
   opacity: 0;
+  pointer-events: none;
   transform: translateX(6px);
   transition:
-    opacity 0.25s,
-    transform 0.25s;
+    opacity 0.22s var(--v3-ease-out),
+    transform 0.22s var(--v3-ease-out);
   white-space: nowrap;
 }
 
@@ -380,38 +436,39 @@ html.v3-page body {
 }
 
 #rail a:hover,
+#rail a:focus-visible,
 #rail a.on {
   opacity: 1;
 }
 
 #rail a:hover span,
-#rail a.on span {
+#rail a:focus-visible span {
   opacity: 1;
   transform: none;
 }
 
 #rail a.on i {
-  width: 28px;
-  background: var(--fg);
+  width: 26px;
+  background: var(--ac);
 }
 
 /* Bottom Floating Scroll Control Dock (Minimal Capsule) */
 #dock {
   position: fixed;
   left: 50%;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 70;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 7px;
+  gap: 3px;
+  padding: 4px 6px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  background: rgba(7, 8, 13, 0.84);
+  border: 1px solid rgba(244, 246, 251, 0.12);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
   max-width: calc(100vw - 24px);
   transition:
     opacity 0.35s var(--v3-ease-out),
@@ -494,10 +551,10 @@ html.v3-page body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(92px, 11svh, 132px) 0 clamp(96px, 12svh, 136px);
+  padding: clamp(96px, 12svh, 136px) 0 clamp(112px, 14svh, 152px);
   position: relative;
   contain: layout style;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  background: #07080d;
 }
 
 .beat#b0 {
@@ -507,47 +564,59 @@ html.v3-page body {
 
 .beat#b3 {
   --ac: #818cf8;
-  background: #0a0c14;
+  background:
+    radial-gradient(60% 50% at 75% 45%, rgba(129, 140, 248, 0.08), transparent 70%),
+    linear-gradient(to bottom, #080605 0%, #07080d 18%, #07080d 100%);
 }
 
 .beat#b6 {
   --ac: #2dd4bf;
-  background: #071013;
+  background:
+    radial-gradient(60% 50% at 25% 50%, rgba(45, 212, 191, 0.06), transparent 70%),
+    #07080d;
 }
 
 .beat#b9 {
   --ac: #fb7185;
-  background: #0b0c12;
+  background:
+    radial-gradient(58% 48% at 75% 50%, rgba(251, 113, 133, 0.06), transparent 70%),
+    #07080d;
 }
 
 .beat#b11 {
   --ac: #fb923c;
-  background: #090a0f;
+  background: #07080d;
 }
 
 .beat#experience {
   --ac: #a78bfa;
-  background: #0c0e16;
+  background:
+    radial-gradient(60% 50% at 20% 45%, rgba(167, 139, 250, 0.06), transparent 70%),
+    #07080d;
 }
 
 .beat#b1 {
   --ac: #f59e0b;
-  background: #070b14;
+  background: #07080d;
 }
 
 .beat#b12 {
   --ac: #38bdf8;
-  background: #0a0d15;
+  background:
+    radial-gradient(60% 50% at 75% 45%, rgba(56, 189, 248, 0.06), transparent 70%),
+    #07080d;
 }
 
 .beat#b13 {
   --ac: #a3e635;
-  background: #080c13;
+  background: #07080d;
 }
 
 .beat#about {
   --ac: #e07a47;
-  background: #0c0b10;
+  background:
+    radial-gradient(60% 50% at 25% 50%, rgba(224, 122, 71, 0.06), transparent 70%),
+    #07080d;
 }
 
 .beat#contact {
@@ -561,7 +630,7 @@ html.v3-page body {
 }
 
 .v3-wrap {
-  width: min(1160px, 100% - 108px);
+  width: min(1140px, 100% - 136px);
   margin-inline: auto;
   position: relative;
 }
@@ -1036,14 +1105,13 @@ html.v3-page body {
 
 .product-stack-line {
   width: 100%;
-  max-width: 46ch;
+  max-width: 48ch;
   margin-top: 24px;
   padding-top: 18px;
   border-top: 1px solid color-mix(in srgb, var(--fg) 11%, transparent);
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 14px;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .product-stack-key {
@@ -1054,10 +1122,23 @@ html.v3-page body {
   opacity: 0.52;
 }
 
-.product-stack-val {
-  font: 400 12.5px / 1.45 'JetBrains Mono', monospace;
+.product-stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.product-stack-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  font: 400 12px / 1.35 'JetBrains Mono', monospace;
   color: var(--fg);
-  opacity: 0.8;
+  opacity: 0.84;
 }
 
 .product-panel {
@@ -2286,6 +2367,21 @@ html.v3-page body {
 
   .tl-row {
     grid-template-columns: 82px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .v3-hdr-search-kbd,
+  .v3-hdr-cta {
+    display: none;
+  }
+
+  .v3-hdr-search {
+    padding: 0 10px;
+  }
+
+  #dock {
+    display: none;
   }
 }
 

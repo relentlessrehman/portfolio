@@ -8,12 +8,6 @@ const EXPERIENCE_ITEMS = [
     detail:
       'Building student accommodation infrastructure for Pakistan, leading product strategy, software architecture, backend engineering, and property-owner operations.',
   },
-  {
-    title: 'Technical Contributor, GDGoC NUST (Learn-your-own-x)',
-    period: '2026 - 2027',
-    detail:
-      'Developing hands-on learning modules focused on systems engineering and practical technical education.',
-  },
 ] as const
 
 const RECOGNITION_ITEMS = [

@@ -10,7 +10,8 @@ import {
 import type { CSSProperties, ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { Variants } from 'motion/react'
-import { ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { ArrowLeft, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react'
 import type { LiquidField, Pose } from './liquid-field'
 
 export interface SlideDef {
@@ -135,7 +136,13 @@ export function Rise({
   )
 }
 
-export function Deck({ slides }: { slides: ReadonlyArray<SlideDef> }) {
+export function Deck({
+  slides,
+  backTo,
+}: {
+  slides: ReadonlyArray<SlideDef>
+  backTo?: { to: string; label: string }
+}) {
   const reduced = useReducedMotion() ?? false
   const [index, setIndex] = useState(0)
   const [dir, setDir] = useState(1)
@@ -377,6 +384,15 @@ export function Deck({ slides }: { slides: ReadonlyArray<SlideDef> }) {
   return (
     <div ref={rootRef} className="deck" data-idle={idle || undefined}>
       <div className="deck__aura" aria-hidden />
+      {backTo ? (
+        <div className="deck__top">
+          <Link to={backTo.to} className="deck__back">
+            <ArrowLeft size={14} strokeWidth={1.75} aria-hidden />
+            <span>{backTo.label}</span>
+          </Link>
+          <span className="deck__label">{slide.label}</span>
+        </div>
+      ) : null}
       <p className="deck__rotate">
         Turn your phone sideways for the full view.
       </p>

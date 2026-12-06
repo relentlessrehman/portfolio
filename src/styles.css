@@ -633,18 +633,17 @@
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 50;
-    background: rgb(5 7 14 / 0.72);
+    background: rgb(5 7 14 / 0.82);
     color: var(--color-foreground);
     transition:
-      opacity 0.45s var(--ease-out-quart),
-      translate 0.45s var(--ease-out-quart),
-      visibility 0.45s;
+      background-color 0.25s var(--ease-out-quart),
+      border-color 0.25s var(--ease-out-quart);
   }
 
-  :root[data-film^='film'][data-nav='hidden'] .site-nav {
-    opacity: 0;
-    translate: 0 -8px;
-    visibility: hidden;
+  /* Keep top clearance tight below the 4rem fixed navbar on all secondary routes */
+  #main > .py-section-sm:first-child,
+  #main > .fixed + .py-section-sm {
+    padding-top: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
   }
 
   :root[data-tone='light'] .site-nav {

@@ -11,7 +11,7 @@ export function ReadingProgress() {
   return (
     <motion.div
       aria-hidden
-      className="fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-accent-2 to-accent shadow-[0_0_14px_rgba(56,189,248,0.65)] print:hidden"
+      className="fixed inset-x-0 top-0 z-[55] h-[2px] origin-left bg-gradient-to-r from-accent-2 to-accent shadow-[0_0_12px_rgba(56,189,248,0.55)] print:hidden"
       style={{
         scaleX: reducedMotion ? scaleX : scrollYProgress,
         transition: reducedMotion ? 'none' : undefined,

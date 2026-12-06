@@ -18,6 +18,7 @@ export function ChapterRail({
           className={idx === activeChapterIndex ? 'on' : undefined}
           onClick={(e) => {
             e.preventDefault()
+            e.currentTarget.blur()
             onSelectBeat(chapter.beatIndex)
           }}
         >

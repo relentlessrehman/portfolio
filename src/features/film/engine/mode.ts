@@ -15,7 +15,7 @@ export const MOTION_STORAGE_KEY = 'motion'
 export const MOTION_CHANGE_EVENT = 'film:motion-change'
 
 /* Keep in sync with resolveFilmMode() below. No imports, runs before hydration. */
-export const MODE_SCRIPT = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search).get('film'),m=null;try{m=localStorage.getItem('${MOTION_STORAGE_KEY}')}catch(e){}var r=matchMedia('(prefers-reduced-motion: reduce)').matches,n=navigator,c=n.connection||{},f='film';if(q==='static'||q==='film'||q==='film-lite')f=q;else if(m==='off'||(r&&m!=='on')||!('WebGL2RenderingContext' in window))f='static';else if(c.saveData||(n.deviceMemory||8)<=4||(n.hardwareConcurrency||8)<=4)f='film-lite';d.dataset.film=f;var s=null;try{s=sessionStorage.getItem('intro-seen')}catch(e){}d.dataset.intro=s||f==='static'?'skip':'play';if(location.pathname==='/'&&f!=='static'&&!location.hash)d.dataset.nav='hidden'}catch(e){}})()`
+export const MODE_SCRIPT = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search).get('film'),m=null;try{m=localStorage.getItem('${MOTION_STORAGE_KEY}')}catch(e){}var r=matchMedia('(prefers-reduced-motion: reduce)').matches,n=navigator,c=n.connection||{},f='film';if(q==='static'||q==='film'||q==='film-lite')f=q;else if(m==='off'||(r&&m!=='on')||!('WebGL2RenderingContext' in window))f='static';else if(c.saveData||(n.deviceMemory||8)<=4||(n.hardwareConcurrency||8)<=4)f='film-lite';d.dataset.film=f;var s=null;try{s=sessionStorage.getItem('intro-seen')}catch(e){}d.dataset.intro=s||f==='static'?'skip':'play';delete d.dataset.nav}catch(e){}})()`
 
 export function resolveFilmMode(): FilmMode {
   if (typeof window === 'undefined') return 'static'

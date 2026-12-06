@@ -1,14 +1,19 @@
 import { useEffect, useRef } from 'react'
 import { Link } from '@tanstack/react-router'
-import { X } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import { footerGroups } from '#/config/nav'
+import { openCommandPalette } from '#/features/search/lib/palette-events'
 import { OPEN_MOBILE_NAV_EVENT } from './nav-drawer-events'
 import { MotionToggle } from './MotionToggle'
+
+interface MobileNavDrawerProps {
+  onOpenSearch?: () => void
+}
 
 /**
  * Mobile navigation drawer listing every page across the portfolio.
  */
-export function MobileNavDrawer() {
+export function MobileNavDrawer({ onOpenSearch }: MobileNavDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   function close() {
@@ -37,7 +42,7 @@ export function MobileNavDrawer() {
       <div className="flex h-full flex-col overflow-y-auto rounded-l-2xl border-l border-border bg-[#0c101d] p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-foreground shadow-2xl">
         <div className="flex items-center justify-between border-b border-hairline pb-4">
           <span className="font-mono text-mono-sm tracking-widest text-accent uppercase">
-            Pages
+            Navigation
           </span>
           <button
             type="button"
@@ -49,23 +54,31 @@ export function MobileNavDrawer() {
           </button>
         </div>
 
-        <MotionToggle className="mt-4 -ml-2 text-muted-foreground" />
+        <div className="mt-4 flex items-center justify-between gap-2">
+          <MotionToggle className="-ml-2 text-muted-foreground" />
+          <button
+            type="button"
+            onClick={() => {
+              close()
+              if (onOpenSearch) onOpenSearch()
+              else openCommandPalette()
+            }}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white/[0.03] px-3 py-1.5 text-small text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
+          >
+            <Search className="size-3.5" aria-hidden />
+            Search
+          </button>
+        </div>
 
         <nav aria-label="All pages" className="mt-4 flex-1 space-y-6">
           <div>
             <Link
               to="/"
+              activeOptions={{ exact: true }}
               onClick={close}
               className="block rounded-lg px-2.5 py-2 text-body font-medium text-foreground hover:bg-surface-raised [&.active]:text-accent"
             >
-              Home (3D Showcase)
-            </Link>
-            <Link
-              to="/contact"
-              onClick={close}
-              className="block rounded-lg px-2.5 py-2 text-body font-medium text-foreground hover:bg-surface-raised [&.active]:text-accent"
-            >
-              Contact
+              Home
             </Link>
           </div>
 

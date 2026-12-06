@@ -11,6 +11,11 @@ export interface ProductFeature {
   detail: string
 }
 
+type ProductAction =
+  | { label: string; externalHref: string }
+  | { label: string; to: '/projects/$slug'; slug: string }
+  | { label: string; to: '/projects/madad/presentation' }
+
 export interface ProductShowcaseProps {
   id: string
   sectionHeader?: {
@@ -24,12 +29,42 @@ export interface ProductShowcaseProps {
   stackLine: string
   outcomes: ReadonlyArray<ProductOutcome>
   features: ReadonlyArray<ProductFeature>
-  primaryAction:
-    | { label: string; externalHref: string }
-    | { label: string; to: '/projects/$slug'; slug: string }
-  secondaryAction:
-    | { label: string; to: '/projects/$slug'; slug: string }
-    | { label: string; to: '/projects/madad/presentation' }
+  primaryAction: ProductAction
+  secondaryAction: ProductAction
+}
+
+function ActionButton({
+  action,
+  variant,
+}: {
+  action: ProductAction
+  variant: 'accent' | 'ghost'
+}) {
+  const cls = `v3-btn ${variant}`
+  if ('externalHref' in action) {
+    return (
+      <a
+        className={cls}
+        href={action.externalHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {action.label}
+      </a>
+    )
+  }
+  if ('slug' in action) {
+    return (
+      <Link className={cls} to={action.to} params={{ slug: action.slug }}>
+        {action.label}
+      </Link>
+    )
+  }
+  return (
+    <Link className={cls} to={action.to}>
+      {action.label}
+    </Link>
+  )
 }
 
 export function ProductShowcase({
@@ -45,6 +80,11 @@ export function ProductShowcase({
   primaryAction,
   secondaryAction,
 }: ProductShowcaseProps) {
+  const stackItems = stackLine
+    .split('·')
+    .map((item) => item.trim())
+    .filter(Boolean)
+
   return (
     <section className="beat" id={id}>
       <div className="v3-wrap full-interact">
@@ -82,42 +122,18 @@ export function ProductShowcase({
               style={{ ['--d' as string]: '0.28s' }}
             >
               <span className="product-stack-key">Stack</span>
-              <span className="product-stack-val">{stackLine}</span>
+              <ul className="product-stack-list" aria-label="Technology stack">
+                {stackItems.map((tech) => (
+                  <li key={tech} className="product-stack-chip">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="v3-row r" style={{ ['--d' as string]: '0.32s' }}>
-              {'externalHref' in primaryAction ? (
-                <a
-                  className="v3-btn accent"
-                  href={primaryAction.externalHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {primaryAction.label}
-                </a>
-              ) : (
-                <Link
-                  className="v3-btn accent"
-                  to={primaryAction.to}
-                  params={{ slug: primaryAction.slug }}
-                >
-                  {primaryAction.label}
-                </Link>
-              )}
-
-              {'slug' in secondaryAction ? (
-                <Link
-                  className="v3-btn ghost"
-                  to={secondaryAction.to}
-                  params={{ slug: secondaryAction.slug }}
-                >
-                  {secondaryAction.label}
-                </Link>
-              ) : (
-                <Link className="v3-btn ghost" to={secondaryAction.to}>
-                  {secondaryAction.label}
-                </Link>
-              )}
+              <ActionButton action={primaryAction} variant="accent" />
+              <ActionButton action={secondaryAction} variant="ghost" />
             </div>
           </div>
 

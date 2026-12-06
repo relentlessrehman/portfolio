@@ -16,7 +16,7 @@ export function StatusBadge({ status, className }: { status: ProjectStatus; clas
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-0.5 text-small text-muted-foreground',
+        'inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10.5px] tracking-[0.04em] text-foreground/85',
         className,
       )}
     >

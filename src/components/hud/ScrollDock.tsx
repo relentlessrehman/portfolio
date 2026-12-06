@@ -19,13 +19,15 @@ export function ScrollDock({
   onToggleCruise,
 }: ScrollDockProps) {
   const activeChapter = CHAPTERS.at(activeChapterIndex) ?? CHAPTERS[0]
+  const isHidden =
+    activeChapterIndex === 0 || activeChapterIndex === CHAPTERS.length - 1
 
   return (
     <div
       id="dock"
       role="toolbar"
       aria-label="Scroll and navigation controls"
-      className={activeChapterIndex === 0 ? 'dock-hidden' : undefined}
+      className={isHidden ? 'dock-hidden' : undefined}
     >
       <button
         className="v3-dock-btn"

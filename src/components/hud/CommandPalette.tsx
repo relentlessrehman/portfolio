@@ -1,11 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
+import { Search } from 'lucide-react'
+import { content } from '#/content'
+import { posts } from '#/features/writing/lib/posts'
 import { CHAPTERS } from '#/features/portfolio-v3/config/chapters'
 
 interface CommandItem {
   id: string
   label: string
   meta: string
+  keywords?: string
   run: () => void
 }
 
@@ -32,14 +36,96 @@ export function CommandPalette({
   const [selectedIndex, setSelectedIndex] = useState(0)
 
   const commands = useMemo<Array<CommandItem>>(() => {
+    const projectCommands: Array<CommandItem> = content.projects.map((p) => ({
+      id: `proj-${p.slug}`,
+      label: p.name,
+      meta: 'Case study',
+      keywords: `${p.tagline} ${p.techStack.join(' ')} ${p.status}`,
+      run: () => {
+        void navigate({ to: '/projects/$slug', params: { slug: p.slug } })
+      },
+    }))
+    const writingCommands: Array<CommandItem> = posts.map((post) => ({
+      id: `post-${post.slug}`,
+      label: post.title,
+      meta: 'Article',
+      keywords: `${post.description} ${post.tags.join(' ')}`,
+      run: () => {
+        void navigate({ to: '/writing/$slug', params: { slug: post.slug } })
+      },
+    }))
     const chapterCommands: Array<CommandItem> = CHAPTERS.map((c) => ({
       id: `ch-${c.id}`,
       label: `${c.num} · ${c.name}`,
-      meta: 'Chapter',
+      meta: 'Section',
       run: () => onSelectBeat(c.beatIndex),
     }))
     return [
+      {
+        id: 'route-projects',
+        label: 'All Engineering Case Studies',
+        meta: 'Page',
+        run: () => {
+          void navigate({ to: '/projects' })
+        },
+      },
+      {
+        id: 'route-writing',
+        label: 'Engineering Blog & Notes',
+        meta: 'Page',
+        run: () => {
+          void navigate({ to: '/writing' })
+        },
+      },
+      {
+        id: 'route-about',
+        label: 'About Abdul Rehman',
+        meta: 'Page',
+        run: () => {
+          void navigate({ to: '/about' })
+        },
+      },
+      {
+        id: 'route-skills',
+        label: 'Skills & Systems Stack',
+        meta: 'Page',
+        run: () => {
+          void navigate({ to: '/skills' })
+        },
+      },
+      {
+        id: 'route-timeline',
+        label: 'Engineering Timeline',
+        meta: 'Page',
+        run: () => {
+          void navigate({ to: '/timeline' })
+        },
+      },
+      {
+        id: 'route-resume',
+        label: 'View Résumé',
+        meta: 'Page',
+        run: () => {
+          void navigate({ to: '/resume' })
+        },
+      },
+      {
+        id: 'route-contact',
+        label: 'Contact Page',
+        meta: 'Page',
+        run: () => {
+          void navigate({ to: '/contact' })
+        },
+      },
+      ...projectCommands,
+      ...writingCommands,
       ...chapterCommands,
+      {
+        id: 'act-email',
+        label: `Copy Email (${content.profile.email})`,
+        meta: 'Action',
+        run: onCopyEmail,
+      },
       {
         id: 'ctrl-cruise',
         label: 'Toggle Guided Auto-Cruise',
@@ -51,12 +137,6 @@ export function CommandPalette({
         label: 'Toggle Smooth Scroll Physics',
         meta: 'Control',
         run: onToggleSmooth,
-      },
-      {
-        id: 'act-email',
-        label: 'Copy Email (relentlessrehman@gmail.com)',
-        meta: 'Action',
-        run: onCopyEmail,
       },
       {
         id: 'ext-stayza',
@@ -90,71 +170,17 @@ export function CommandPalette({
           )
         },
       },
-      {
-        id: 'route-resume',
-        label: 'View Résumé',
-        meta: 'Page',
-        run: () => {
-          void navigate({ to: '/resume' })
-        },
-      },
-      {
-        id: 'route-writing',
-        label: 'All Engineering Articles',
-        meta: 'Page',
-        run: () => {
-          void navigate({ to: '/writing' })
-        },
-      },
-      {
-        id: 'route-projects',
-        label: 'All Case Studies',
-        meta: 'Page',
-        run: () => {
-          void navigate({ to: '/projects' })
-        },
-      },
-      {
-        id: 'route-about',
-        label: 'About Abdul Rehman',
-        meta: 'Page',
-        run: () => {
-          void navigate({ to: '/about' })
-        },
-      },
-      {
-        id: 'route-skills',
-        label: 'Skills & Tech Stack',
-        meta: 'Page',
-        run: () => {
-          void navigate({ to: '/skills' })
-        },
-      },
-      {
-        id: 'route-timeline',
-        label: 'Engineering Timeline',
-        meta: 'Page',
-        run: () => {
-          void navigate({ to: '/timeline' })
-        },
-      },
-      {
-        id: 'route-contact',
-        label: 'Contact Page',
-        meta: 'Page',
-        run: () => {
-          void navigate({ to: '/contact' })
-        },
-      },
     ]
   }, [navigate, onCopyEmail, onSelectBeat, onToggleCruise, onToggleSmooth])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    if (!q) return commands
+    if (!q) return commands.slice(0, 12)
     return commands.filter(
       (c) =>
-        c.label.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q),
+        c.label.toLowerCase().includes(q) ||
+        c.meta.toLowerCase().includes(q) ||
+        (c.keywords?.toLowerCase().includes(q) ?? false),
     )
   }, [commands, query])
 
@@ -212,9 +238,10 @@ export function CommandPalette({
     >
       <div id="cmd-modal">
         <div className="cmd-top">
-          <span className="v3-mono" style={{ color: '#38bdf8' }}>
-            ⌘K
-          </span>
+          <Search
+            className="size-4 shrink-0 text-[#38bdf8]"
+            aria-hidden
+          />
           <input
             ref={inputRef}
             id="cmd-input"
@@ -224,7 +251,7 @@ export function CommandPalette({
               setQuery(e.target.value)
               setSelectedIndex(0)
             }}
-            placeholder="Jump to chapter, project, or action..."
+            placeholder="Search case studies, writing, pages, or jump to section…"
             autoComplete="off"
           />
           <button
@@ -240,7 +267,7 @@ export function CommandPalette({
         <div className="cmd-list" id="cmd-list">
           {filtered.length === 0 ? (
             <div style={{ padding: '16px', opacity: 0.6, fontSize: '13px' }}>
-              No matching commands.
+              No matching results.
             </div>
           ) : (
             filtered.map((item, idx) => (

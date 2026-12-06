@@ -19,7 +19,7 @@ interface RevealProps {
 export function Reveal({ children, delay = 0, className }: RevealProps) {
   const reducedMotion = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-48px' })
+  const inView = useInView(ref, { once: true, margin: '40px 0px' })
   const [belowFold, setBelowFold] = useState(false)
   const [visible, setVisible] = useState(true)
 

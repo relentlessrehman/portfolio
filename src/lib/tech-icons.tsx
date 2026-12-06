@@ -19,6 +19,7 @@ import {
   SiNodedotjs,
   SiNpm,
   SiPostgresql,
+  SiNextdotjs,
   SiPython,
   SiReact,
   SiResend,
@@ -44,6 +45,8 @@ import {
   Database,
   Layers,
   LayoutTemplate,
+  Lock,
+  MapPin,
   Network,
   Server,
   ServerCog,
@@ -76,15 +79,17 @@ const techIcons: Record<string, TechIconEntry> = {
   // Languages
   Python: { icon: SiPython, color: '#3776AB' },
   Java: { icon: FaJava, color: '#4A90D9' },
-  'C++': { icon: SiCplusplus, color: '#00599C' },
+  'C++': { icon: SiCplusplus, color: '#4D9DE0' },
   JavaScript: { icon: SiJavascript, color: '#F7DF1E' },
-  TypeScript: { icon: SiTypescript, color: '#3178C6' },
+  TypeScript: { icon: SiTypescript, color: '#4B93E6' },
   HTML: { icon: SiHtml5, color: '#E34F26' },
   CSS: { icon: SiCss, color: '#2F9FE0' },
   SQL: { icon: Database },
 
   // Frontend
   React: { icon: SiReact, color: '#61DAFB' },
+  'Next.js': { icon: SiNextdotjs },
+  'Three.js': { icon: Boxes, color: '#A5B4FC' },
   'Tailwind CSS': { icon: SiTailwindcss, color: '#06B6D4' },
   'shadcn/ui': { icon: SiShadcnui },
   'Framer Motion': { icon: SiFramer, color: '#4D7CFF' },
@@ -101,15 +106,17 @@ const techIcons: Record<string, TechIconEntry> = {
   'Node.js': { icon: SiNodedotjs, color: '#5FA04E' },
   FastAPI: { icon: SiFastapi, color: '#05998B' },
   'REST APIs': { icon: Webhook },
+  'Web Crypto': { icon: Lock, color: '#10B981' },
   Supabase: { icon: SiSupabase, color: '#3ECF8E' },
   'Supabase Auth': { icon: SiSupabase, color: '#3ECF8E' },
   Hibernate: { icon: SiHibernate, color: '#94A3AC' },
 
   // Database
-  PostgreSQL: { icon: SiPostgresql, color: '#6E9BF2' },
+  PostgreSQL: { icon: SiPostgresql, color: '#7FB0FF' },
+  PostGIS: { icon: MapPin, color: '#38BDF8' },
   MySQL: { icon: SiMysql, color: '#5D9AC7' },
   MariaDB: { icon: SiMariadb, color: '#C0765A' },
-  SQLite: { icon: SiSqlite, color: '#4A90D9' },
+  SQLite: { icon: SiSqlite, color: '#60A5FA' },
   Firebase: { icon: SiFirebase, color: '#FFCA28' },
 
   // Tools

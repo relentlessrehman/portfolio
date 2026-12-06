@@ -9,6 +9,7 @@ import { ScrollDock } from '#/components/hud/ScrollDock'
 import { CommandPalette } from '#/components/hud/CommandPalette'
 import { Toast } from '#/components/hud/Toast'
 import { CustomCursor } from '#/components/hud/CustomCursor'
+import { MobileNavDrawer } from '#/components/layout/MobileNavDrawer'
 import { useFluidScroll } from '#/hooks/useFluidScroll'
 import { BEATS } from '#/features/portfolio-v3/config/chapters'
 import { IntroSection } from './components/sections/IntroSection'
@@ -80,6 +81,18 @@ export function PortfolioV3() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setCmdOpen((prev) => !prev)
+      } else if (
+        e.key === '/' &&
+        !cmdOpenRef.current &&
+        !(
+          e.target instanceof HTMLElement &&
+          (e.target.tagName === 'INPUT' ||
+            e.target.tagName === 'TEXTAREA' ||
+            e.target.isContentEditable)
+        )
+      ) {
+        e.preventDefault()
+        setCmdOpen(true)
       }
     }
     window.addEventListener('keydown', handleGlobalCmdKey)
@@ -206,6 +219,8 @@ export function PortfolioV3() {
         onToggleSmooth={toggleSmooth}
         onCopyEmail={handleCopyEmail}
       />
+
+      <MobileNavDrawer onOpenSearch={() => setCmdOpen(true)} />
 
       <main className="v3-main" ref={mainRef}>
         <IntroSection />

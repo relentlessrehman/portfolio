@@ -139,10 +139,7 @@ export function CommandPalette() {
     >
       <div onKeyDown={handleKeyDown}>
         <div className="flex items-center gap-2.5 border-b border-border px-4">
-          <span className="font-mono text-mono-sm text-accent" aria-hidden>
-            ⌘K
-          </span>
-          <Search className="sr-only" aria-hidden />
+          <Search className="size-4 shrink-0 text-accent" aria-hidden />
           <input
             ref={inputRef}
             value={query}
@@ -159,9 +156,13 @@ export function CommandPalette() {
             aria-activedescendant={activeOptionId}
             aria-autocomplete="list"
           />
-          <kbd className="hidden shrink-0 rounded-md border border-border px-2 py-1 font-mono text-[10px] text-muted-foreground uppercase sm:inline">
+          <button
+            type="button"
+            onClick={close}
+            className="shrink-0 rounded-md border border-border px-2 py-1 font-mono text-[10px] text-muted-foreground uppercase transition-colors hover:border-border-strong hover:text-foreground"
+          >
             Esc
-          </kbd>
+          </button>
         </div>
         <div
           id={LISTBOX_ID}

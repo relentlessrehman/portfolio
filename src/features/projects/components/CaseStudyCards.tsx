@@ -11,14 +11,14 @@ import type {
 
 export function LessonCards({ items }: { items: Array<string> }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <ul className="grid gap-3.5 sm:grid-cols-2">
       {items.map((lesson) => (
         <li
           key={lesson.slice(0, 40)}
-          className="flex gap-3 rounded-md border border-border bg-surface p-5"
+          className="flex gap-3 rounded-2xl border border-white/[0.1] bg-[#0c1120]/85 p-4.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
         >
           <Lightbulb className="mt-1 size-4 shrink-0 text-accent" aria-hidden />
-          <p className="text-body text-muted-foreground">{lesson}</p>
+          <p className="text-[14px] leading-[1.62] text-foreground/85">{lesson}</p>
         </li>
       ))}
     </ul>
@@ -44,19 +44,21 @@ export function ChallengeCards({ items }: { items: Array<string | Challenge> }) 
         ) : (
           <div
             key={item.challenge.slice(0, 40)}
-            className="rounded-md border border-border bg-surface p-6"
+            className="rounded-2xl border border-white/[0.1] bg-[#0c1120]/85 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
           >
-            <h3 className="text-body font-medium text-foreground">{item.challenge}</h3>
-            <dl className="mt-4 space-y-3">
+            <h3 className="font-display text-[1.0625rem] font-semibold tracking-[-0.015em] text-foreground">
+              {item.challenge}
+            </h3>
+            <dl className="mt-3.5 space-y-2.5">
               {challengeRows.map(([key, label]) => {
                 const value = item[key]
                 if (!value) return null
                 return (
-                  <div key={key} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-4">
-                    <dt className="font-mono text-mono-sm text-subtle-foreground uppercase">
+                  <div key={key} className="grid gap-1 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
+                    <dt className="font-mono text-[10.5px] tracking-[0.08em] text-muted-foreground uppercase">
                       {label}
                     </dt>
-                    <dd className="text-body text-muted-foreground">{value}</dd>
+                    <dd className="text-[14px] leading-[1.6] text-foreground/85">{value}</dd>
                   </div>
                 )
               })}
@@ -79,24 +81,29 @@ export function TradeoffCards({ items }: { items: Array<string | Tradeoff> }) {
             {item}
           </p>
         ) : (
-          <div key={item.decision} className="rounded-md border border-border bg-surface p-6">
-            <h3 className="flex items-center gap-2 text-body font-medium text-foreground">
+          <div
+            key={item.decision}
+            className="rounded-2xl border border-white/[0.1] bg-[#0c1120]/85 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+          >
+            <h3 className="flex items-center gap-2 font-display text-[1.0625rem] font-semibold tracking-[-0.015em] text-foreground">
               <Scale className="size-4 text-accent" aria-hidden />
               {item.decision}
             </h3>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
               {item.options.map((option) => (
                 <div
                   key={option.name}
                   className={cn(
-                    'rounded-md border p-4',
-                    option.chosen ? 'border-accent bg-accent-muted' : 'border-border',
+                    'rounded-xl border p-4',
+                    option.chosen
+                      ? 'border-accent/50 bg-white/[0.035]'
+                      : 'border-white/[0.08] bg-transparent',
                   )}
                 >
                   <p className="flex items-center justify-between gap-2 text-body font-medium text-foreground">
                     {option.name}
                     {option.chosen ? (
-                      <span className="rounded-full border border-accent px-2 py-0.5 font-mono text-mono-sm text-accent">
+                      <span className="rounded-full border border-accent/45 bg-accent-muted px-2.5 py-0.5 font-mono text-[10.5px] text-accent">
                         Chosen
                       </span>
                     ) : null}
@@ -164,7 +171,7 @@ export function RoadmapCards({ items }: { items: Array<string | RoadmapItem> }) 
         return (
           <li
             key={normalized.title}
-            className="rounded-md border border-border bg-surface p-5"
+            className="rounded-2xl border border-white/[0.1] bg-[#0c1120]/85 p-4.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
           >
             <p className={cn('flex items-center gap-2 font-mono text-mono-sm', config.className)}>
               <Icon className="size-4" aria-hidden />

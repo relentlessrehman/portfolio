@@ -1,6 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
+import { Search } from 'lucide-react'
+import { primaryNav } from '#/config/nav'
 import { BrandMark } from '#/components/shared/BrandMark'
+import { openMobileNav } from '#/components/layout/nav-drawer-events'
 
 interface TopHeaderProps {
   onJumpTop: () => void
@@ -8,33 +11,29 @@ interface TopHeaderProps {
   onOpenCommandPalette: () => void
 }
 
-const CENTER_LINKS = [
-  { label: 'Projects', to: '/projects' },
-  { label: 'Writing', to: '/writing' },
-  { label: 'About', to: '/about' },
-  { label: 'Résumé', to: '/resume' },
-] as const
-
-const MOBILE_EXTRA_LINKS = [
-  { label: 'Skills', to: '/skills' },
-  { label: 'Timeline', to: '/timeline' },
-] as const
-
 export function TopHeader({
   onJumpTop,
   onJumpContact,
   onOpenCommandPalette,
 }: TopHeaderProps) {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <header id="hdr">
+    <header id="hdr" className={scrolled ? 'scrolled' : undefined}>
       <a
         className="v3-brand"
         href="#b0"
         onClick={(e) => {
           e.preventDefault()
-          setMenuOpen(false)
           onJumpTop()
         }}
       >
@@ -43,85 +42,45 @@ export function TopHeader({
       </a>
 
       <nav className="v3-nav" aria-label="Primary pages">
-        <a
-          className="v3-nav-link active"
-          href="#b0"
-          onClick={(e) => {
-            e.preventDefault()
-            onJumpTop()
-          }}
-        >
-          Home
-        </a>
-        {CENTER_LINKS.map((item) => (
-          <Link key={item.to} className="v3-nav-link" to={item.to}>
+        {primaryNav.map((item) => (
+          <Link key={item.href} className="v3-nav-link" to={item.href}>
             {item.label}
           </Link>
         ))}
       </nav>
 
       <div className="v3-hdr-actions">
+        <button
+          type="button"
+          onClick={onOpenCommandPalette}
+          aria-label="Search site (Ctrl+K or /)"
+          className="v3-hdr-search"
+        >
+          <Search className="size-3.5" aria-hidden />
+          <span className="v3-hdr-search-kbd">Ctrl K</span>
+        </button>
+
         <a
-          className="v3-hdr-btn primary"
+          className="v3-hdr-btn primary v3-hdr-cta"
           href="#contact"
           onClick={(e) => {
             e.preventDefault()
-            setMenuOpen(false)
             onJumpContact()
           }}
         >
-          <span>Get in Touch</span>
+          <span>Contact</span>
           <span aria-hidden>↗</span>
         </a>
+
         <button
           className="v3-hdr-btn v3-mobile-menu-btn"
           type="button"
-          aria-expanded={menuOpen}
-          aria-label="Toggle site menu"
-          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-label="Open site menu"
+          onClick={openMobileNav}
         >
-          {menuOpen ? 'Close' : 'Menu'}
+          Menu
         </button>
       </div>
-
-      {menuOpen ? (
-        <nav className="v3-mobile-menu" aria-label="Mobile page navigation">
-          <a
-            className="v3-mobile-link"
-            href="#b0"
-            onClick={(e) => {
-              e.preventDefault()
-              setMenuOpen(false)
-              onJumpTop()
-            }}
-          >
-            <span>Home</span>
-            <span aria-hidden>↑</span>
-          </a>
-          {[...CENTER_LINKS, ...MOBILE_EXTRA_LINKS].map((item) => (
-            <Link
-              key={item.to}
-              className="v3-mobile-link"
-              to={item.to}
-              onClick={() => setMenuOpen(false)}
-            >
-              <span>{item.label}</span>
-              <span aria-hidden>↗</span>
-            </Link>
-          ))}
-          <button
-            type="button"
-            className="v3-mobile-link"
-            onClick={() => {
-              setMenuOpen(false)
-              onOpenCommandPalette()
-            }}
-          >
-            <span>Jump</span>
-            <span aria-hidden>⌘K</span>
-          </button>
-        </nav>
-      ) : null}
     </header>
   )
 }

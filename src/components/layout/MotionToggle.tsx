@@ -10,7 +10,13 @@ import { cn } from '#/lib/utils'
  * MOTION: ON / OFF overrides the OS reduced-motion setting in both
  * directions and switches the film live (ACCESSIBILITY.md §1).
  */
-export function MotionToggle({ className }: { className?: string }) {
+export function MotionToggle({
+  className,
+  dotClassName,
+}: {
+  className?: string
+  dotClassName?: string
+}) {
   const [on, setOn] = useState<boolean | null>(null)
 
   useEffect(() => {
@@ -34,7 +40,7 @@ export function MotionToggle({ className }: { className?: string }) {
         aria-hidden
         className={cn(
           'size-1.5 rounded-full',
-          on ? 'bg-accent' : 'bg-subtle-foreground',
+          on ? (dotClassName ?? 'bg-accent') : 'bg-subtle-foreground',
         )}
       />
       Motion: {on === null ? '…' : on ? 'On' : 'Off'}

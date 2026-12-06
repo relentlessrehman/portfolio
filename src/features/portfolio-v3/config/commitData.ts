@@ -31,7 +31,7 @@ const SPRINT_LABELS: Record<string, string> = {
   '2026-08': 'Madad C++ Retrieval Engine',
   '2026-09': 'CampusFlow & Fractal Lab',
   '2026-10': 'SnapType MIT Open-Source Release',
-  '2026-11': 'LimitTrack & Learn-your-own-x',
+  '2026-11': 'LimitTrack',
   '2026-12': 'DukaanOS, Password Lab & Portfolio',
 }
 

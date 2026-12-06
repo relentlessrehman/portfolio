@@ -90,6 +90,13 @@ function RootLayout() {
     select: (matches) => matches.some((match) => match.staticData.bare),
   })
 
+  useEffect(() => {
+    if (!bare) {
+      delete document.documentElement.dataset.nav
+      delete document.documentElement.dataset.tone
+    }
+  }, [bare])
+
   if (bare) {
     return (
       <>
@@ -109,7 +116,7 @@ function RootLayout() {
         Skip to content
       </a>
       <Navbar />
-      <main id="main" className="relative z-10 flex-1 pt-24">
+      <main id="main" className="relative z-10 flex-1 pt-16">
         <Outlet />
       </main>
       <Footer />
