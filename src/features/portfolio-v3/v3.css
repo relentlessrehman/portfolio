@@ -111,16 +111,13 @@ html.v3-page body {
   );
   transition:
     background-color 0.28s var(--v3-ease-out),
-    border-color 0.28s var(--v3-ease-out),
-    backdrop-filter 0.28s var(--v3-ease-out);
+    border-color 0.28s var(--v3-ease-out);
   pointer-events: none;
 }
 
 #hdr.scrolled {
-  background: rgba(5, 7, 14, 0.84);
+  background: rgba(5, 7, 14, 0.92);
   border-bottom-color: rgba(244, 246, 251, 0.08);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
 }
 
 #hdr > * {
@@ -246,13 +243,11 @@ html.v3-page body {
   opacity: 1;
   background: linear-gradient(
     155deg,
-    rgba(218, 242, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.03) 48%,
-    rgba(180, 226, 255, 0.1) 100%
+    rgba(218, 242, 255, 0.16) 0%,
+    rgba(18, 24, 38, 0.72) 48%,
+    rgba(180, 226, 255, 0.12) 100%
   );
   border: 1px solid rgba(224, 244, 255, 0.36);
-  -webkit-backdrop-filter: blur(8px) saturate(195%) brightness(1.08);
-  backdrop-filter: url(#liquid-ice-warp) blur(5px) saturate(200%) brightness(1.08);
   box-shadow:
     inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
     inset 0 -2px 3px rgba(10, 28, 52, 0.42),
@@ -464,10 +459,8 @@ html.v3-page body {
   gap: 3px;
   padding: 4px 6px;
   border-radius: 999px;
-  background: rgba(7, 8, 13, 0.84);
+  background: rgba(7, 8, 13, 0.92);
   border: 1px solid rgba(244, 246, 251, 0.12);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
   max-width: calc(100vw - 24px);
   transition:
@@ -620,9 +613,13 @@ html.v3-page body {
 }
 
 .beat#contact {
-  --ac: #38bdf8;
-  background: transparent;
+  --ac: #f18a50;
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #08090d;
   border-bottom: 0;
+  pointer-events: auto;
 }
 
 .beat.compact {
@@ -749,13 +746,11 @@ html.v3-page body {
   cursor: pointer;
   background: linear-gradient(
     155deg,
-    rgba(218, 242, 255, 0.13) 0%,
-    rgba(255, 255, 255, 0.03) 46%,
+    rgba(218, 242, 255, 0.14) 0%,
+    rgba(16, 22, 36, 0.72) 46%,
     rgba(180, 226, 255, 0.1) 100%
   );
   border: 1px solid rgba(224, 244, 255, 0.38);
-  -webkit-backdrop-filter: blur(8px) saturate(200%) brightness(1.1);
-  backdrop-filter: url(#liquid-ice-warp) blur(5px) saturate(210%) contrast(1.06) brightness(1.1);
   box-shadow:
     inset 0 2px 1.5px rgba(255, 255, 255, 0.82),
     inset 0 -2.5px 4px rgba(8, 25, 48, 0.45),

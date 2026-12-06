@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { content } from '#/content'
-import { StageCanvas } from '#/components/three/StageCanvas'
 import { createInitialStageState } from '#/components/three/types'
 import type { StageSyncState } from '#/components/three/types'
 import { TopHeader } from '#/components/hud/TopHeader'
@@ -8,7 +7,6 @@ import { ChapterRail } from '#/components/hud/ChapterRail'
 import { ScrollDock } from '#/components/hud/ScrollDock'
 import { CommandPalette } from '#/components/hud/CommandPalette'
 import { Toast } from '#/components/hud/Toast'
-import { CustomCursor } from '#/components/hud/CustomCursor'
 import { MobileNavDrawer } from '#/components/layout/MobileNavDrawer'
 import { useFluidScroll } from '#/hooks/useFluidScroll'
 import { BEATS } from '#/features/portfolio-v3/config/chapters'
@@ -139,57 +137,13 @@ export function PortfolioV3() {
 
   return (
     <div className="v3-root">
-      <svg
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          width: 0,
-          height: 0,
-          overflow: 'hidden',
-          pointerEvents: 'none',
-        }}
-      >
-        <defs>
-          <filter
-            id="liquid-ice-warp"
-            x="-8%"
-            y="-8%"
-            width="116%"
-            height="116%"
-          >
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.012 0.028"
-              numOctaves="2"
-              seed="7"
-              result="noise"
-            />
-            <feGaussianBlur
-              in="noise"
-              stdDeviation="1.4"
-              result="smoothNoise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="smoothNoise"
-              scale="14"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      </svg>
-
       <div id="intro" aria-hidden="true">
         <p className="intro-wordmark">Abdul Rehman</p>
       </div>
 
       <div id="aura" aria-hidden="true" />
-      <StageCanvas stageRef={stageRef} />
-      <div className="v3-grain" aria-hidden="true" />
       <div id="progress-bar" ref={progBarRef} aria-hidden="true" />
       <Toast message={toastMsg} />
-      <CustomCursor reducedMotion={reducedMotion} />
 
       <TopHeader
         onJumpTop={scrollToTop}
