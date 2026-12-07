@@ -11,7 +11,7 @@ export function StayzaSection() {
       }}
       categoryLabel="01 · Student Accommodation Infrastructure"
       title="Stayza."
-      description="Student accommodation infrastructure connecting university students across Pakistan with verified hostels, shared flats, and private rooms built around discovery, verification, and live availability."
+      description="Student accommodation infrastructure founded and led by CEO Abdul Rehman, connecting university students across Pakistan with verified hostels, shared flats, and private rooms built around discovery, verification, and live availability."
       special="Combines product engineering, trust infrastructure, and real-world marketplace operations to solve a persistent student housing problem with zero broker commission."
       stackLine="TypeScript · React · TanStack Start · Supabase · PostgreSQL · PostGIS"
       outcomes={[

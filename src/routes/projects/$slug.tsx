@@ -8,6 +8,7 @@ import {
   FileText,
 } from 'lucide-react'
 import { content, projectBySlug, relatedProjects } from '#/content'
+import { posts } from '#/features/writing/lib/posts'
 import { seoHead } from '#/lib/seo/meta'
 import { projectJsonLd } from '#/lib/seo/jsonld'
 import { getTechIcon } from '#/lib/tech-icons'
@@ -101,6 +102,9 @@ function ProjectDetail() {
   const { project } = Route.useLoaderData()
   const sections = caseStudySections(project)
   const related = relatedProjects(project.slug)
+  const relatedArticles = posts.filter((post) =>
+    post.relatedProjects.includes(project.slug),
+  )
   const canonicalUrl = `${content.seo.url}/projects/${project.slug}`
 
   const currentIndex = content.projects.findIndex(
@@ -371,6 +375,31 @@ function ProjectDetail() {
             ) : null}
           </div>
         </nav>
+
+        {relatedArticles.length > 0 ? (
+          <section className="mt-12 border-t border-hairline pt-12 print:hidden">
+            <h2 className="mb-6 font-display text-title-2 font-semibold tracking-[-0.025em] text-foreground">
+              Related writing
+            </h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {relatedArticles.map((article) => (
+                <Link
+                  key={article.slug}
+                  to="/writing/$slug"
+                  params={{ slug: article.slug }}
+                  className="group block rounded-2xl border border-border bg-[#0c101d]/75 p-5 transition-colors hover:border-accent"
+                >
+                  <h3 className="font-display text-body font-semibold text-foreground transition-colors group-hover:text-accent">
+                    {article.title}
+                  </h3>
+                  <p className="mt-2 text-small text-muted-foreground">
+                    {article.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {related.length > 0 ? (
           <section className="mt-12 border-t border-hairline pt-12 print:hidden">

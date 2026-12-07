@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { ArrowUpRight } from 'lucide-react'
 import { publishedExperience } from '#/content'
 import { seoHead } from '#/lib/seo/meta'
-import { webPageJsonLd } from '#/lib/seo/jsonld'
+import { experiencePageJsonLd } from '#/lib/seo/jsonld'
 import { JsonLd } from '#/components/shared/JsonLd'
 import { Breadcrumbs } from '#/components/shared/Breadcrumbs'
 import { Container } from '#/components/shared/Container'
@@ -13,9 +13,9 @@ import { Reveal } from '#/components/motion/Reveal'
 export const Route = createFileRoute('/experience')({
   head: () =>
     seoHead({
-      title: 'Experience',
+      title: 'Experience — Founder & CEO of Stayza',
       description:
-        'Founder, full-stack, and systems engineering roles held by Abdul Rehman.',
+        'Founder & CEO of Stayza (stayza.pk) and Technical Contributor at GDGoC NUST: product architecture, full-stack engineering, and team leadership by Abdul Rehman.',
       path: '/experience',
     }),
   component: ExperiencePage,
@@ -35,14 +35,7 @@ function ExperiencePage() {
           items={[{ name: 'Home', path: '/' }, { name: 'Experience' }]}
         />
       </div>
-      <JsonLd
-        data={webPageJsonLd({
-          path: '/experience',
-          name: 'Experience & Leadership — Abdul Rehman',
-          description:
-            'Founder, full-stack, and systems engineering roles held by Abdul Rehman.',
-        })}
-      />
+      <JsonLd data={experiencePageJsonLd()} />
       <SectionHeader
         as="h1"
         eyebrow="Experience & Leadership"

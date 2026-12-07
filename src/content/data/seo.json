@@ -2,8 +2,8 @@
   "url": "https://iamabdulrehman.vercel.app",
   "siteName": "Abdul Rehman",
   "titleTemplate": "%s | Abdul Rehman",
-  "defaultTitle": "Abdul Rehman | Founder of Stayza, Full-Stack & Systems Engineer",
-  "defaultDescription": "Abdul Rehman: NUST CS student in Islamabad, Founder & CEO of Stayza, and builder of CampusFlow, Madad, DukaanOS, and LimitTrack. Explore his projects and engineering notes.",
+  "defaultTitle": "Abdul Rehman | Founder & CEO of Stayza, Software Engineer",
+  "defaultDescription": "Abdul Rehman is the Founder & CEO of Stayza (stayza.pk), a verified student housing marketplace in Pakistan, and a BS Computer Science student at NUST SEECS building full-stack and systems software.",
   "defaultOgImage": "/og/default.png",
   "locale": "en_US"
 }

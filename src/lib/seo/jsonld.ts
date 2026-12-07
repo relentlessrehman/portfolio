@@ -23,9 +23,58 @@ function stayzaOrganizationEntity() {
     '@type': 'Organization',
     '@id': stayza,
     name: 'Stayza',
+    alternateName: ['Stayza PK', 'Stayza Pakistan'],
     url: 'https://www.stayza.pk',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://www.stayza.pk/favicon-512.png',
+      width: 512,
+      height: 512,
+    },
     ...(stayzaProject ? { description: stayzaProject.summary } : {}),
+    disambiguatingDescription:
+      'Pakistani student hostel and accommodation discovery platform operating at https://www.stayza.pk across 8 cities and 260 university campuses, founded by CEO Abdul Rehman.',
+    foundingDate: '2026-04',
     founder: { '@id': person },
+    knowsAbout: [
+      'Student accommodation in Pakistan',
+      'Verified hostels in Pakistan',
+      'University off-campus housing',
+      'Two-tier property verification',
+    ],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Islamabad',
+      addressCountry: 'PK',
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Pakistan',
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        email: 'rehman@stayza.pk',
+        contactType: 'founder and partnerships',
+        areaServed: 'PK',
+        availableLanguage: ['English', 'Urdu'],
+      },
+      {
+        '@type': 'ContactPoint',
+        email: 'support@stayza.pk',
+        contactType: 'customer support',
+        areaServed: 'PK',
+        availableLanguage: ['English', 'Urdu'],
+      },
+    ],
+    sameAs: [
+      'https://www.stayza.pk/about',
+      'https://www.stayza.pk/founder',
+      'https://www.linkedin.com/company/stayza/',
+      'https://www.instagram.com/stayza.pk',
+      'https://www.facebook.com/profile.php?id=61591812860560',
+      'https://www.youtube.com/@stayzapk',
+    ],
   }
 }
 
@@ -107,9 +156,12 @@ function personEntity() {
     worksFor: { '@id': stayza },
     affiliation: { '@id': stayza },
     ...(verifiedAwards.length > 0 ? { award: verifiedAwards } : {}),
-    sameAs: socials
-      .filter((link) => link.platform !== 'email')
-      .map((link) => link.url),
+    sameAs: [
+      ...socials
+        .filter((link) => link.platform !== 'email')
+        .map((link) => link.url),
+      'https://www.stayza.pk/founder',
+    ],
   }
 }
 
@@ -265,10 +317,11 @@ export function projectJsonLd(project: {
   seo?: { keywords?: Array<string> }
 }) {
   const { seo } = content
-  const { person, website } = ids()
+  const { person, website, stayza } = ids()
   const pageUrl = `${seo.url}/projects/${project.slug}`
   const appId = `${pageUrl}#app`
   const appType = resolveSoftwareType(project)
+  const isStayza = project.slug === 'stayza'
   const imageUrl = new URL(
     project.cover?.src ?? `/og/projects/${project.slug}.png`,
     seo.url,
@@ -305,6 +358,12 @@ export function projectJsonLd(project: {
     ...(project.updatedAt ? { dateModified: project.updatedAt } : {}),
     author: { '@id': person },
     creator: { '@id': person },
+    ...(isStayza
+      ? {
+          publisher: { '@id': stayza },
+          provider: { '@id': stayza },
+        }
+      : {}),
     keywords,
   }
 
@@ -317,9 +376,13 @@ export function projectJsonLd(project: {
       description: project.summary,
       inLanguage: 'en',
       isPartOf: { '@id': website },
-      mainEntity: { '@id': appId },
+      mainEntity: isStayza ? { '@id': stayza } : { '@id': appId },
+      ...(isStayza
+        ? { about: [{ '@id': stayza }, { '@id': appId }, { '@id': person }] }
+        : {}),
       author: { '@id': person },
     },
+    ...(isStayza ? [stayzaOrganizationEntity(), personEntity()] : []),
     appNode,
   ]
 
@@ -435,6 +498,30 @@ export function collectionPageJsonLd(input: {
         ...(item.description ? { description: item.description } : {}),
       })),
     },
+  }
+}
+
+export function experiencePageJsonLd() {
+  const { seo } = content
+  const { person, website, stayza } = ids()
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${seo.url}/experience#webpage`,
+        url: `${seo.url}/experience`,
+        name: 'Experience — Founder & CEO of Stayza | Abdul Rehman',
+        description:
+          'Leadership and engineering experience of Abdul Rehman as Founder & CEO of Stayza (stayza.pk) and Technical Contributor at GDGoC NUST.',
+        inLanguage: 'en',
+        isPartOf: { '@id': website },
+        about: [{ '@id': person }, { '@id': stayza }],
+        author: { '@id': person },
+      },
+      personEntity(),
+      stayzaOrganizationEntity(),
+    ],
   }
 }
 

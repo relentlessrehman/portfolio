@@ -13,9 +13,9 @@ import { TechBadge } from '#/components/shared/TechBadge'
 export const Route = createFileRoute('/about')({
   head: () =>
     seoHead({
-      title: 'About Abdul Rehman',
+      title: 'About Abdul Rehman — Founder & CEO of Stayza',
       description:
-        'Abdul Rehman is a BS Computer Science student at NUST SEECS in Islamabad, Founder & CEO of Stayza, and a full-stack and systems software engineer.',
+        'Abdul Rehman is the Founder & CEO of Stayza (stayza.pk) and a BS Computer Science student at NUST SEECS in Islamabad building full-stack platforms and systems software.',
       path: '/about',
       type: 'profile',
     }),
@@ -91,6 +91,61 @@ function AboutPage() {
           </section>
 
           <div className="mt-10 rounded-2xl border border-border bg-[#0c101d]/75 p-6">
+            <h2 className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
+              Founder &amp; CEO at Stayza
+            </h2>
+            <p className="mt-3 text-body-lg text-muted-foreground">
+              In April 2026, I founded{' '}
+              <a
+                href="https://www.stayza.pk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                Stayza
+              </a>{' '}
+              (stayza.pk), a verified, commission-free student accommodation
+              marketplace operating across 8 Pakistani cities and 260 university
+              campuses. As CEO, I lead product architecture, PostgreSQL/PostGIS
+              engineering, two-tier property verification (Video Verified and
+              Stayza Inspected), and a 10-person intern team across engineering,
+              QA, and growth.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[12px]">
+              <Link
+                to="/projects/$slug"
+                params={{ slug: 'stayza' }}
+                className="text-accent hover:underline"
+              >
+                Stayza case study →
+              </Link>
+              <Link
+                to="/writing/$slug"
+                params={{ slug: 'building-stayza' }}
+                className="text-accent hover:underline"
+              >
+                Building Stayza essay →
+              </Link>
+              <a
+                href="https://www.stayza.pk/about"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                About Stayza ↗
+              </a>
+              <a
+                href="https://www.stayza.pk/founder"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                Founder profile on Stayza ↗
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-border bg-[#0c101d]/75 p-6">
             <h2 className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">
               Mission
             </h2>

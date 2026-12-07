@@ -58,7 +58,9 @@ export function ProjectMeta({ project }: { project: Project }) {
             key={fact.label}
             className="flex items-baseline justify-between gap-4"
           >
-            <dt className="text-[12.5px] text-muted-foreground">{fact.label}</dt>
+            <dt className="text-[12.5px] text-muted-foreground">
+              {fact.label}
+            </dt>
             <dd className="text-right text-[12.5px] font-medium text-foreground">
               {fact.value}
             </dd>
@@ -76,8 +78,39 @@ export function ProjectMeta({ project }: { project: Project }) {
               className="flex items-center justify-between rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 py-2 text-[12.5px] font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
             >
               <span>Live product</span>
-              <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden />
+              <ArrowUpRight
+                className="size-3.5 text-muted-foreground"
+                aria-hidden
+              />
             </a>
+          ) : null}
+          {project.slug === 'stayza' ? (
+            <>
+              <a
+                href="https://www.stayza.pk/about"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 py-2 text-[12.5px] font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+              >
+                <span>About Stayza</span>
+                <ArrowUpRight
+                  className="size-3.5 text-muted-foreground"
+                  aria-hidden
+                />
+              </a>
+              <a
+                href="https://www.stayza.pk/founder"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 py-2 text-[12.5px] font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+              >
+                <span>Founder &amp; CEO profile</span>
+                <ArrowUpRight
+                  className="size-3.5 text-muted-foreground"
+                  aria-hidden
+                />
+              </a>
+            </>
           ) : null}
           {project.links.presentation ? (
             <Link
@@ -85,7 +118,10 @@ export function ProjectMeta({ project }: { project: Project }) {
               className="flex items-center justify-between rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 py-2 text-[12.5px] font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
             >
               <span>Proposal deck</span>
-              <Presentation className="size-3.5 text-muted-foreground" aria-hidden />
+              <Presentation
+                className="size-3.5 text-muted-foreground"
+                aria-hidden
+              />
             </Link>
           ) : null}
           {project.links.github ? (

@@ -11,6 +11,7 @@ import {
   articleJsonLd,
   breadcrumbJsonLd,
   collectionPageJsonLd,
+  experiencePageJsonLd,
   homePageJsonLd,
   personJsonLd,
   projectJsonLd,
@@ -81,10 +82,28 @@ describe('SEO output', () => {
     expect(person.sameAs).toEqual([
       'https://github.com/rehmanoncloud9',
       'https://www.linkedin.com/in/arehman-builds',
+      'https://www.stayza.pk/founder',
     ])
+
+    const org = home['@graph'].find(
+      (n) => n['@type'] === 'Organization',
+    ) as Record<string, unknown>
+    expect(org['@id']).toBe('https://www.stayza.pk/#organization')
+    expect(org.founder).toEqual({ '@id': `${content.seo.url}/#person` })
+    expect(org.sameAs).toContain('https://www.stayza.pk/founder')
+    expect(org.sameAs).toContain('https://www.stayza.pk/about')
 
     const about = aboutPageJsonLd()
     expect(about['@graph'].some((n) => n['@type'] === 'ProfilePage')).toBe(true)
+
+    const exp = experiencePageJsonLd()
+    expect(exp['@graph'].some((n) => n['@type'] === 'Organization')).toBe(true)
+
+    const stayzaProject = content.projects.find((p) => p.slug === 'stayza')!
+    const stayzaSchema = projectJsonLd(stayzaProject)
+    expect(
+      stayzaSchema['@graph'].some((n) => n['@type'] === 'Organization'),
+    ).toBe(true)
   })
 
   it('generates valid SoftwareApplication and SoftwareSourceCode graphs for every project', () => {

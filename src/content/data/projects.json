@@ -7,10 +7,7 @@
     "status": "production",
     "featured": true,
     "featuredOrder": 1,
-    "categories": [
-      "web-app",
-      "startup"
-    ],
+    "categories": ["web-app", "startup"],
     "role": "Founder & CEO",
     "teamSize": 1,
     "timeline": {
@@ -70,6 +67,20 @@
     ],
     "links": {
       "live": "https://www.stayza.pk"
+    },
+    "seo": {
+      "title": "About Stayza — Company, Platform & Founder",
+      "description": "About Stayza (stayza.pk): Pakistan's verified, zero-commission student accommodation marketplace across 8 cities and 260 campuses, founded by CEO Abdul Rehman.",
+      "keywords": [
+        "Stayza",
+        "Stayza CEO",
+        "Stayza founder",
+        "About Stayza",
+        "Abdul Rehman Stayza",
+        "stayza.pk",
+        "student accommodation Pakistan",
+        "verified hostels Pakistan"
+      ]
     },
     "caseStudy": {
       "overview": [
@@ -136,11 +147,7 @@
     "status": "production",
     "featured": false,
     "film": "experiment",
-    "categories": [
-      "web-app",
-      "fintech",
-      "ai"
-    ],
+    "categories": ["web-app", "fintech", "ai"],
     "role": "Developer",
     "teamSize": 1,
     "timeline": {
@@ -188,10 +195,7 @@
     "status": "production",
     "featured": false,
     "film": "experiment",
-    "categories": [
-      "web-app",
-      "security"
-    ],
+    "categories": ["web-app", "security"],
     "role": "Solo developer",
     "teamSize": 1,
     "timeline": {
@@ -199,11 +203,7 @@
     },
     "publishedAt": "2026-12",
     "updatedAt": "2026-12",
-    "techStack": [
-      "React",
-      "Three.js",
-      "Web Crypto"
-    ],
+    "techStack": ["React", "Three.js", "Web Crypto"],
     "links": {
       "github": "https://github.com/rehmanoncloud9/password-security-lab"
     },
@@ -234,10 +234,7 @@
     "status": "maintained",
     "featured": false,
     "film": "experiment",
-    "categories": [
-      "desktop-app",
-      "tooling"
-    ],
+    "categories": ["desktop-app", "tooling"],
     "role": "Solo developer",
     "teamSize": 1,
     "timeline": {
@@ -245,10 +242,7 @@
     },
     "publishedAt": "2026-11",
     "updatedAt": "2026-11",
-    "techStack": [
-      "TypeScript",
-      "React"
-    ],
+    "techStack": ["TypeScript", "React"],
     "links": {
       "github": "https://github.com/rehmanoncloud9/limittrack"
     },
@@ -274,10 +268,7 @@
     "featured": true,
     "featuredOrder": 2,
     "film": "hero",
-    "categories": [
-      "mobile-app",
-      "startup"
-    ],
+    "categories": ["mobile-app", "startup"],
     "role": "Product & engineering",
     "teamSize": 1,
     "timeline": {
@@ -361,11 +352,7 @@
     "featured": true,
     "featuredOrder": 3,
     "film": "hero",
-    "categories": [
-      "search",
-      "systems",
-      "ai"
-    ],
+    "categories": ["search", "systems", "ai"],
     "role": "Solo developer",
     "teamSize": 1,
     "timeline": {
@@ -374,10 +361,7 @@
     "version": "2.0",
     "publishedAt": "2026-10",
     "updatedAt": "2026-10",
-    "techStack": [
-      "C++",
-      "Python"
-    ],
+    "techStack": ["C++", "Python"],
     "metrics": [
       {
         "label": "Chunks indexed",
@@ -430,9 +414,7 @@
             },
             {
               "name": "Pure Python search or hosted vector database",
-              "pros": [
-                "Faster initial prototyping"
-              ],
+              "pros": ["Faster initial prototyping"],
               "cons": [
                 "Higher runtime latency or requires network access and external data upload"
               ],
@@ -459,21 +441,14 @@
     "status": "archived",
     "featured": false,
     "featuredOrder": 2,
-    "categories": [
-      "mobile-app",
-      "marketplace"
-    ],
+    "categories": ["mobile-app", "marketplace"],
     "role": "Backend Developer",
     "teamSize": 2,
     "timeline": {
       "start": "2026-05",
       "durationOverride": "4 days"
     },
-    "techStack": [
-      "Flutter",
-      "FastAPI",
-      "Firebase"
-    ],
+    "techStack": ["Flutter", "FastAPI", "Firebase"],
     "features": [
       "User Authentication",
       "Service Listings",
@@ -502,19 +477,13 @@
     "summary": "A desktop assistant that watches the Downloads folder, extracts text from PDFs, slides, Word files, images and archives, scores each file against your enrolled courses with a six-signal confidence engine, and moves it into Semester / Course / Type folders. Every move is undoable, and every file is full-text searchable.",
     "status": "archived",
     "featured": false,
-    "categories": [
-      "desktop-app",
-      "automation"
-    ],
+    "categories": ["desktop-app", "automation"],
     "role": "Solo developer",
     "teamSize": 1,
     "timeline": {
       "start": "2026-06"
     },
-    "techStack": [
-      "Python",
-      "SQLite"
-    ],
+    "techStack": ["Python", "SQLite"],
     "features": [
       "Automatic File Organization",
       "Directory Management",
@@ -553,20 +522,13 @@
     "summary": "A Java desktop application for managing crime records, user roles, and case information through a secure role based system.",
     "status": "archived",
     "featured": false,
-    "categories": [
-      "desktop-app"
-    ],
+    "categories": ["desktop-app"],
     "role": "Developer",
     "teamSize": 1,
     "timeline": {
       "start": "2026"
     },
-    "techStack": [
-      "Java",
-      "JavaFX",
-      "Hibernate",
-      "MariaDB"
-    ],
+    "techStack": ["Java", "JavaFX", "Hibernate", "MariaDB"],
     "features": [
       "Authentication",
       "Role Based Access Control",
@@ -596,21 +558,13 @@
     "status": "archived",
     "featured": false,
     "featuredOrder": 3,
-    "categories": [
-      "desktop-app",
-      "ai"
-    ],
+    "categories": ["desktop-app", "ai"],
     "role": "Developer",
     "teamSize": 1,
     "timeline": {
       "start": "2026-05"
     },
-    "techStack": [
-      "Python",
-      "React",
-      "Tauri",
-      "SQLite"
-    ],
+    "techStack": ["Python", "React", "Tauri", "SQLite"],
     "features": [
       "Voice Commands",
       "Desktop Interface",
@@ -638,19 +592,14 @@
     "status": "maintained",
     "featured": false,
     "film": "experiment",
-    "categories": [
-      "desktop-app",
-      "tooling"
-    ],
+    "categories": ["desktop-app", "tooling"],
     "role": "Solo developer",
     "timeline": {
       "start": "2026-07"
     },
     "publishedAt": "2026-10-27",
     "updatedAt": "2026-10-27",
-    "techStack": [
-      "Python"
-    ],
+    "techStack": ["Python"],
     "links": {
       "github": "https://github.com/rehmanoncloud9/snaptype"
     },
@@ -707,19 +656,13 @@
     "summary": "A Java desktop application for booking travel services with user authentication and a structured reservation system.",
     "status": "archived",
     "featured": false,
-    "categories": [
-      "desktop-app"
-    ],
+    "categories": ["desktop-app"],
     "role": "Developer",
     "teamSize": 1,
     "timeline": {
       "start": "2026"
     },
-    "techStack": [
-      "Java",
-      "Java Swing",
-      "SQL"
-    ],
+    "techStack": ["Java", "Java Swing", "SQL"],
     "features": [
       "Authentication",
       "Travel Booking",
@@ -749,10 +692,7 @@
     "status": "maintained",
     "featured": false,
     "film": "experiment",
-    "categories": [
-      "web-app",
-      "graphics"
-    ],
+    "categories": ["web-app", "graphics"],
     "role": "Solo developer",
     "teamSize": 1,
     "timeline": {
@@ -760,9 +700,7 @@
     },
     "publishedAt": "2026-09",
     "updatedAt": "2026-09",
-    "techStack": [
-      "JavaScript"
-    ],
+    "techStack": ["JavaScript"],
     "links": {
       "github": "https://github.com/rehmanoncloud9/fractal-lab-design"
     },
@@ -784,9 +722,7 @@
     "status": "archived",
     "featured": false,
     "film": "experiment",
-    "categories": [
-      "desktop-app"
-    ],
+    "categories": ["desktop-app"],
     "role": "Developer",
     "teamSize": 1,
     "timeline": {
@@ -794,9 +730,7 @@
     },
     "publishedAt": "2025-12",
     "updatedAt": "2025-12",
-    "techStack": [
-      "C++"
-    ],
+    "techStack": ["C++"],
     "links": {
       "github": "https://github.com/rehmanoncloud9/CarRent"
     },

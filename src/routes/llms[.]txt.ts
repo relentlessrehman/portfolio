@@ -42,6 +42,12 @@ export function buildLlmsText() {
     `- [Uses](${link('/uses')}): Tools and production stack.`,
     `- [Contact](${link('/contact')}): Internships and engineering collaborations.`,
     '',
+    '## Company — Stayza (Founder & CEO)',
+    '- Organization: [Stayza](https://www.stayza.pk) — verified, commission-free student housing marketplace across 8 Pakistani cities and 260 university campuses, founded in April 2026 by Abdul Rehman (Founder & CEO).',
+    '- [About Stayza](https://www.stayza.pk/about): Company mission, two-tier property verification (Video Verified & Stayza Inspected), and 14-day availability confirmation.',
+    '- [Founder & CEO Profile on Stayza](https://www.stayza.pk/founder): Official leadership profile and partnership contact (`rehman@stayza.pk`).',
+    `- [Stayza Case Study](${link('/projects/stayza')}): Full-stack architecture, PostGIS geospatial pipeline, RLS policies, and lessons learned.`,
+    '',
     '## Project case studies',
     ...content.projects.map(
       (project) =>
