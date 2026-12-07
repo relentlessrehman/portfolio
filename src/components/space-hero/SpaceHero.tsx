@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useRef } from 'react'
 import type { CSSProperties, ElementType, ReactNode } from 'react'
 import './space-hero.css'
 import { heroDefaults } from './space-hero.defaults'
 import type { HeroLink, HeroSocialLink, SpaceHeroProps } from './space-hero.types'
 import { LiquidGlassCta } from './LiquidGlassCta'
+import { useHeroMotion } from './useHeroMotion'
+import { useOrbitalMotion } from './useOrbitalMotion'
 import { useActiveSection } from './useActiveSection'
 import {
   IconArrowUp,
@@ -58,24 +60,12 @@ export function SpaceHero(props: SpaceHeroProps) {
   } = props
 
   const rootRef = useRef<HTMLElement>(null)
+  const systemParRef = useRef<HTMLDivElement>(null)
+  const fgParRef = useRef<HTMLDivElement>(null)
+  const planetRef = useRef<HTMLCanvasElement>(null)
+  useHeroMotion(rootRef, systemParRef, fgParRef)
+  useOrbitalMotion(rootRef, planetRef)
   const activeSection = useActiveSection(showRail ? sections.map((s) => s.targetId) : [])
-
-  // Play entrance animations once when scrolled into view, then disconnect immediately.
-  useEffect(() => {
-    const el = rootRef.current
-    if (!el) return
-    el.setAttribute('data-paused', '')
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        el.removeAttribute('data-paused')
-        io.disconnect()
-      },
-      { threshold: 0.05 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
 
   const Heading = headingAs
   const titleId = id === 'top' ? 'sh-title' : `${id}-title`
@@ -108,27 +98,33 @@ export function SpaceHero(props: SpaceHeroProps) {
       className={['sh-root', !showNav && 'sh-root--no-nav', className].filter(Boolean).join(' ')}
       aria-labelledby={titleId}
     >
-      {/* ───────────── cinematic art (decorative, static GPU-friendly layers) ───────────── */}
+      {/* ───────────── cinematic art (decorative, compositor-optimized) ───────────── */}
       <div className="sh-art" aria-hidden="true">
         <div className="sh-art__base" />
         <div className="sh-stage">
           <div className="sh-nebula" />
-          <div className="sh-system">
-            <div className="sh-ringmask sh-ringmask--back">
-              <div className="sh-ring sh-ring--back">
-                <div className="sh-ring__plane" />
+          <div className="sh-stars" />
+          <div ref={systemParRef} className="sh-par sh-par--system">
+            <div className="sh-system">
+              <div className="sh-ringmask sh-ringmask--back">
+                <div className="sh-ring sh-ring--back">
+                  <div className="sh-ring__plane" />
+                </div>
               </div>
-            </div>
-            <div className="sh-planet" />
-            <div className="sh-ringmask sh-ringmask--front">
-              <div className="sh-ring sh-ring--front">
-                <div className="sh-ring__plane" />
+              <div className="sh-planet" />
+              <canvas ref={planetRef} className="sh-planet-gl" />
+              <div className="sh-ringmask sh-ringmask--front">
+                <div className="sh-ring sh-ring--front">
+                  <div className="sh-ring__plane" />
+                </div>
               </div>
+              <div className="sh-rocks" />
+              <div className="sh-flare" />
             </div>
-            <div className="sh-rocks" />
-            <div className="sh-flare" />
           </div>
-          <div className="sh-fg" />
+          <div ref={fgParRef} className="sh-par sh-par--fg">
+            <div className="sh-fg" />
+          </div>
         </div>
         <div className="sh-scrim" />
       </div>

@@ -72,7 +72,18 @@
   animation: sh-fade 1.2s ease-out both;
 }
 
+.sh-par {
+  position: absolute;
+  inset: 0;
+}
+.sh-root:not([data-paused]) .sh-par,
+.sh-root:not([data-paused]) .sh-ring__plane {
+  will-change: transform;
+}
+.sh-par--system { animation: sh-arrive 1.8s var(--sh-ease) 0.08s both; }
+
 .sh-nebula,
+.sh-stars,
 .sh-fg,
 .sh-planet,
 .sh-ring__plane,
@@ -83,6 +94,10 @@
   inset: -3%;
   background-image: url('./assets/bg-desktop.webp');
 }
+.sh-stars {
+  inset: -2%;
+  background-image: url('./assets/stars-desktop.webp');
+}
 
 /* The orbital system: planet + ring + rocks + sun, one registered square. */
 .sh-system {
@@ -92,7 +107,6 @@
   left: 33.5%;
   top: -11%;
   container-type: size;
-  animation: sh-arrive 1.6s var(--sh-ease) 0.08s both;
   --sh-ring: url('./assets/ring-desktop.webp');
 }
 .sh-planet {
@@ -102,6 +116,13 @@
   top: 19.93%;
   background-image: url('./assets/planet-desktop.webp');
 }
+/* Live WebGL planet: same box as the still image; fades in over it, then the image is dropped. */
+.sh-planet-gl {
+  position: absolute; width: 60.13%; aspect-ratio: 1; left: 19.93%; top: 19.93%;
+  opacity: 0; transition: opacity 0.9s ease-out; pointer-events: none;
+}
+.sh-gl-on .sh-planet-gl { opacity: 1; }
+.sh-gl-on .sh-planet { visibility: hidden; transition: visibility 0s linear 1s; }
 /* Debris ring: a face-on texture tilted in 3D by CSS. */
 .sh-ringmask {
   position: absolute;
@@ -148,12 +169,12 @@
 @media (max-width: 900px), (orientation: portrait) {
   .sh-stage { right: auto; left: 0; top: 0; width: 100cqw; height: 100cqh; translate: none; }
   .sh-nebula { inset: 0; background-image: url('./assets/bg-mobile.webp'); background-size: cover; background-position: 50% 0; }
+  .sh-stars { display: none; }                              /* stars are baked into bg-mobile */
   .sh-system {
     --sh-ring: url('./assets/ring-mobile.webp');
     width: 140cqw;
     left: -8cqw;                                            /* planet centre x ≈ 62 % */
     top: calc(88cqh - 70cqw);                               /* planet centre y ≈ 88 % */
-    animation: none;
   }
   .sh-planet { background-image: url('./assets/planet-mobile.webp'); }
   .sh-fg { left: -3%; width: 106%; aspect-ratio: 1080 / 560; background-image: url('./assets/fg-mobile.webp'); }
@@ -504,4 +525,5 @@
   .sh-root *,
   .sh-root *::before,
   .sh-root *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .sh-par { transform: none !important; }
 }
