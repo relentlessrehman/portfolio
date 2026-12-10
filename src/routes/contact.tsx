@@ -15,7 +15,7 @@ export const Route = createFileRoute('/contact')({
   head: () =>
     seoHead({
       title: 'Contact',
-      description: `Get in touch with ${content.profile.name}. ${content.profile.availability.label}.`,
+      description: `Contact ${content.profile.name}, Founder & CEO of Stayza and NUST computer science student. ${content.profile.availability.label}. Email or send a message here.`,
       path: '/contact',
     }),
   component: ContactPage,

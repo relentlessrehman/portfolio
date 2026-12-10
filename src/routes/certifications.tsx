@@ -13,7 +13,8 @@ export const Route = createFileRoute('/certifications')({
   head: () =>
     seoHead({
       title: 'Certifications',
-      description: 'Verified certifications and credentials.',
+      description:
+        'Certifications and credentials of Abdul Rehman, Founder & CEO of Stayza and NUST SEECS computer science student, including the Google Antigravity National Hackathon.',
       path: '/certifications',
       noIndex: content.certifications.length === 0,
     }),

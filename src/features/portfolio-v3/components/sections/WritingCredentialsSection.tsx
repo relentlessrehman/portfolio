@@ -19,9 +19,9 @@ const MONTH_NAMES = [
 ] as const
 
 const FEATURED_POST_SLUGS = [
+  'building-a-marketplace-as-a-university-student',
+  'building-stayza',
   'offline-hybrid-search-python-cpp',
-  'snaptype-free-windows-text-expander',
-  'tanstack-start-portfolio-seo',
 ] as const
 
 function formatMonthYear(dateStr: string): string {

@@ -13,7 +13,7 @@ import { TechBadge } from '#/components/shared/TechBadge'
 export const Route = createFileRoute('/about')({
   head: () =>
     seoHead({
-      title: 'About Abdul Rehman — Founder & CEO of Stayza',
+      title: 'About: Founder & CEO of Stayza, NUST Engineer',
       description:
         'Abdul Rehman is the Founder & CEO of Stayza (stayza.pk) and a BS Computer Science student at NUST SEECS in Islamabad building full-stack platforms and systems software.',
       path: '/about',
