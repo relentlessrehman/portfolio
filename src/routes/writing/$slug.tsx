@@ -9,7 +9,7 @@ import {
   preloadPost,
 } from '#/features/writing/lib/posts'
 import { seoHead } from '#/lib/seo/meta'
-import { articleJsonLd } from '#/lib/seo/jsonld'
+import { articleJsonLd, faqJsonLd } from '#/lib/seo/jsonld'
 import { formatDate } from '#/lib/dates'
 import { JsonLd } from '#/components/shared/JsonLd'
 import { Container } from '#/components/shared/Container'
@@ -81,6 +81,7 @@ function PostPage() {
         </div>
 
         <JsonLd data={articleJsonLd(post)} />
+        {post.faq.length > 0 ? <JsonLd data={faqJsonLd(post)} /> : null}
 
         <header className="mt-8 max-w-3xl">
           <h1 className="font-display text-display text-foreground">
@@ -156,6 +157,28 @@ function PostPage() {
             </div>
           </aside>
         </div>
+        {post.faq.length > 0 ? (
+          <section
+            className="mt-16 max-w-3xl border-t border-border pt-8"
+            aria-labelledby="faq-heading"
+          >
+            <h2 id="faq-heading" className="font-display text-title-2">
+              Frequently asked questions
+            </h2>
+            <dl className="mt-6 space-y-6">
+              {post.faq.map((item) => (
+                <div key={item.q}>
+                  <dt className="text-body font-semibold text-foreground">
+                    {item.q}
+                  </dt>
+                  <dd className="mt-2 text-body text-muted-foreground">
+                    {item.a}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ) : null}
         <section
           className="mt-16 max-w-3xl border-t border-border pt-8"
           aria-label="About the author"

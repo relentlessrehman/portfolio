@@ -12,6 +12,13 @@ export const postFrontmatterSchema = z.object({
   tags: z.array(z.string().min(1)).default([]),
   /** Connect articles to the project case studies they discuss. */
   relatedProjects: z.array(z.string().min(1)).default([]),
+  /**
+   * Visible FAQ rendered under the article and emitted as FAQPage JSON-LD.
+   * Single source of truth so markup always matches what readers see.
+   */
+  faq: z
+    .array(z.object({ q: z.string().min(1), a: z.string().min(1) }))
+    .default([]),
   /** Drafts are excluded from lists, feeds, and search */
   draft: z.boolean().default(false),
 })

@@ -1,0 +1,308 @@
+---
+title: 'Supabase vs a Traditional Backend: What Actually Changes in Production'
+description: A practical comparison of Supabase and a custom Express, NestJS or FastAPI backend. Architecture, Row Level Security, performance, cost, testing and when to choose which.
+publishedAt: '2026-12-10'
+relatedProjects:
+  - stayza
+tags:
+  - supabase
+  - postgresql
+  - architecture
+  - backend
+  - security
+faq:
+  - q: "Do I put all my logic in the database with Supabase?"
+    a: "No. Supabase encourages data-centric patterns, and critical access rules belong in Row Level Security policies, but you can still use Edge Functions or your own server for workflows, integrations and validation. Most production systems end up hybrid."
+  - q: "Is Row Level Security bulletproof?"
+    a: "RLS is enforced inside PostgreSQL and is very reliable when configured correctly. Misconfiguration undermines it, for example leaving broad table grants in place, forgetting to enable RLS on a table, or using the service role key in client code. Test policies explicitly."
+  - q: "Can I run my own Node or Python API against a Supabase database?"
+    a: "Yes. Supabase is PostgreSQL, so your own service can connect with database credentials. Remember that a direct connection or the service role bypasses the per-user JWT context, so your service must enforce authorization itself or deliberately carry the user's claims."
+  - q: "Does Supabase include a cache like Redis?"
+    a: "No. It is built around PostgreSQL. If you need a cache, run one separately, just as you would with any custom backend."
+  - q: "Can I leave Supabase later?"
+    a: "Your data lives in standard PostgreSQL, so you can dump it and move. The harder part is re-implementing what lived on the platform, such as Auth flows, RLS-based authorization, storage policies and Edge Functions, so plan for that cost."
+---
+
+**Short answer:** Supabase is managed PostgreSQL with authentication, an
+auto-generated API, storage, realtime and serverless functions wired around it.
+A traditional backend is code you write and operate yourself. Supabase moves
+authorization and CRUD into the database layer. A custom backend keeps them in
+application code. Neither is universally better.
+
+## Key takeaways
+
+- Supabase is not a proprietary database. Postgres is the core, and you keep SQL
+  access.
+- The real shift is **where logic lives**: policies and SQL in Supabase,
+  controllers and services in a custom backend.
+- Row Level Security is powerful, but only with correct grants, tested policies
+  and secret keys kept off the client.
+- You still own schema design, indexing, connection limits, migrations and
+  testing. Managed does not mean hands-off.
+- Many real systems are hybrid: Supabase for data and auth, small custom
+  services for the awkward parts.
+
+I use Supabase on [Stayza](/projects/stayza), so this comes from a builder's
+view rather than a vendor's. Where I cite behaviour, it is documented platform
+behaviour. Where it depends on your workload, I say so and recommend you measure.
+
+## What Supabase actually provides
+
+Supabase describes Postgres as the core of the platform. You can reach it with
+full SQL, and the other services sit around it:
+
+| Component           | What it does                                                                |
+| ------------------- | --------------------------------------------------------------------------- |
+| PostgreSQL          | The primary data store. Tables, indexes, functions and policies live here.  |
+| Auth                | Issues JWTs; supports email/password, OAuth, magic links and MFA.           |
+| PostgREST           | Exposes tables as a REST API, translating requests into SQL.                |
+| Realtime            | Streams database changes and supports broadcast and presence channels.      |
+| Storage             | S3-compatible object storage with access policies, metadata kept in Postgres. |
+| Edge Functions      | Deno-based serverless functions for webhooks and custom logic.              |
+| Connection pooling  | Supavisor pools connections for serverless and bursty clients.              |
+
+You manage schema, policies and any custom functions. You do not write most of the
+boilerplate server code.
+
+## How a conventional backend works
+
+You assemble the pieces yourself.
+
+- **Express** is a minimal Node.js HTTP framework. You pick the ORM or query
+  builder, the auth approach and the structure.
+- **NestJS** is an opinionated TypeScript framework with modules, dependency
+  injection and guards. It structures larger codebases but you still wire up the
+  database and services.
+- **FastAPI** is a typed, async Python framework with automatic OpenAPI docs and
+  Pydantic validation. Database access is your choice.
+
+An Express endpoint that returns a user's todos looks like this:
+
+```ts
+app.get('/todos', authenticateJWT, async (req, res) => {
+  const userId = req.user.id
+  const todos = await db.query('SELECT * FROM todos WHERE owner_id = $1', [
+    userId,
+  ])
+  res.json(todos)
+})
+```
+
+In Supabase the equivalent endpoint is provided by PostgREST, and the owner
+filter is enforced by an RLS policy. The cost of the custom route is that you
+write and maintain that glue for every endpoint, and every code path has to
+remember the ownership check.
+
+## Request lifecycle compared
+
+**Supabase:** client library or REST call, to the API gateway, to the relevant
+service (PostgREST for data, Auth for sessions, Realtime for subscriptions,
+Functions for custom code), then to Postgres. The user's JWT sets the database
+role and claims, so RLS applies to the query.
+
+**Traditional:** client, to your server code, to the database through your own
+pool or ORM. You authenticate the token, authorize the action and shape the
+response in code.
+
+The key difference is where the logic runs.
+
+## Database-first vs application-first logic
+
+**Database-first** pushes rules into SQL: constraints, triggers, functions and
+RLS. Because RLS runs inside Postgres, it applies whether data arrives through
+the API, a dashboard or a direct connection. That is defence in depth.
+
+**Application-first** checks permissions in code, for instance comparing
+`req.user.id` with `owner_id`. You get general-purpose languages and test
+frameworks, but you risk inconsistency if one code path forgets a check.
+
+In practice most systems are hybrid. Even on Supabase you may validate input in
+an Edge Function and still enforce the final rule in a policy. The trade-off is
+roughly efficiency and consistency (database) against testability and
+expressiveness (application). Pushing too much complex logic into PL/pgSQL makes
+a system hard to test and evolve. Ignoring database features and re-implementing
+constraints in code reinvents wheels.
+
+## Row Level Security and the pitfalls
+
+When RLS is enabled on a table, no rows are accessible unless a policy permits
+them.
+
+```sql
+ALTER TABLE todos ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY own_todos_select ON todos
+  FOR SELECT TO authenticated
+  USING ((SELECT auth.uid()) = owner_id);
+
+CREATE POLICY own_todos_insert ON todos
+  FOR INSERT TO authenticated
+  WITH CHECK ((SELECT auth.uid()) = owner_id);
+```
+
+Common pitfalls, all documented:
+
+1. **Policies do not replace grants.** Enabling RLS and adding policies does not
+   revoke existing privileges. Decide what `anon` and `authenticated` may do at
+   the grant level too, then layer policies on top.
+2. **Forgotten tables.** A table in an exposed schema without RLS is readable
+   according to its grants. Make enabling RLS part of your migration checklist.
+3. **Privileged keys.** The service role and secret keys bypass RLS. They belong
+   only in trusted server environments, never in browser code.
+4. **Views.** Views can run with the owner's privileges and bypass RLS. Use
+   `security_invoker` where appropriate.
+5. **Trusting user metadata.** Claims a user can edit must not drive
+   authorization. Use application-controlled data.
+
+Write policy tests. Supabase's CLI supports database tests, and pgTAP is a
+common choice for SQL-level assertions.
+
+## Authentication and authorization
+
+Supabase Auth handles sign-up, login, MFA and social providers, and issues JWTs.
+The client library sends the token automatically, and PostgREST uses it to set
+the session role and claims, so policies like `owner_id = auth.uid()` just work.
+
+In a custom backend you implement this yourself with middleware or guards: NestJS
+guards, FastAPI dependencies, Passport or an OAuth library. That is more
+boilerplate but gives you complete control, for example custom session models or
+unusual identity requirements.
+
+Storage follows the same split. Supabase Storage ties access to policies on
+`storage.objects`. A custom backend usually fronts S3 or GCS with its own checks
+or signed URLs.
+
+## Performance and scalability
+
+Underneath, Supabase is PostgreSQL, so single-node performance depends on
+instance size, schema, indexes and query shape just like any managed Postgres.
+Supabase publishes open benchmarks comparing its database against other managed
+offerings; read them as a reference for your workload, not a guarantee.
+
+Points worth knowing:
+
+- **API overhead is real but workload-dependent.** Going through PostgREST adds
+  HTTP parsing and JSON handling compared with a raw SQL connection. How much
+  matters depends on your queries, network and concurrency, so benchmark your own
+  hot paths. If one endpoint is truly latency-critical, you can call a database
+  function or connect directly.
+- **Connections are finite.** Each compute tier has connection limits shared
+  with Supabase's own services. Serverless and edge workloads can exhaust them,
+  so use the pooler and keep connections short-lived.
+- **Indexing is still your job.** `EXPLAIN ANALYZE`, proper indexes and avoiding
+  N+1 patterns apply equally. Set-based work such as joins and aggregates often
+  belongs in SQL.
+- **There is no built-in cache layer.** Add Redis or similar yourself if you
+  need one, on either architecture.
+- **Background jobs.** Supabase offers `pg_cron` for scheduled SQL and a
+  Postgres-based queue extension, plus Edge Functions. A custom stack typically
+  adds BullMQ, Celery or similar with separate workers. Heavy workloads may still
+  warrant dedicated workers.
+- **Observability.** Supabase gives you logs, query statistics and usage
+  metrics in its dashboard. A custom stack needs its own metrics, tracing and
+  logging pipeline.
+
+## Testing, deployment and environments
+
+With Supabase you focus on schema migrations, policies and functions. The CLI
+can reset a local database and run tests against it, which makes RLS regression
+testing practical. Edge Functions deploy with one command. For a custom backend
+you own the CI/CD pipeline, containers or serverless setup, and application
+test suites.
+
+Either way you want a staging environment. On Supabase that usually means a
+separate project plus migration files in version control. Never edit production
+schema by hand in a dashboard and call it done.
+
+## Cost and operations
+
+Supabase bundles a Postgres instance with usage-based components such as
+storage, bandwidth and monthly active users. You pay a known fee and avoid
+patching servers, but costs grow with scale, so compare tiers against running
+equivalent infrastructure yourself. A custom backend has variable costs
+(compute, database, extras) and a larger operational load: health checks,
+backups, scaling rules and on-call.
+
+Supabase can be self-hosted if you need control, at the cost of operating every
+component yourself. On lock-in: your data is standard PostgreSQL and can be
+dumped, but moving off means re-implementing platform-specific pieces such as
+Auth flows, policies, storage rules and Edge Functions. Budget for that honestly.
+
+## Common architectural mistakes
+
+- Leaving default grants open while relying only on policies.
+- Enabling RLS with no policies and wondering why queries return nothing.
+- N+1 queries from fetching related data row by row.
+- Connection exhaustion from many short-lived serverless invocations.
+- Exposing the service role key or database credentials in client code.
+- Slow, unindexed database functions.
+- Ignoring plan limits for realtime messages or connections.
+- Over-abstracting: all logic in SQL for trivial tasks, or none at all.
+
+## Realistic scenarios
+
+- **Multi-tenant SaaS.** A Next.js or React front end calls Supabase directly.
+  Each table has an organization column and RLS isolates tenants. Edge Functions
+  handle webhooks such as payments and email.
+- **Marketplace.** Properties, inquiries, verification requests and reviews all
+  have different owners and visibility. RLS and storage policies fit well, with
+  admin workflows in server code. This is the shape of
+  [Stayza](/projects/stayza), and the data-protection side of it is covered in
+  [Building a Marketplace as a University Student](/writing/building-a-marketplace-as-a-university-student).
+- **AI features with embeddings.** The `pgvector` extension lets a table of
+  embeddings be queried in SQL, with an Edge Function generating the embedding.
+- **Realtime collaboration.** Broadcast and presence channels fit cursors and
+  live state well, as long as you accept Supabase's protocols.
+- **Complex backends.** A highly customized GraphQL API, heavy compute or deep
+  integration with other microservices points toward custom code.
+
+## A decision framework
+
+| Factor                    | Leans Supabase                                  | Leans custom backend                           |
+| ------------------------- | ----------------------------------------------- | ---------------------------------------------- |
+| Speed and team size       | Small team or solo, fast launch                 | Larger team with backend expertise             |
+| Data model                | Relational, multi-tenant, access-rule heavy     | Workflow-heavy, procedural logic               |
+| Control                   | Postgres plus standard services is enough       | Need specialised services or runtimes          |
+| Scaling and ops           | Happy to rely on managed Postgres tiers         | Want to design scaling from the ground up      |
+| Budget                    | Saving DevOps time matters                      | High scale where self-run infra is cheaper     |
+| Compliance                | Platform assurances or enterprise plan suffice  | Need fully controlled environment              |
+
+A sensible default: start with Supabase to validate the product, then extract
+the parts that outgrow it into custom services.
+
+## Hybrid and migration strategies
+
+You can mix both. Use Supabase for data and auth, and add a small service or
+Edge Function for a heavy report, a third-party integration or long-running
+work. Your own API can connect to the same database, with the caveat that direct
+connections and privileged roles bypass per-user RLS, so you must enforce access
+yourself.
+
+Moving the other way, from a custom backend toward Supabase, is usually
+incremental: move authentication first, expose a few tables through the data
+API, then retire routes one at a time. Keep clean boundaries so components can
+move without a rewrite.
+
+## Frequently asked implementation notes
+
+- Prefer small, explicit policies over clever ones, and test them.
+- Keep secret keys server-side only, and rotate them if leaked.
+- Treat your migrations as the source of truth for schema.
+- Load-test your own workload instead of trusting benchmarks or plan limits.
+
+## Where this article is limited
+
+This is an architectural comparison, not a benchmark study. I have not
+load-tested a Supabase project against an equivalent custom stack for this
+article, so performance and cost conclusions are directional. Platform features,
+limits and pricing change, so check the current documentation before committing.
+
+## References and further reading
+
+- Supabase docs, [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security).
+- Supabase docs, [Architecture](https://supabase.com/docs/guides/getting-started/architecture).
+- Supabase docs, [Storage access control](https://supabase.com/docs/guides/storage/security/access-control).
+- Supabase docs, [Connection management and Supavisor](https://supabase.com/docs/guides/database/connecting-to-postgres).
+- PostgreSQL docs, [Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html).
+- PostgREST, [Documentation](https://docs.postgrest.org/).
+- NestJS, [Documentation](https://docs.nestjs.com/), FastAPI, [Documentation](https://fastapi.tiangolo.com/), Express, [Documentation](https://expressjs.com/).

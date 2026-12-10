@@ -469,6 +469,25 @@ export function articleJsonLd(post: {
   }
 }
 
+/** FAQPage for questions that are visibly rendered on the article page */
+export function faqJsonLd(post: {
+  slug: string
+  faq: Array<{ q: string; a: string }>
+}) {
+  const { seo } = content
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${seo.url}/writing/${post.slug}#faq`,
+    isPartOf: { '@id': `${seo.url}/writing/${post.slug}#article` },
+    mainEntity: post.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  }
+}
+
 export function collectionPageJsonLd(input: {
   path: string
   name: string

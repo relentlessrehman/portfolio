@@ -20,9 +20,9 @@ export const Route = createFileRoute('/writing/')({
   validateSearch: searchSchema,
   head: ({ match }) =>
     seoHead({
-      title: 'Software Engineering Blog',
+      title: 'Blog: Startups, Marketplaces, Backend & AI Engineering',
       description:
-        'Software engineering articles by Abdul Rehman, NUST SEECS student and Stayza founder: React, TypeScript, offline C++ search, and product architecture.',
+        'Articles by Abdul Rehman, NUST student and Stayza founder: building a marketplace, Supabase vs custom backends, local vs cloud AI, React, TypeScript and offline C++ search.',
       path: '/writing',
       robots: match.search.tag ? 'noindex, follow' : undefined,
     }),
@@ -57,7 +57,7 @@ function WritingIndex() {
         as="h1"
         eyebrow="Writing"
         title="Engineering notes & articles"
-        description="Architectural decisions, search engine internals, and lessons written down from building real systems."
+        description="Startup lessons, backend architecture, AI engineering and search internals, written down from building real systems."
       />
 
       {allTags.length > 0 ? (

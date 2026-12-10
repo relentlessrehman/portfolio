@@ -26,6 +26,7 @@ function buildRss(): string {
         `      <guid isPermaLink="true">${url}</guid>`,
         `      <description>${escapeXml(post.description)}</description>`,
         `      <pubDate>${rfc822(post.publishedAt)}</pubDate>`,
+        `      <dc:creator>${escapeXml(profile.name)}</dc:creator>`,
         ...post.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`),
         '    </item>',
       ].join('\n')
@@ -34,7 +35,7 @@ function buildRss(): string {
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',
     '  <channel>',
     `    <title>${escapeXml(seo.siteName)} · Writing</title>`,
     `    <link>${seo.url}/writing</link>`,

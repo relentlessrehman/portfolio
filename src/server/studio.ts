@@ -78,6 +78,15 @@ function serializeFrontmatter(data: PostFrontmatter): string {
     ...(data.updatedAt ? [`updatedAt: '${data.updatedAt}'`] : []),
     `tags: [${data.tags.map((tag) => `'${escape(tag)}'`).join(', ')}]`,
     `relatedProjects: [${data.relatedProjects.map((slug) => `'${escape(slug)}'`).join(', ')}]`,
+    ...(data.faq.length > 0
+      ? [
+          'faq:',
+          ...data.faq.flatMap((item) => [
+            `  - q: ${JSON.stringify(item.q)}`,
+            `    a: ${JSON.stringify(item.a)}`,
+          ]),
+        ]
+      : []),
     `draft: ${data.draft}`,
   ]
   return `---\n${lines.join('\n')}\n---\n`
@@ -148,6 +157,7 @@ export const createPost = createServerFn({ method: 'POST' })
       publishedAt: new Date().toISOString().slice(0, 10),
       tags: [],
       relatedProjects: [],
+      faq: [],
       draft: true,
     }
     const body =

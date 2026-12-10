@@ -1,0 +1,258 @@
+---
+title: 'Local AI vs Cloud AI: Do You Actually Need to Self-Host an LLM?'
+description: An honest comparison of running open-weight LLMs locally vs using free or paid cloud AI. Hardware and VRAM math, quantization, cost break-even, privacy, quality and who should choose what.
+publishedAt: '2026-12-10'
+tags:
+  - ai
+  - llm
+  - local-ai
+  - engineering
+faq:
+  - q: "Is local AI cheaper than cloud AI?"
+    a: "Usually not for an individual. Hardware, electricity and your time are real costs, while free cloud tiers cost nothing and paid APIs charge per token. Local only wins on cost at sustained high volume, and you should calculate it with your own usage and hardware prices."
+  - q: "Is local AI always private?"
+    a: "It can be, because prompts need not leave your machine. But privacy still depends on your setup: the tools you run, plugins that call the network, and the security of your own device. Cloud privacy depends on the provider's retention and training policies and on the plan you use."
+  - q: "How much VRAM do I need to run an LLM?"
+    a: "A rough rule is parameters times bytes per weight. A 7 to 8 billion parameter model needs about 4 to 5 GB at 4-bit quantization and about 16 GB at 16-bit, plus extra memory for the context cache. A 70 billion parameter model needs roughly 35 to 40 GB at 4-bit."
+  - q: "Does quantization ruin model quality?"
+    a: "Not usually for everyday tasks. 8-bit is typically very close to the original and 4-bit is a popular trade-off, though quality loss can show on hard reasoning and long contexts. Test the specific model on your own tasks."
+  - q: "Can I run the best proprietary models locally?"
+    a: "No. Proprietary frontier models are only available through their providers. Local means open-weight models, which vary in quality and licence."
+  - q: "What is the best setup for most people?"
+    a: "For most students and casual users, cloud AI is simpler and stronger. Add a local model if you need offline use, strict data control, heavy volume or customization, and consider a hybrid that routes simple or private tasks locally."
+---
+
+**Short answer:** for most people, no. If you want strong answers with no setup,
+a free or paid cloud assistant is simpler and usually better. Local AI starts to
+make sense for specific needs: private data, offline work, very high usage, or
+wanting to tinker, and it comes with real hardware and maintenance costs.
+
+## Key takeaways
+
+- "Open-source AI is free" ignores hardware, electricity and your time.
+- Cloud frontier models generally still lead on the hardest tasks, while good
+  open-weight models are competent for a lot of everyday work.
+- Memory is the limiter. Learn the rule of thumb: **parameters x bytes per
+  weight**, plus the context cache.
+- Quantization is what makes local models fit on consumer hardware, usually at a
+  modest quality cost.
+- Local can be more private, but only if you set it up that way.
+- A hybrid, with simple or sensitive work local and hard work in the cloud, is
+  often the sensible middle.
+
+I wrote this as an engineering comparison, not a benchmark report. I have not run
+controlled speed or quality tests for this article, so I stick to well-understood
+mechanics, give formulas you can re-run, and flag where you should measure for
+yourself. Model names, prices and limits change fast, so check current sources.
+
+## What "local" and "cloud" mean here
+
+**Cloud AI** is a hosted assistant or API: you send a prompt over the internet
+to a provider's data-centre GPUs and get an answer back. Examples include
+ChatGPT, Gemini and Claude.
+
+**Local AI** means running an *open-weight* model on hardware you control. The
+weights are downloadable, so you can run them with tools such as llama.cpp,
+Ollama, LM Studio or vLLM. Families like Llama, Mistral, Qwen, Gemma and
+DeepSeek publish open weights, under licences that differ from model to model,
+so read the licence before commercial use.
+
+One important correction: you cannot run a provider's proprietary frontier
+model locally. "Local" always means open-weight models.
+
+## How local inference works
+
+A model is a file of numbers (weights). To generate text, an inference engine
+loads the weights into memory and repeatedly predicts the next token. Three
+concepts matter:
+
+- **Tokens:** pieces of text, roughly three-quarters of a word on average in
+  English.
+- **Context window:** how many tokens the model can consider at once.
+- **KV cache:** memory used to remember the conversation so far. It grows with
+  context length, which is why long contexts need much more memory than the
+  weights alone.
+
+Many popular local tools build on the same llama.cpp-style foundations, so
+differences in speed often come from build options and configuration rather than
+fundamentally different maths. vLLM is built for high-throughput serving to many
+concurrent users, while Ollama and LM Studio target a single user on a laptop or
+desktop.
+
+## The memory maths you can do yourself
+
+**Weight memory is roughly: number of parameters x bytes per parameter.**
+
+| Precision                     | Bytes per weight | 8B model | 30B model | 70B model |
+| ----------------------------- | ---------------- | -------- | --------- | --------- |
+| 16-bit (FP16/BF16)            | 2                | about 16 GB | about 60 GB | about 140 GB |
+| 8-bit                         | 1                | about 8 GB  | about 30 GB | about 70 GB  |
+| 4-bit                         | about 0.5        | about 4-5 GB | about 15-17 GB | about 35-40 GB |
+
+Add overhead for the KV cache, which depends on context length and model
+architecture, plus the runtime. This table is a planning estimate, not a
+guarantee for any specific model. Always check the model card.
+
+### What that means for hardware
+
+| Setup                              | What it realistically runs                           |
+| ---------------------------------- | ---------------------------------------------------- |
+| Typical laptop, 8-16 GB, no GPU    | Small models (1-4B) or a heavily quantized 7-8B, slowly |
+| Consumer GPU, 8-12 GB VRAM         | 7-8B models comfortably at 4-bit, some 12-14B tight  |
+| Consumer GPU, 16 GB VRAM           | 12-20B class models at 4-bit                         |
+| Consumer GPU, 24 GB VRAM           | Around 30B class models at 4-bit                     |
+| Multi-GPU or server cards          | 70B and larger                                       |
+
+Apple Silicon machines use unified memory, so total RAM largely determines what
+fits, which makes them popular for local experiments. CPU-only inference works
+for small models but is slow.
+
+## Quantization in plain terms
+
+Quantization stores weights with fewer bits. Going from 16-bit to 8-bit roughly
+halves memory, and 4-bit roughly quarters it. For many everyday tasks the quality
+loss is modest, and well-made 4-bit and 8-bit variants are standard for local
+use. The cost shows up most on hard reasoning, precise code and long contexts.
+Models trained with quantization in mind (quantization-aware training) tend to
+hold up better. There is no universal rule, so evaluate the specific quantized
+file on tasks you care about.
+
+## Speed and latency
+
+Local inference has no network round trip and no queue, so a model that fits
+comfortably in GPU memory can respond very quickly to short prompts. Loading a
+large model from disk the first time can take many seconds. Cloud services hide
+that behind their infrastructure but add network latency, and free tiers can
+throttle you. Throughput varies enormously with hardware, model size,
+quantization and engine, so I deliberately give no tokens-per-second table.
+Measure on your own machine.
+
+## Quality: where each wins
+
+Frontier cloud models generally still lead on the hardest reasoning, broad
+factual knowledge, very long contexts and polished long-form writing. Strong
+open-weight models have closed much of the gap for chat, summarization, coding
+help and structured extraction, and can be excellent when fine-tuned for a
+narrow task. Be careful with vendor benchmark claims: they are not always
+independently reproduced, and benchmark scores do not guarantee performance on
+your work.
+
+## Cost: do the sum with your own numbers
+
+Local costs are hardware (amortized), electricity, and time. Cloud costs are
+zero on free tiers, a flat fee on paid plans, or per token on APIs.
+
+A worked example, using **assumptions you should replace**:
+
+- GPU and supporting upgrade: PKR 350,000 over 36 months is about PKR 9,700 a
+  month.
+- Electricity: a 300 W GPU used 3 hours a day is about 27 kWh a month. At an
+  assumed PKR 50 per kWh, that is about PKR 1,350.
+- Total: about PKR 11,000 a month, before your time and any upgrades.
+
+Now compare that with what you would actually spend on cloud. An ordinary
+student or developer who uses an assistant a few dozen times a day often spends
+nothing on a free tier, or a flat monthly subscription. Local only wins on cost
+when you push very large volumes of tokens through an API, run it near the clock,
+or need capacity a subscription does not give you.
+
+> If your current cloud bill is small or zero, a GPU is not an investment. It is
+> a hobby or a privacy decision, and that can be perfectly valid.
+
+Do your own break-even: monthly local cost divided by your cloud price per
+million tokens tells you how many tokens a month you would need to use before
+local is cheaper. Look up current API pricing before you trust any number.
+
+## Privacy and data control
+
+Local inference can keep prompts on your device, which matters for sensitive
+documents, unreleased code or regulated data. But "local" is not automatically
+private. Plugins may call the network, a compromised machine leaks everything,
+and you are responsible for updates and backups.
+
+Cloud providers send your prompts to their servers. What happens next depends on
+the provider, the plan and your settings: retention, human review and whether
+conversations can be used to improve models differ between free, paid and
+enterprise or API tiers. Read the current policy and use the opt-out controls.
+As a rule, do not put secrets or personal data into a free consumer tool unless
+you are comfortable with its terms.
+
+## Maintenance and reliability
+
+Local means you handle drivers, runtimes, model downloads, updates, disk space
+and troubleshooting. It works offline, which is a genuine advantage, but a
+single machine is also a single point of failure. Cloud is managed: you log in
+or call an API, and the provider handles scaling and updates, though outages and
+policy changes still happen.
+
+## Customization and control
+
+This is where local shines. You can pick any open model, set any system prompt,
+run it without a provider's content filters, fine-tune with techniques such as
+LoRA on your own data, and build retrieval over private documents without
+sending them anywhere. Cloud offers prompting, tool use and some managed
+fine-tuning, but you cannot inspect or alter the base model. If you are a
+developer building a product around a model, that control can be decisive.
+
+## Hybrid: often the practical answer
+
+Route by task rather than choosing a side:
+
+- Simple, repetitive or sensitive work goes to a local model.
+- Hard reasoning, long documents or high-stakes writing goes to a cloud model.
+- A tiny router (rules on length, topic or sensitivity) decides which.
+
+It is more setup than either extreme, so only build it if the savings or the
+privacy gain justify the complexity.
+
+## Myths worth dropping
+
+| Myth                                       | Reality                                                                 |
+| ------------------------------------------ | ----------------------------------------------------------------------- |
+| Open-source AI is free                     | The weights are free to download. Hardware, power and time are not.     |
+| Local is always private                    | Only as private as your software and device.                            |
+| Bigger always means better                 | Task fit, quantization and context handling matter too.                 |
+| Quantized models are useless               | 8-bit and 4-bit are usable for many tasks, with measurable trade-offs.  |
+| Local is always slower                     | Small models on good hardware can feel faster, with no network latency. |
+| You need a very expensive GPU to start     | Small models run on modest hardware, just with limits.                  |
+| Cloud always wins on intelligence          | Frontier models usually lead overall, but not on every narrow task.     |
+
+## Who should choose what
+
+| You are                               | Sensible default                                                      |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| Student or casual user                | Free or paid cloud assistant. Skip the hardware.                      |
+| Developer                             | Cloud for hard work, optionally a small local model for offline use.  |
+| Writer or analyst                     | Cloud for quality and long documents.                                 |
+| Handling private or regulated data    | Local or a hybrid, with a clear data policy.                          |
+| Business with steady heavy volume     | Evaluate self-hosting with a real cost model, often hybrid.           |
+| Hobbyist who enjoys tinkering         | Local, for the learning.                                              |
+
+## Limitations of this article
+
+AI models, prices and usage limits change quickly, so treat any specific figure
+as a prompt to check current sources. The hardware tiers and the cost example
+are planning estimates with stated assumptions, not measurements. I have not run
+controlled benchmarks for this piece, and nothing here is financial or purchasing
+advice.
+
+## Conclusion
+
+Are local open-weight models worth it for ordinary people? Usually not as a
+replacement for cloud AI. They are worth it when privacy, offline use,
+customization or heavy volume genuinely matter and you accept the setup and
+maintenance. If you are unsure, start with cloud, notice what frustrates you, and
+only then try a small local model before spending money on a GPU.
+
+For another example of an offline-first approach, see my write-up on
+[offline hybrid search in Python and C++](/writing/offline-hybrid-search-python-cpp).
+
+## References and further reading
+
+- llama.cpp, [project documentation](https://github.com/ggml-org/llama.cpp).
+- vLLM, [documentation](https://docs.vllm.ai/).
+- Ollama, [documentation](https://github.com/ollama/ollama).
+- Hugging Face, [model cards and licences](https://huggingface.co/models) for any model you plan to run.
+- OpenAI, [privacy and data controls](https://openai.com/policies/).
+- Google, [Gemini API terms](https://ai.google.dev/gemini-api/terms).
+- Dettmers et al., [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314).

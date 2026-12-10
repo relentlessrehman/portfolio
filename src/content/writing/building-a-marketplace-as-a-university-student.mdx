@@ -1,0 +1,497 @@
+---
+title: 'Building a Marketplace as a University Student: Lessons from Stayza'
+description: What it really takes to build a two-sided marketplace while studying computer science. Supply acquisition, cold start, trust, Supabase security and pricing, from building Stayza in Pakistan.
+publishedAt: '2026-12-10'
+relatedProjects:
+  - stayza
+tags:
+  - startups
+  - marketplace
+  - product
+  - stayza
+  - supabase
+faq:
+  - q: "How do you build a marketplace as a university student?"
+    a: "Start with a specific problem you can investigate directly, validate it with both sides of the market, acquire genuine initial supply in one narrow area, and test whether real interactions happen before building more features. Keep the scope narrow and build the technology around validated requirements."
+  - q: "What is the biggest challenge when building a two-sided marketplace?"
+    a: "The cold-start problem. Owners need relevant demand and seekers need relevant supply, so each side waits for the other. A narrow geographic and customer focus is the most practical way to create enough value for both sides to start participating."
+  - q: "Why do property owners reject new marketplace platforms?"
+    a: "Many already fill their rooms through referrals and existing networks, so a new platform has to demonstrate additional value instead of assuming owners will abandon a channel that already works."
+  - q: "Is Supabase suitable for a property marketplace?"
+    a: "Supabase provides PostgreSQL, authentication, storage and server-side functions that can support an early-stage marketplace. Suitability depends on scale, workflows and security needs, and correct authorization design (Row Level Security, grants, storage policies) remains the developer's responsibility."
+  - q: "Should a marketplace use subscriptions or commissions?"
+    a: "Subscriptions work when owners get continuing value from participating. Commissions work when the platform can reliably attribute completed transactions. If deals happen off-platform, such as a phone call and cash payment, commission attribution is very hard."
+  - q: "What is the difference between a property directory and a marketplace?"
+    a: "A directory organizes and presents information. A marketplace facilitates interactions between two groups and creates value through matching, trust and, potentially, transactions. Publishing listings alone does not create marketplace liquidity."
+---
+
+**Short answer:** building a marketplace is mostly not a coding problem. The
+code is the part a computer science student already knows how to do. The hard
+part is persuading two different groups of strangers to trust each other and to
+join the same platform at the same time.
+
+## Key takeaways
+
+- A finished application is not a working marketplace. **Application
+  completeness is not marketplace liquidity.**
+- Solving the seeker's problem does not give owners a reason to join. They
+  need their own incremental value.
+- Start narrow: one university area, one accommodation category.
+- Trust is architecture, not a badge. Decide what "verified" means before you
+  build the upload screen.
+- Manual work in the early stage is a feature. It teaches you what to automate.
+- A price you configured is not a price you validated.
+
+I am a BS Computer Science student at NUST and the founder of
+[Stayza](/projects/stayza), a Pakistani accommodation marketplace that connects
+people searching for hostels, rooms, flats and apartments with property owners.
+My first instinct was to treat it as a software project: write the requirements,
+design the system, ship the features. Building it taught me that the software is
+only one part of the problem.
+
+This is not a story about a successful startup. It is an account of the
+engineering decisions, business assumptions and practical difficulties of
+building a real marketplace while studying. For the product story itself, see
+[Building Stayza](/writing/building-stayza).
+
+## 1. Why a marketplace is harder than an application
+
+A calculator or a timetable app has a simple value proposition: you open it,
+perform an action and get something useful. A marketplace has to create value
+for two groups, and what one group receives depends on the other showing up.
+
+For Stayza the two sides are:
+
+- **Seekers:** students, professionals and families looking for accommodation.
+- **Owners:** hostel operators, landlords and property providers.
+
+A seeker expects relevant properties. An owner expects potential residents. If
+either side is missing, the other has little reason to stay. Rochet and Tirole
+analysed this structure in their 2003 paper on two-sided markets: a platform has
+to think about how it attracts both groups and how its pricing affects who
+participates.
+
+### The product can work while the marketplace does not
+
+Imagine a platform with registration, search filters, an owner dashboard,
+subscriptions and reviews. Technically that is a substantial application. But
+if the listings are outdated and owners do not respond, it delivers almost
+nothing.
+
+**Liquidity** is how effectively participants can find suitable counterparts
+and move toward a real outcome. For accommodation, that means a seeker finds a
+suitable property, gets reliable information, and reaches an owner who can
+actually offer it. Registration counts do not measure that. A platform with
+fewer but accurate, available listings can beat one with thousands of stale
+ones.
+
+## 2. The problem that started Stayza
+
+Stayza did not begin with a market-sizing spreadsheet. It began with a
+personal problem.
+
+I had secured admission to FAST Lahore and needed accommodation near the
+university. I spent an entire scorching day walking the streets around the
+campus, visiting hostels, and by the end I had not found a single one I wanted
+to live in.
+
+The frustrating part was not the limited options. It was how I had to discover
+them: visiting properties just to learn what they looked like and whether the
+facilities matched expectations. The information available beforehand was not
+enough to decide.
+
+The idea was not that every property could be booked without visiting it. It
+was that people should be able to make an **informed shortlist** before spending
+a day and money travelling between properties.
+
+### The original hypothesis
+
+*If accommodation seekers have access to authentic, current and sufficiently
+detailed property information, they can make better discovery decisions and
+reduce unnecessary physical visits.*
+
+That sentence hides two assumptions. First, seekers want this information in a
+structured digital platform. I had lived that problem, so I trusted it. Second,
+owners are willing to provide and maintain accurate information. That one needed
+a completely different kind of validation, and it is where building the
+marketplace got difficult.
+
+## 3. Supply acquisition: what happened in H-13
+
+I personally approached about ten hostel owners in H-13, Islamabad to explain
+Stayza. **Two onboarded.**
+
+| Owners approached | Owners onboarded | Observed proportion |
+| ----------------- | ---------------- | ------------------- |
+| about 10          | 2                | about 20%           |
+
+This is a founder-reported estimate from a very small initial sample. It is not
+a statistically meaningful conversion rate and not a measure of Stayza's overall
+performance.
+
+The interesting part was the objection. Several owners told me they already
+received residents through references and their existing networks. From their
+point of view they already had a way to get customers. Why join another
+platform?
+
+That was the difference between understanding the problem as a seeker and
+understanding it as a founder. I had felt the pain of discovery. The owners had
+relationships and referral networks that kept their hostels full.
+
+### The incremental-value problem
+
+> Solving a problem for one side of a marketplace does not automatically give
+> the other side a reason to participate.
+
+For owners the proposition has to be something extra beyond their current
+channels, for example reaching people outside their referral network, presenting
+the property with better information, receiving relevant inquiries, or keeping a
+structured online presence. These are possible sources of value, not proof that
+every owner wants them. An owner who fills every room by referral may have no
+reason to join. An owner struggling to reach new residents sees a different
+opportunity. So owner acquisition should start by learning the owner's existing
+channels, not by delivering one generic pitch.
+
+### Network effects are local, and conditional
+
+"More users create more value" is only conditionally true. More *relevant*
+properties improve the experience for seekers. Unrelated or outdated listings
+make discovery worse. For accommodation, network effects are local: a hostel
+near NUST matters to someone searching around NUST, not to someone in another
+city. That is why geographic focus matters early.
+
+## 4. The cold-start problem
+
+Seekers want properties. Owners want seekers. Both wait for the other side.
+There is no universal fix, but a practical sequence is:
+
+1. **Choose a narrow market.** One university catchment area, one category.
+2. **Acquire genuine supply.** Work directly with owners, get permission, and
+   collect accurate information.
+3. **Establish listing quality.** Check photos, rent, facilities, location and
+   availability.
+4. **Bring in relevant seekers.** People actively searching, not arbitrary
+   traffic.
+5. **Measure meaningful interactions.** Qualified inquiries, owner responses,
+   whether the property actually fits.
+6. **Improve the weakest link.** If seekers cannot find options, fix supply. If
+   owners get irrelevant inquiries, fix matching.
+
+### Why manual acquisition is worth it, and where it stops
+
+Walking into hostels teaches you things a registration form cannot: how owners
+currently get residents, what they will publish, what they object to, and what
+they expect in return. The first ten conversations taught me more about the
+supply side than an owner dashboard would have.
+
+The limit is scale. Every property needs communication, data collection and
+follow-up. It is a learning tool, and eventually it needs a repeatable operating
+model.
+
+### Do not manufacture supply
+
+Scraping listings from other sites can make a platform look populated, but it
+is not legitimate supply. The data may be stale, the photos may not match, and
+the owner never authorized it. Distinguish between *discovering* a potential
+property and *acquiring an authorized, maintained listing*. Otherwise the
+cold-start problem is just replaced by a bigger trust problem.
+
+## 5. Trust is infrastructure, not a badge
+
+People are not buying a cheap product. They are deciding where to live. A
+misleading listing wastes time, costs money, or exposes someone to an unsafe
+situation, so trust is a core product requirement.
+
+### "Verified" is several different claims
+
+| Verification layer        | What it establishes                                |
+| ------------------------- | -------------------------------------------------- |
+| Phone verification        | Control of a phone number                          |
+| Identity verification     | Evidence about a person's identity                 |
+| Owner authorization       | The person may represent this property             |
+| Property verification     | Property details have been checked                 |
+| Residency evidence        | A reviewer's relationship with a property          |
+| Availability confirmation | Whether accommodation is currently available       |
+
+An identity-verified owner is not automatically the property's owner, and a
+verified owner does not automatically have a room free today. Even Airbnb's help
+documentation notes that identity verification helps build confidence and reduce
+fraud but is not a guarantee. A responsible marketplace says precisely what it
+has checked.
+
+### Reviews need more than stars
+
+Reviews influence decisions, and they can be manipulated. Tadelis's 2016 survey
+of reputation systems covers both how feedback builds trust and where bias and
+unreliable signals creep in. For accommodation, *who* the reviewer is matters.
+Someone who never lived in a hostel should not carry the same weight as someone
+who can show a residential relationship. Stayza's review direction is
+identity-first, with different evidence levels for identity versus stronger
+evidence of residency.
+
+### Trust needs operations
+
+A report button is not a moderation system. Someone has to receive the report,
+look at the evidence, apply a policy and record the outcome. Inaccurate rent,
+misleading photos, unavailable rooms and suspicious accounts all need
+procedures, and those procedures need an audit trail for administrative actions.
+
+## 6. Engineering decisions: React, Supabase and PostgreSQL
+
+Stayza uses React, TypeScript, Tailwind CSS, Supabase (managed PostgreSQL) and
+Vercel. Managed infrastructure removes server upkeep. It does not remove backend
+engineering. It moves where the responsibility sits. If you are weighing this
+choice yourself, read
+[Supabase vs Traditional Backend Architecture](/writing/supabase-vs-traditional-backend-architecture).
+
+### The data model reflects business concepts
+
+| Entity                | Responsibility                           |
+| --------------------- | ---------------------------------------- |
+| Users                 | Account identity                         |
+| Owner profiles        | Owner-specific information               |
+| Properties            | Accommodation details and ownership      |
+| Property media        | Photos and other uploads                 |
+| Verification requests | Identity evidence and approval status    |
+| Subscriptions         | Plans, periods and entitlements          |
+| Reviews               | Reviewer, property and evidence links    |
+| Inquiries             | Seeker-to-owner interactions             |
+| Reports               | Complaints and reported content          |
+| Audit logs            | Administrative activity                  |
+
+These are not just tables. They are separate concepts with separate permissions
+and lifecycles. A registration does not make someone an approved owner, and an
+active subscription does not make every old listing currently available.
+
+### Data protection was the hardest part
+
+Some data is public: descriptions and approved photographs. Other data must stay
+private: identity documents, selfies, payment evidence. A seeker may view a
+property but must not change its ownership. An owner may manage a listing but
+must not approve their own identity verification. These are authorization
+problems.
+
+### Row Level Security
+
+Hiding an edit button in the frontend does not stop someone sending a direct API
+request. PostgreSQL Row Level Security enforces ownership inside the database. A
+simplified policy:
+
+```sql
+CREATE POLICY "Owners update their own properties"
+ON public.properties
+FOR UPDATE
+TO authenticated
+USING (owner_id = (SELECT auth.uid()))
+WITH CHECK (owner_id = (SELECT auth.uid()));
+```
+
+This is an illustration only. A production policy must also consider grants,
+permitted columns and admin workflows. Supabase's documentation is explicit that
+enabling RLS does not revoke existing grants, so grants and policies have to be
+designed together, and user-editable metadata should never drive authorization
+decisions.
+
+### Storage is a separate security surface
+
+Public buckets make files downloadable by URL. Private buckets use access
+policies and time-limited signed URLs.
+
+| File category                 | Access model               |
+| ----------------------------- | -------------------------- |
+| Approved property photographs | Public where intended      |
+| Profile images                | Policy-dependent           |
+| CNIC and identity documents   | Private, restricted access |
+| Verification selfies          | Private, restricted access |
+| Payment evidence              | Private, restricted access |
+
+Putting a file in storage does not make it secure. Its access model has to be
+designed on purpose. The same goes for admin power: keys that bypass RLS must
+never reach frontend code.
+
+### Search is a product problem too
+
+Students filter by university proximity, rent, sharing arrangement, gender
+restrictions, mess, internet, power backup, furnishing, move-in date and current
+availability. Some of that is structured filtering, some is text search.
+PostgreSQL's built-in full-text search with indexing and ranking covers an early
+architecture well, combined with structured and geographic filters. Add an
+external search engine when measured limits demand it, not because the product
+is a marketplace.
+
+### Deployment is not reliability
+
+Vercel separates local, preview and production environments, which helps. But a
+successful deploy does not mean migrations are safe, environment variables are
+right or authorization rules work. Production needs environment separation,
+secret management, rollbacks, monitoring, backups and access-control testing.
+
+## 7. Monetization: a price is not value
+
+Stayza's owner plans are configured as:
+
+| Plan     | Price     | Listing allowance  |
+| -------- | --------- | ------------------ |
+| Basic    | PKR 299   | 1 property         |
+| Standard | PKR 799   | Up to 5 properties |
+| Premium  | PKR 1,499 | Up to 10 properties |
+
+These are configured plan prices, not evidence of profitability, conversion or
+product-market fit. The hard question is why an owner should pay at all. An
+owner asks: how many relevant inquiries will I get? Will I reach people outside
+my network? Is it worth renewing? A subscription must deliver continuing value
+or renewal becomes impossible to justify.
+
+**Subscription vs commission.** Subscriptions give predictable recurring revenue
+and work when deals happen off-platform, but owners must keep seeing value.
+Commissions align revenue with outcomes, but attribution is hard: if a seeker
+finds a hostel on the platform, phones the owner and pays cash, how does the
+platform prove the transaction happened? Neither model is universally better.
+
+Treat pricing as a hypothesis. Validating it needs evidence on willingness to
+pay, renewals and retention. A price that feels affordable to a developer may
+not make sense to a hostel operator.
+
+## 8. Product operations: the work that is not in the interface
+
+A listing is not just a database row. Someone provides the information, the
+owner must be authorized, photos must represent the property, and availability
+changes. That needs a defined lifecycle:
+
+1. Account registration and owner profile.
+2. Identity evidence submission and human review.
+3. Approval or rejection.
+4. Property submission, review and publication.
+5. Ongoing maintenance, including handling stale listings.
+
+Manual operations are reasonable early, and they teach you the real failure
+modes before you automate. But every extra property adds verification,
+correction and follow-up. If supply grows faster than your capacity to maintain
+quality, the marketplace gets *less* reliable as it gets larger. The goal is
+useful, accurate, maintainable supply, not the highest listing count.
+
+## 9. What the Pakistan data does and does not tell us
+
+My origin story is one personal experience, and it cannot establish national
+market size. Pakistan's 2023 census recorded roughly 38 million households,
+which is useful housing context but says nothing about student hostel demand or
+online discovery. The Higher Education Commission publishes higher-education
+statistics that are a better starting point for the student population, but they
+do not quantify private-accommodation demand either.
+
+Pakistan already has property and classified platforms such as Zameen.com,
+Graana and OLX Pakistan, plus global players like Airbnb and Booking.com. They
+are not all direct competitors: general real estate, classifieds, short-term
+booking and student-hostel discovery have different models and users. Their
+existence does not mean the problem is solved. It means Stayza needs a clear
+reason to exist beyond another list of properties.
+
+A rigorous study would still need demand by university and city, how students
+search today, owner acquisition channels, availability and turnover, and
+willingness to pay for visibility. Without those, any national market-size claim
+is speculation. I would rather say that than invent a number.
+
+## 10. Building a startup while studying
+
+Time is the constraint everyone underestimates. A solo founder owns product,
+development, debugging, owner outreach and support, and a student also has
+lectures, assignments and exams that do not arrive in separate weeks.
+
+**Prioritize by the uncertainty a task removes, not by how interesting it is to
+build.** Polishing a search system is premature if there are not enough accurate
+properties. A complex owner dashboard can wait if owners still do not understand
+why they should join.
+
+University gives foundations: relational modelling, testing, networks, security
+concepts. Production adds consequences. A weak policy can expose data, and a
+confusing screen can stop an owner finishing onboarding. That is a real
+education, but it should not be romanticized. Nobody has to sacrifice grades or
+well-being to prove commitment.
+
+## 11. Misconceptions worth challenging
+
+- **More listings means a better marketplace.** Not if they are stale. The
+  useful metric is qualified, maintained supply.
+- **More registrations means network effects.** Registrations are not
+  interactions.
+- **A verified badge guarantees trust.** It only covers what was actually
+  checked.
+- **Free listings solve cold start.** Free reduces friction but not quality.
+- **Monetization is choosing a price.** Working payment flow is not validated
+  pricing.
+- **Managed backends remove security work.** RLS, grants, storage policies and
+  privileged keys are still yours.
+- **Automate everything early.** Automation freezes assumptions. Run it by hand
+  first.
+
+## 12. What I would do differently
+
+1. **Validate both sides independently.** The H-13 experience is the reason:
+   two of about ten owners joined, and the objections were information, not just
+   rejection.
+2. **Make trust part of the initial architecture.** Define verification meanings
+   and sensitive-data access rules before building upload screens. Retrofitting
+   security after the tables and buckets pile up is much harder.
+3. **Measure the marketplace before optimizing the application.**
+
+| Dimension      | Metric                                    |
+| -------------- | ----------------------------------------- |
+| Supply         | Active, accurate properties               |
+| Acquisition    | Owners approached and onboarded           |
+| Demand         | Relevant accommodation searches           |
+| Discovery      | Property views following searches         |
+| Matching       | Qualified inquiries                       |
+| Responsiveness | Owner response time                       |
+| Trust          | Verification and complaint outcomes       |
+| Retention      | Repeat seeker activity and owner renewals |
+| Economics      | Revenue and cost per active owner         |
+
+Not every metric matters equally on day one. An early marketplace may have an
+acquisition problem, a later one a matching or retention problem. Measure to find
+which one is limiting you now.
+
+## Advice for students building their first marketplace
+
+- Start with a problem you can investigate directly, but remember that personal
+  experience is not proof a market exists.
+- Talk to both sides. Buyers and sellers have different incentives.
+- Acquire genuine supply. A populated database is not a marketplace.
+- Stay geographically narrow before you go national.
+- Build trust into the architecture.
+- Prioritize features that remove real friction, not ones that impress you.
+- Measure interactions, not vanity numbers.
+- Treat verification, support and moderation as part of the product.
+- Respect your time. A startup has to coexist with university and life.
+
+A marketplace is not a collection of interfaces. It is a system of
+relationships, incentives, information and trust. The software makes those
+relationships possible. It does not guarantee they will work.
+
+## What building this taught me
+
+Walking into H-13 showed me that solving the seeker's problem does not convince
+owners to join. The technical work made data protection and authorization central
+engineering concerns. Designing subscriptions raised the question of what an
+owner actually gets for paying. Each problem revealed another layer.
+
+I am still learning how all the parts fit together, and this is a founder's case
+study, not an audited account of Stayza's business performance. The central
+argument is the one I would keep: **building a marketplace requires
+understanding not only the problem experienced by the customer, but also the
+incentives of the person expected to provide the solution.**
+
+## References and further reading
+
+- Rochet, J.-C. and Tirole, J. (2003). [Platform Competition in Two-Sided
+  Markets](https://doi.org/10.1162/154247603322493212). *Journal of the European
+  Economic Association*, 1(4), 990-1029.
+- Tadelis, S. (2016). [Reputation and Feedback Systems in Online Platform
+  Markets](https://doi.org/10.1146/annurev-economics-080315-015325). *Annual
+  Review of Economics*, 8, 321-340.
+- Airbnb Help Centre, [Verifying your identity](https://www.airbnb.com/help/article/1237).
+- Supabase docs, [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
+  and [Storage access control](https://supabase.com/docs/guides/storage/security/access-control).
+- PostgreSQL docs, [Full text search](https://www.postgresql.org/docs/current/textsearch.html).
+- Vercel docs, [Deployment environments](https://vercel.com/docs/deployments/environments).
+- Pakistan Bureau of Statistics, [2023 Population and Housing Census](https://www.pbs.gov.pk/).
+- Higher Education Commission Pakistan, [Annual Report 2023-24](https://www.hec.gov.pk/).
