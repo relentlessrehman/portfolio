@@ -115,9 +115,10 @@ export function ProjectMeta({ project }: { project: Project }) {
           {project.links.presentation ? (
             <Link
               to={project.links.presentation}
+              reloadDocument
               className="flex items-center justify-between rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 py-2 text-[12.5px] font-medium text-foreground transition-colors hover:border-accent/50 hover:text-accent"
             >
-              <span>Proposal deck</span>
+              <span>View presentation</span>
               <Presentation
                 className="size-3.5 text-muted-foreground"
                 aria-hidden

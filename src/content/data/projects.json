@@ -205,7 +205,8 @@
     "updatedAt": "2026-12",
     "techStack": ["React", "Three.js", "Web Crypto"],
     "links": {
-      "github": "https://github.com/rehmanoncloud9/password-security-lab"
+      "github": "https://github.com/rehmanoncloud9/password-security-lab",
+      "presentation": "/password-security/index.html"
     },
     "caseStudy": {
       "overview": [

@@ -39,6 +39,7 @@ export function ShareActions({ project, url }: ShareActionsProps) {
       {project.links.presentation ? (
         <Link
           to={project.links.presentation}
+          reloadDocument
           className={buttonVariants({
             variant: hasPrimaryExternal ? 'secondary' : 'primary',
             size: 'md',
