@@ -9,6 +9,7 @@ import {
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
+import { Analytics } from '@vercel/analytics/react'
 
 import { printConsoleGreeting } from '#/lib/easter-egg'
 import { Navbar } from '#/components/layout/Navbar'
@@ -151,6 +152,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             ]}
           />
         ) : null}
+        <Analytics />
         <Scripts />
       </body>
     </html>
