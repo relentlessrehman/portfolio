@@ -93,6 +93,42 @@ h2.st i{display:block;font-size:45px;line-height:1.12;margin-top:16px;letter-spa
 .node p{margin-top:124px;height:168px}.node h3{height:104px}
 #s4{background-image:radial-gradient(#d9dbe2 2px,transparent 2.4px);background-size:40px 40px;background-position:20px 20px}
 #s4 .box{background:#e9eefb;box-shadow:inset 0 5px 0 #1763d6}#s4 .box.k{background:#101f45;box-shadow:none}#s4 .sub,#s4 h2{background:#fff;padding-right:20px}#s4 .lb{background:#fff;padding:0 8px;margin:0 -8px}
+
+.vt .s,.vt .s *,.vt #zoom,.vt #zoom img{transition:none!important}
+::view-transition-group(field0){z-index:2}::view-transition-group(field1){z-index:2}::view-transition-group(title0){z-index:4}::view-transition-group(sub0){z-index:4}::view-transition-group(num0){z-index:4}::view-transition-group(num1){z-index:4}::view-transition-group(lead0){z-index:4}::view-transition-group(g0){z-index:4}::view-transition-group(pic0){z-index:5}::view-transition-group(pic1){z-index:5}::view-transition-group(cap0){z-index:6}::view-transition-group(cap1){z-index:6}::view-transition-group(r0){z-index:6;animation-delay:0ms}::view-transition-group(r1){z-index:6;animation-delay:45ms}::view-transition-group(r2){z-index:6;animation-delay:90ms}::view-transition-group(r3){z-index:6;animation-delay:135ms}::view-transition-group(r4){z-index:6;animation-delay:180ms}::view-transition-group(r5){z-index:6;animation-delay:225ms}::view-transition-group(r6){z-index:6;animation-delay:270ms}::view-transition-group(ft0){z-index:7}::view-transition-group(ft1){z-index:7}
+::view-transition-old(title0),::view-transition-new(title0),::view-transition-old(sub0),::view-transition-new(sub0),::view-transition-old(num0),::view-transition-new(num0),::view-transition-old(num1),::view-transition-new(num1),::view-transition-old(lead0),::view-transition-new(lead0),::view-transition-old(cap0),::view-transition-new(cap0),::view-transition-old(cap1),::view-transition-new(cap1),::view-transition-old(r0),::view-transition-new(r0),::view-transition-old(r1),::view-transition-new(r1),::view-transition-old(r2),::view-transition-new(r2),::view-transition-old(r3),::view-transition-new(r3),::view-transition-old(r4),::view-transition-new(r4),::view-transition-old(r5),::view-transition-new(r5),::view-transition-old(r6),::view-transition-new(r6),::view-transition-old(g0),::view-transition-new(g0),::view-transition-old(ft0),::view-transition-new(ft0),::view-transition-old(ft1),::view-transition-new(ft1){width:auto;height:100%;object-fit:contain;object-position:left top}
+::view-transition-group(*){animation-duration:.95s;animation-timing-function:cubic-bezier(.65,0,.1,1);animation-fill-mode:both}
+::view-transition-old(*){animation-duration:.38s;animation-timing-function:ease-in}
+::view-transition-new(*){animation-duration:.6s;animation-delay:.22s;animation-timing-function:ease-out;animation-fill-mode:both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-delay:0s}
+::view-transition-new(*):only-child{animation:vin .8s .25s cubic-bezier(.16,1,.3,1) both}
+::view-transition-old(*):only-child{animation:vout .35s ease-in both}
+::view-transition-new(root):only-child{animation:none}
+::view-transition-new(field0):only-child,::view-transition-new(field1):only-child,::view-transition-old(field0):only-child,::view-transition-old(field1):only-child{animation-name:vwipe}
+::view-transition-old(field0):only-child,::view-transition-old(field1):only-child{animation-direction:reverse}
+@keyframes vin{from{opacity:0;transform:translateY(46px) scale(.94)}}
+@keyframes vout{to{opacity:0;transform:translateY(-30px) scale(.97)}}
+@keyframes vwipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+::view-transition-group(*.txt){z-index:6}::view-transition-group(*.b){z-index:5}
+/* colour and pictures never go pale: the old one holds while the new one comes in over it */
+::view-transition-image-pair(*.field),::view-transition-image-pair(*.pic){isolation:auto}
+::view-transition-old(*.field),::view-transition-old(*.pic){animation:hold .95s both;mix-blend-mode:normal}
+::view-transition-new(*.field),::view-transition-new(*.pic){animation:show .5s .12s ease both;mix-blend-mode:normal}
+::view-transition-old(*.field),::view-transition-new(*.field){width:100%;height:100%}
+::view-transition-new(*.field):only-child{animation:vwipe .8s cubic-bezier(.65,0,.1,1) both}
+::view-transition-old(*.field):only-child{animation:vwipe .7s cubic-bezier(.65,0,.1,1) reverse both}
+::view-transition-new(*.pic):only-child{animation:vin .8s .2s cubic-bezier(.16,1,.3,1) both}
+::view-transition-old(*.pic):only-child{animation:vout .35s ease-in both}
+::view-transition-old(*.txt):only-child{animation:gone .18s ease-in both}
+::view-transition-new(*.txt):only-child{animation:vin .6s .5s cubic-bezier(.16,1,.3,1) both}
+::view-transition-new(*.d1):only-child{animation-delay:.57s}::view-transition-new(*.d2):only-child{animation-delay:.64s}::view-transition-new(*.d3):only-child{animation-delay:.71s}
+::view-transition-old(*.title),::view-transition-old(*.num){animation-duration:.22s}::view-transition-new(*.title),::view-transition-new(*.num){animation-duration:.4s;animation-delay:.2s}
+@keyframes hold{0%,70%{opacity:1}to{opacity:0}}@keyframes show{from{opacity:0}}@keyframes gone{to{opacity:0}}
+.on .nd{animation:nd 1.3s .35s cubic-bezier(.3,1.3,.4,1) both}@keyframes nd{from{transform:rotate(0deg)}}
+.on .g rect,.on .g circle[fill^="#"]{transform-box:fill-box;transform-origin:center;animation:pop .5s var(--ease) both}@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.on .g .up rect{transform-origin:bottom;animation-name:up}@keyframes up{from{transform:scaleY(0)}}
+@media print{.g *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.g *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -109,12 +145,12 @@ const DIG='1d707811988069ca760826861d6d63a10e8c3b7f171c4441a6472ea58c11711b';
 const BITS=[...DIG].map(x=>parseInt(x,16).toString(2).padStart(4,'0')).join('');
 const OFF='#dcdce1';
 const G={
- dial:(v,c)=>svg(250,250,`<g transform="translate(125 125)">${ticks(100,122,30,4.4,i=>i<v?c:OFF)}<circle r="78" fill="none" stroke="${c}" stroke-width="3"/><circle r="10" fill="${c}"/><line y1="0" y2="-62" stroke="${c}" stroke-width="5" stroke-linecap="round" transform="rotate(${v*3.6})"/></g>`),
+ dial:(v,c)=>svg(250,250,`<g transform="translate(125 125)">${ticks(100,122,30,4.4,i=>i<v?c:OFF)}<circle r="78" fill="none" stroke="${c}" stroke-width="3"/><circle r="10" fill="${c}"/><line class="nd" y1="0" y2="-62" stroke="${c}" stroke-width="5" stroke-linecap="round" transform="rotate(${v*3.6})"/></g>`),
  steps:svg(500,110,`<path d="M22 60H478" stroke="${OFF}" stroke-width="3"/>`+[0,1,2,3,4,5,6].map(i=>`<circle cx="${22+i*76}" cy="60" r="${i?14:21}" fill="${i?'#101f45':'#1763d6'}"/>`).join('')),
  bits:svg(500,250,[...Array(256)].map((_,i)=>`<rect x="${i%32*15.6}" y="${(i>>5)*30+4}" width="11" height="22" rx="2" fill="${i%32<16?'#b8162a':OFF}"/>`).join('')),
  salt:svg(500,250,[...BITS.slice(0,128)].map((b,i)=>`<rect x="${i%16*31}" y="${(i>>4)*31}" width="24" height="24" rx="5" fill="${b=='1'?'#0b4a2c':'#cfe3d7'}"/>`).join('')),
  risk:svg(250,250,[...Array(25)].map((_,i)=>{const x=i%5,y=i/5|0,v=(x+1)*(5-y);return `<rect x="${x*50}" y="${y*50}" width="44" height="44" rx="7" fill="${v==25?'#d11f2f':v>=15?'#f0a9ae':v>=6?'#f5deb3':'#cfe3d7'}"/>`}).join('')),
- hash:svg(500,200,[...DIG].map((x,i)=>{const t=8+parseInt(x,16)*12;return `<rect x="${i*7.85}" y="${200-t}" width="5" height="${t}" rx="2.5" fill="#101f45"/>`}).join(''))};
+ hash:svg(500,200,`<g class="up">`+[...DIG].map((x,i)=>{const t=8+parseInt(x,16)*12;return `<rect x="${i*7.85}" y="${200-t}" width="5" height="${t}" rx="2.5" fill="#101f45"/>`}).join('')+'</g>')};
 /* the product's vault dial, as a watermark on the colour */
 const ring=(x,y,R)=>`<svg class="ring" viewBox="-500 -500 1000 1000" style="left:${x-R}px;top:${y-R}px;width:${R*2}px;height:${R*2}px" aria-hidden="true"><g fill="none" stroke="#fff"><circle r="430" stroke-width="22"/><circle r="330" stroke-width="3"/><circle r="215" stroke-width="10"/></g>${ticks(60,495,34,5,()=>'#fff')}</svg>`;
 const pic=(k,x,y,w)=>`<img class="pic" src="${P+k}.webp" alt="Screenshot, click to enlarge" style="left:${x}px;top:${y}px;width:${w}px">`;
@@ -159,10 +195,30 @@ ${ar('M580 408H717')}${ar('M960 506V717')}${ar('M320 506V717')}${ar('M360 720V50
 ['dk',screen({g:G.hash,k:'15',c:NVY,h:['Algorithms.','Honestly classified.'],x:`<div class="kpi"><div style="font-size:92px;font-weight:640;letter-spacing:-.045em;line-height:1.02;white-space:nowrap">Thank you.<br>Questions?</div><p style="font-size:22px;margin-top:38px;white-space:nowrap;max-width:none;letter-spacing:-.02em"><a href="https://github.com/rehmanoncloud9/password-security-lab" target="_blank" rel="noopener" style="color:#1763d6;text-underline-offset:6px">github.com/rehmanoncloud9/password-security-lab</a></p></div>`,cap:'Course concepts · Original logic · Beyond syllabus',rail:[['Course concepts','SHA-256, salting, AES-GCM, attacks'],['Original logic','Pattern detectors, DP segmentation'],['Beyond syllabus','PBKDF2, CSPRNG rejection sampling'],['Verified','Lint, typecheck, tests, canary, build']]})]];
 const st=document.getElementById('stage');
 st.innerHTML=S.map(([c,b],i)=>`<section class="s ${c}" id="s${i+1}">${b}<div class="ft"><span>${i?'Password Security Analyzer · NUST SEECS':'NUST SEECS &nbsp;·&nbsp; Information Security &nbsp;·&nbsp; December 2026'}</span><span>${i+1}</span></div></section>`).join('')+'<div id="bar"></div><div id="zoom"><img alt=""></div>';
-const el=[...st.querySelectorAll('.s')],bar=document.getElementById('bar');
+const el=[...st.querySelectorAll('.s')],bar=document.getElementById('bar');st.querySelectorAll('.g').forEach(g=>{const c=[...g.querySelectorAll('rect,circle[fill^="#"]')];c.forEach((x,k)=>x.style.animationDelay=.4+k/c.length*.8+'s')});
 el.forEach(s=>[...s.querySelectorAll('[data-a],.kpi,.rail>*,.steps>*,.node,.f')].forEach((e,k)=>e.style.setProperty('--d',Math.min(.05+k*.04,.5)+'s')));
-let i=-1;const Z=document.getElementById('zoom'),shut=()=>Z.classList.remove('o'),zoom=p=>{if(p){Z.firstChild.src=p.src;Z.classList.add('o')}};
-function go(n,r){n=Math.max(0,Math.min(S.length-1,n));shut();if(n===i)return;i=n;el.forEach((s,k)=>{s.classList.toggle('on',k===n);s.inert=k!==n});bar.style.transform=`scaleX(${(n+1)/S.length})`;if(!r)history.replaceState(null,'','#'+(n+1))}
+/* ---- morph: matching parts of two slides travel into each other ---- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,canMorph=!!document.startViewTransition&&!calm,H=document.documentElement;
+const PARTS=[['title','h1,h2'],['sub','.sub'],['field','.field,.half'],['pic','.pic'],['num','.num'],['lead','.kpi p:not(.f)'],['g','.g,.keys'],['cap','.cap'],['b','.team>*,.steps>*,.node,.box'],['r','.rail>*'],['ft','.ft span']];
+const TEXT=new Set(['sub','lead','cap','r']);let named=[],vt=null,turn=0;
+const unname=()=>{named.forEach(e=>e.style.viewTransitionName=e.style.viewTransitionClass='');named=[]};
+const name=s=>{unname();if(s)PARTS.forEach(([n,q])=>[...s.querySelectorAll(q)].forEach((e,k)=>{const tx=TEXT.has(n);e.style.viewTransitionName=n+k+(tx?'t'+turn:'');e.style.viewTransitionClass=tx?'txt d'+Math.min(k,4):n;named.push(e)}))};
+function run(before,change,after,kind){
+  if(vt)vt.skipTransition();before();H.classList.add('vt');H.dataset.move=kind;
+  const t=vt=document.startViewTransition(()=>{change();after()});
+  t.finished.finally(()=>{if(vt===t){vt=null;unname();H.classList.remove('vt')}});t.ready.catch(()=>{});
+}
+function morph(a,b,change){
+  if(a<0||!canMorph)return change();
+  run(()=>{turn=0;name(st.querySelector('.s.on'))},change,()=>{turn=1;name(el[i])},b>a?'next':'back');
+}
+/* the figure counts on from the one before it */
+const figure=k=>{const n=el[k]&&el[k].querySelector('.kpi .num');if(!n||n.firstChild.nodeType!==3)return;n.dataset.v=n.dataset.v||n.firstChild.nodeValue;return n};
+function count(a,b){const n=figure(b);if(!n||a<0||calm)return;const old=figure(a),from=old?+old.dataset.v:0,to=+n.dataset.v,t0=performance.now();
+  (function f(t){const x=Math.min(1,Math.max(0,(t-t0-250)/1000)),e=1-Math.pow(1-x,4);n.firstChild.nodeValue=i===b&&x<1?Math.round(from+(to-from)*e):n.dataset.v;if(i===b&&x<1)requestAnimationFrame(f)})(t0)}
+let i=-1;const Z=document.getElementById('zoom'),lift=(p,open)=>{const im=Z.firstChild,ch=()=>Z.classList.toggle('o',open);im.src=p.src;if(!canMorph)return ch();const a=open?p:im,b=open?im:p;run(()=>{unname();a.style.viewTransitionName='pic0';a.style.viewTransitionClass='pic';named.push(a)},()=>{unname();ch()},()=>{b.style.viewTransitionName='pic0';b.style.viewTransitionClass='pic';named.push(b)},'zoom')},
+shut=()=>{if(Z.classList.contains('o')&&Z.from)lift(Z.from,false)},zoom=p=>{if(p){Z.from=p;lift(p,true)}};
+function go(n,r){n=Math.max(0,Math.min(S.length-1,n));Z.classList.remove('o');if(n===i)return;const was=i;i=n;morph(was,n,()=>el.forEach((s,k)=>{s.classList.toggle('on',k===n);s.inert=k!==n}));count(was,n);bar.style.transform=`scaleX(${(n+1)/S.length})`;if(!r)history.replaceState(null,'','#'+(n+1))}
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`}
 addEventListener('resize',fit);fit();
 const fromHash=()=>go((parseInt(location.hash.slice(1))||1)-1,1);addEventListener('hashchange',fromHash);fromHash();
