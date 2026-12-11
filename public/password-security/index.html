@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Password Security Analyzer</title>
+<meta name="description" content="An interactive 3D and 2D workbench for password analysis, attacks, storage and risk. Runs entirely in your browser.">
+<link rel="icon" href="/ar-favicon.svg">
+<style>
+@font-face{font-family:HG;src:url(/password-security/hanken.woff2) format("woff2");font-weight:100 900}
+:root{--ink:#0d0d0f;--body:#37373c;--quiet:#707077;--line:#d4d4d8;--red:#d11f2f;--green:#08743a;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:HG,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+.s{position:absolute;inset:0;background:#fff;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;font-size:27px;line-height:1.32}
+.s.on{opacity:1;visibility:visible;transition:opacity .5s ease;z-index:2}
+.a{position:absolute}b{font-weight:680;letter-spacing:-.012em;display:block}
+h1,h2{font-weight:640;letter-spacing:-.035em}
+h2{position:absolute;left:100px;top:52px;font-size:74px;line-height:1.1;white-space:nowrap}
+h2 i{font-style:normal;color:var(--quiet)}
+.sub{position:absolute;left:100px;top:146px;font-size:32px;color:var(--body);letter-spacing:-.01em}
+.num{font-weight:640;font-size:180px;line-height:.8;letter-spacing:-.055em;white-space:nowrap;font-variant-numeric:lining-nums}
+.num small{font-size:.31em;letter-spacing:-.02em;color:var(--quiet);margin-left:.28em;font-weight:560}
+.kpi{position:absolute;left:96px;top:196px;display:flex;align-items:flex-end;gap:38px;height:146px}
+.kpi p{font-size:31px;line-height:1.24;font-weight:520;letter-spacing:-.014em;max-width:400px;margin-bottom:-4px}
+.red{color:var(--red)}.green{color:var(--green)}
+.f{position:absolute;font-family:"Cambria Math",Cambria,"STIX Two Math",serif;font-size:31px;white-space:nowrap;color:var(--ink)}
+.f sub,.f sup{font-size:.64em;line-height:0}
+.rail{position:absolute;display:grid;left:1010px;right:100px;top:160px;grid-template-columns:1fr 1fr;gap:18px 48px}
+.rail b{font-size:29px}.rail p{color:var(--body);margin-top:2px;font-size:26px;line-height:1.26}
+.rail.one{grid-template-columns:1fr;right:530px;top:166px}
+.rail.three{left:100px;top:222px;grid-template-columns:repeat(3,1fr);gap:56px}
+.im{position:absolute;overflow:hidden;background:#05060a no-repeat}
+.bar{position:absolute;left:0;right:0;bottom:0;height:76px;background:#05060a;color:#fff}
+.cap{position:absolute;top:18px;font-size:27px;font-weight:520;white-space:nowrap;letter-spacing:-.008em}
+.ft{position:absolute;left:100px;right:100px;bottom:26px;display:flex;justify-content:space-between;font-size:21px;color:var(--quiet);z-index:3}
+.dk .ft{left:auto;gap:36px;color:#b9b9c0}
+#bar{position:absolute;left:0;bottom:0;height:5px;width:100%;z-index:9;background:#58D688;transform-origin:0 0;transition:transform .7s var(--ease)}
+#s1{background:#05060a;color:#fff}#s1 .ft{left:100px;color:#c6c6cc}
+h1{position:absolute;left:94px;top:96px;font-size:158px;line-height:.98;letter-spacing:-.048em}
+.art{position:absolute;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 26%),linear-gradient(transparent 8%,#000 30%,#000 55%,transparent 82%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.team{position:absolute;left:100px;right:100px;top:852px;display:grid;grid-template-columns:420px 430px 290px 1fr auto}
+.team b{font-size:30px}.team p{color:#c6c6cc}
+.steps{position:absolute;left:1110px;right:100px;top:272px}
+.steps div{display:grid;grid-template-columns:88px 1fr;border-top:2px solid var(--ink);padding:22px 0 30px}
+.steps span{font-size:36px;font-weight:640;color:var(--quiet);font-variant-numeric:tabular-nums;line-height:1.2}
+.steps b{font-size:36px;letter-spacing:-.022em;line-height:1.2}.steps p{grid-column:2;color:var(--body);font-size:28px;margin-top:4px;white-space:nowrap;letter-spacing:-.01em}
+.flow{position:absolute;left:100px;right:100px;top:272px;height:560px;border:3px dashed #12934c;border-radius:20px}
+.trk{position:absolute;left:44px;right:44px;top:206px;height:4px;background:var(--line)}
+.trk.c{left:374px;right:auto;width:960px;background:#1763d6}
+.node{position:absolute;top:74px;width:296px}
+.node h3{font-size:56px;font-weight:640;letter-spacing:-.035em;line-height:1;height:104px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.node h3 small{font-size:30px;color:#1763d6;letter-spacing:0}
+.node p{margin-top:64px;font-size:31px;line-height:1.28;color:var(--body);height:186px}
+.node em{font-style:normal;font-weight:680;font-size:31px;color:var(--c);white-space:nowrap}
+.box{position:absolute;width:480px;height:196px;background:#f1f1f3;border-radius:14px;padding:0 34px;display:flex;flex-direction:column;justify-content:center}
+.box b{font-size:44px;letter-spacing:-.03em;line-height:1.12}.box p{font-size:27px;color:var(--body);margin-top:8px;line-height:1.26}
+.box.k{background:var(--ink);color:#fff}.box.k p{color:#d6d6da}
+.lb{position:absolute;font-size:27px;font-weight:600}
+svg.w{position:absolute;inset:0}
+.kpi,.rail>*,.steps>*,.node,[data-a],.s>.f{opacity:0;transform:translateY(14px)}
+.on .kpi,.on .rail>*,.on .steps>*,.on .node,.on [data-a],.s.on>.f{opacity:1;transform:none;transition:opacity .6s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+@page{size:1920px 1080px;margin:0}
+@media print{html,body{overflow:visible;height:auto}#stage{position:static;transform:none!important;height:auto;overflow:visible}.s{position:relative;inset:auto;width:1920px;height:1080px;opacity:1;visibility:visible;break-after:page;overflow:hidden}.s *{opacity:1!important;transform:none!important}#bar{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.field{position:absolute;left:620px;right:0;top:0;bottom:0}.half{position:absolute;top:226px;width:960px;height:566px}
+.pic{position:absolute;display:block;height:auto;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.45);cursor:zoom-in}
+.cap{color:#fff}
+h2.st{left:76px;top:78px;width:520px;white-space:normal;font-size:78px}
+h2.st i{display:block;font-size:45px;line-height:1.12;margin-top:16px;letter-spacing:-.03em}
+.kpi{left:76px;top:auto;bottom:104px;width:530px;height:auto;display:block}
+.kpi .num{font-size:236px;margin-left:-.035em}.kpi .num:has(small){font-size:200px}
+.kpi p{font-size:35px;line-height:1.24;max-width:490px;margin-top:44px;margin-bottom:0}
+.kpi .f.k{position:static;font-size:26px;line-height:1.5;margin-top:26px;font-weight:400;letter-spacing:0;max-width:none}
+.rail.on2,.rail.on1{left:680px;right:60px;top:778px;gap:26px 40px;border-top:1px solid rgba(255,255,255,.3);padding-top:24px}
+.rail.on1{grid-template-columns:1fr;right:530px}
+.rail.on2 b,.rail.on1 b{color:#fff;font-size:30px}.rail.on2 p,.rail.on1 p{color:#f0f0f2;font-size:27px}
+.rail.three{top:830px}.rail.three b{font-size:31px}.rail.three p{font-size:27px}
+.dk .ft{left:76px;right:60px;gap:0;color:var(--quiet)}.dk .field~.ft span:last-child{color:#fff}
+#s8 .ft,#s9 .ft{left:100px;right:100px}
+#zoom{position:absolute;inset:0;z-index:20;background:#000;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;display:grid;place-items:center;cursor:zoom-out}
+#zoom.o{opacity:1;visibility:visible;transition:opacity .35s}#zoom img{width:1920px;transform:scale(.8);transition:transform .6s var(--ease)}#zoom.o img{transform:none}
+@media print{#zoom{display:none}}
+
+.field,.half{overflow:hidden}.ring{position:absolute;opacity:.085}
+.g{position:absolute;left:80px;top:312px;overflow:visible}
+.seam{position:absolute;left:918px;top:435px;width:84px;z-index:5}
+.keys{display:flex;gap:8px}.keys kbd{font:650 42px/1 HG;width:68px;height:76px;display:grid;place-items:center;border-radius:12px;background:#f1f1f3;box-shadow:inset 0 -4px 0 #d8d8dd}
+.keys kbd.c,.keys kbd.d,.keys kbd.y{background:#fde3e5;color:var(--red);box-shadow:inset 0 -4px 0 #f0b3b9}
+.flow{height:590px}.node{top:40px}.trk{top:212px}.trk.c{top:212px}.stn{position:absolute;top:180px;width:68px;height:68px}
+.node p{margin-top:124px;height:168px}.node h3{height:104px}
+#s4{background-image:radial-gradient(#d9dbe2 2px,transparent 2.4px);background-size:40px 40px;background-position:20px 20px}
+#s4 .box{background:#e9eefb;box-shadow:inset 0 5px 0 #1763d6}#s4 .box.k{background:#101f45;box-shadow:none}#s4 .sub,#s4 h2{background:#fff;padding-right:20px}#s4 .lb{background:#fff;padding:0 8px;margin:0 -8px}
+</style>
+</head>
+<body>
+<main id="stage"></main>
+<script>
+const P='/password-security/';
+const h=(a,b)=>`<h2>${a} <i>${b}</i></h2>`;
+const rail=(r,c='')=>`<div class="rail ${c}">${r.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>`;
+const num=(n,c,d)=>`<div class="num ${c}">${n}${d?`<small>/${d}</small>`:''}</div>`;
+/* every screenshot is shown whole; click one (or press Z) to fill the screen */
+const svg=(w,t,b)=>`<svg class="g" data-a viewBox="0 0 ${w} ${t}" width="${w}" height="${t}" aria-hidden="true">${b}</svg>`;
+const ticks=(n,R,len,w,f)=>Array.from({length:n},(_,i)=>`<line x1="0" y1="${-R}" x2="0" y2="${-R+len}" transform="rotate(${i*360/n})" stroke="${f(i)}" stroke-width="${w}" stroke-linecap="round"/>`).join('');
+const DIG='1d707811988069ca760826861d6d63a10e8c3b7f171c4441a6472ea58c11711b';
+const BITS=[...DIG].map(x=>parseInt(x,16).toString(2).padStart(4,'0')).join('');
+const OFF='#dcdce1';
+const G={
+ dial:(v,c)=>svg(250,250,`<g transform="translate(125 125)">${ticks(100,122,30,4.4,i=>i<v?c:OFF)}<circle r="78" fill="none" stroke="${c}" stroke-width="3"/><circle r="10" fill="${c}"/><line y1="0" y2="-62" stroke="${c}" stroke-width="5" stroke-linecap="round" transform="rotate(${v*3.6})"/></g>`),
+ steps:svg(500,110,`<path d="M22 60H478" stroke="${OFF}" stroke-width="3"/>`+[0,1,2,3,4,5,6].map(i=>`<circle cx="${22+i*76}" cy="60" r="${i?14:21}" fill="${i?'#101f45':'#1763d6'}"/>`).join('')),
+ bits:svg(500,250,[...Array(256)].map((_,i)=>`<rect x="${i%32*15.6}" y="${(i>>5)*30+4}" width="11" height="22" rx="2" fill="${i%32<16?'#b8162a':OFF}"/>`).join('')),
+ salt:svg(500,250,[...BITS.slice(0,128)].map((b,i)=>`<rect x="${i%16*31}" y="${(i>>4)*31}" width="24" height="24" rx="5" fill="${b=='1'?'#0b4a2c':'#cfe3d7'}"/>`).join('')),
+ risk:svg(250,250,[...Array(25)].map((_,i)=>{const x=i%5,y=i/5|0,v=(x+1)*(5-y);return `<rect x="${x*50}" y="${y*50}" width="44" height="44" rx="7" fill="${v==25?'#d11f2f':v>=15?'#f0a9ae':v>=6?'#f5deb3':'#cfe3d7'}"/>`}).join('')),
+ hash:svg(500,200,[...DIG].map((x,i)=>{const t=8+parseInt(x,16)*12;return `<rect x="${i*7.85}" y="${200-t}" width="5" height="${t}" rx="2.5" fill="#101f45"/>`}).join(''))};
+/* the product's vault dial, as a watermark on the colour */
+const ring=(x,y,R)=>`<svg class="ring" viewBox="-500 -500 1000 1000" style="left:${x-R}px;top:${y-R}px;width:${R*2}px;height:${R*2}px" aria-hidden="true"><g fill="none" stroke="#fff"><circle r="430" stroke-width="22"/><circle r="330" stroke-width="3"/><circle r="215" stroke-width="10"/></g>${ticks(60,495,34,5,()=>'#fff')}</svg>`;
+const pic=(k,x,y,w)=>`<img class="pic" src="${P+k}.webp" alt="Screenshot, click to enlarge" style="left:${x}px;top:${y}px;width:${w}px">`;
+const screen=o=>`<div class="field" style="background:${o.c}">${ring(1130,960,560)}</div>${o.g||''}<h2 class="st">${o.h[0]}<i>${o.h[1]}</i></h2>`+(o.n?`<div class="kpi">${num(...o.n)}<p>${o.lead}</p>${o.x||''}</div>`:o.x)+pic(o.k,680,84,1180)+`<p class="cap" style="left:680px;top:692px">${o.cap}</p>`+rail(o.rail,o.mini?'on1':'on2')+(o.mini?pic(o.mini[0],1440,776,420)+`<p class="cap" style="left:1440px;top:1000px;font-size:24px">${o.mini[1]}</p>`:'');
+const pair=o=>h(...o.h)+o.x+o.k.map((k,i)=>`<div class="half" style="left:${i*960}px;background:${o.c[i]}">${ring(i?960:0,566,470)}</div>`+pic(k,i*960+50,262,860)+`<p class="cap" style="left:${i*960+50}px;top:712px">${o.cap[i]}</p>`).join('')+rail(o.rail,'three');
+const RED='#7a0f1d',GRN='#0b4a2c',NVY='#101f45';
+const ar=d=>`<path d="${d}" marker-end="url(#m)"/>`;
+const S=[
+['',`<img class="art" src="${P}a01.webp" alt="" style="left:640px;top:-90px;height:1130px"><h1 data-a>Password<br>Security<br>Analyzer</h1>
+<p class="a" data-a style="left:100px;top:596px;width:760px;font-size:33px;line-height:1.34">An interactive 3D and 2D workbench for password analysis, attacks, storage and risk. Runs entirely in your browser.</p>
+<p class="a" data-a style="left:100px;top:752px;font-size:33px;font-weight:640;color:#58D688">Your password stays on this device.</p>
+<div class="team"><div><b>Abdul Rehman</b><p>Core architecture and 3D stage</p></div><div><b>Muhammad Kaleem Sajjad</b><p>Application modules</p></div><div><b>Ahmed Hussain</b><p>1 commit</p></div><div><b>Abdullah Hammad</b></div><div><b>Qarib Zaidi</b></div></div>`],
+['',`${h('Why this project.','Theory and reality disagree.')}<p class="sub">Strength meters reward predictable passwords. We built a tool that shows why.</p>
+<p class="a keys" data-a style="left:100px;top:256px" aria-label="Password1!">${[...'Password1!'].map((c,i)=>`<kbd class="${i==0?'c':i==8?'d':i==9?'y':''}">${c}</kbd>`).join('')}</p><p class="f" style="left:100px;top:356px;font-size:32px">H = L × log<sub>2</sub> N = 10 × log<sub>2</sub> 95</p>
+<div class="a num" data-a style="left:88px;top:434px;font-size:290px">65.7</div><p class="a" data-a style="left:100px;top:706px;font-size:34px;font-weight:520">bits in theory</p>
+<div class="a num red" data-a style="left:700px;top:434px;font-size:290px">5<small style="font-size:72px;margin-left:20px">/100</small></div><p class="a" data-a style="left:712px;top:706px;font-size:34px;font-weight:520">in our analyzer</p>
+<p class="a" data-a style="left:100px;top:838px;white-space:nowrap;font-size:30px;color:var(--body)">Attackers try common roots with a capital, digit and symbol first.</p>
+<div class="steps">${[['Pure TypeScript core','@psa/core logic, separate from the React 19 UI'],['Standard crypto only','crypto.subtle and crypto.getRandomValues'],['Three.js with 2D fallback','Safe3D gate drops to 2D SVG when needed'],['Privacy by enforcement','Boundary lint and a runtime privacy canary']].map((r,i)=>`<div><span>0${i+1}</span><b>${r[0]}</b><p>${r[1]}</p></div>`).join('')}</div>`],
+['',`${h('Use case.','One password, end to end.')}<p class="sub">A user types a password once. Three core activities turn it into a verdict and a fix.</p>
+<div class="flow"><p class="a" style="left:28px;top:-21px;padding:0 18px;background:#fff;line-height:40px;font-size:29px;white-space:nowrap"><span class="green" style="font-weight:680">●&nbsp; Browser memory only.</span>&nbsp; Nothing is sent or saved.</p><div class="trk"></div><div class="trk c"></div>${["M9 6L7 26M21 6L19 26M3 12H27M2 20H26","M5 26V17M15 26V11M25 26V4","M17 2L6 17H15L13 28L24 13H15Z","M15 2L26 6V14C26 21 21 26 15 28C9 26 4 21 4 14V6Z","M2 16H8L12 5L18 26L22 16H28"].map((d,i)=>`<svg class="stn" style="left:${44+i*330}px" viewBox="-17 -17 64 64" aria-hidden="true"><circle cx="15" cy="15" r="32" fill="${i%4?"#1763d6":"#08743a"}"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`).join("")}
+${[['','Input','User types a password. It stays in RAM.','Never sent'],['01','Analyze','Blocklist checks, pattern detectors and entropy','Score out of 100'],['02','Attack','Web Worker runs bounded dictionary, pattern and brute force','Crack time estimate'],['03','Protect','Storage comparison, 5&nbsp;×&nbsp;5 risk, CSPRNG replacement','Risk + new password'],['','Result','A verdict and a fix, in one pass','Nothing saved']].map((n,i)=>`<div class="node" style="left:${44+i*330}px;--c:${i%4?'#1763d6':'var(--green)'}"><h3>${n[0]?`<small>${n[0]}</small>`:''}${n[1]}</h3><p>${n[2]}</p><em>${n[3]}</em></div>`).join('')}</div>
+<p class="a" data-a style="left:100px;top:898px;font-size:32px"><span style="font-weight:680">Actors</span>&emsp;Security students, instructors and everyday users</p>`],
+['',`${h('System diagram.','Zero backend.')}<p class="sub">Passwords live in ephemeral React state. Heavy loops run in a Web Worker.</p>
+<svg class="w" data-a viewBox="0 0 1920 1080" fill="none" stroke="#0d0d0f" stroke-width="3"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#0d0d0f" stroke-width="1.6"/></marker></defs>
+${ar('M580 408H717')}${ar('M960 506V717')}${ar('M320 506V717')}${ar('M360 720V509')}${ar('M580 818H717')}${ar('M340 310V256H1580V307')}${ar('M1454 506V717')}${ar('M1706 506V717')}</svg>
+<div class="box" data-a style="left:100px;top:310px"><b>React 19 UI</b><p>apps/web · 7 feature screens</p></div>
+<div class="box k" data-a style="left:720px;top:310px"><b>@psa/core</b><p>Pure TypeScript engine</p></div>
+<div class="box" data-a style="left:1340px;top:310px"><b>Safe3D gate</b><p>WebGL + motion check</p></div>
+<div class="box" data-a style="left:100px;top:720px"><b>Web Worker</b><p style="white-space:nowrap;letter-spacing:-.01em">attackWorker.ts · bounded loops</p></div>
+<div class="box" data-a style="left:720px;top:720px"><b>Web Crypto API</b><p>SHA-256 · PBKDF2 ·<br>AES-GCM · CSPRNG</p></div>
+<div class="box" data-a style="left:1340px;top:720px;width:228px;padding:0 22px"><b style="font-size:34px">Stage3D</b><p>6 lazy Three.js scenes</p></div>
+<div class="box" data-a style="left:1592px;top:720px;width:228px;padding:0 22px"><b style="font-size:34px">2D SVG fallback</b><p>Same data, no WebGL</p></div>
+<p class="lb" data-a style="left:604px;top:362px">in RAM</p><p class="lb" data-a style="right:1624px;top:594px">start / stop</p><p class="lb" data-a style="left:386px;top:594px">progress · 50 ms</p>`],
+['dk',screen({g:G.steps,k:'01',c:NVY,h:['The product.','One workbench, seven screens.'],n:[7,''],lead:'connected screens, in the order a learner needs them.',cap:'Analyzer home: nothing is sent, saved or logged',rail:[['Privacy first','Password lives in React state, in RAM only'],['No backend','No network calls, no storage, no telemetry'],['3D with fallback','Three.js scenes with automatic 2D SVG'],['Guided flow','Each step leads to the next screen']]})],
+['dk',screen({g:G.dial(5,'#d11f2f'),k:'02',c:RED,h:['Analyzer.','Practical score over theory.'],n:[5,'red',100],lead:'Very Weak, despite 65.7 theoretical bits.',cap:'Password1! across four analysis stations',mini:['03','Details: flagged segments'],rail:[['Rule-based detectors','Blocklist, leetspeak, walks, repeats, years'],['Both numbers shown','Theoretical bits beside the practical score']]})],
+['dk',screen({g:G.bits,k:'04',c:NVY,h:['SHA-256.','The avalanche effect.'],n:[128,'',256],lead:'bits flip when one character of Password1! changes.',cap:'Real SHA-256 digest, 64 nibbles as an 8 × 8 lattice',x:`<p class="f k">bits flipped = popcount( H(m) ⊕ H(m′) )</p>`,rail:[['Real digest','Computed with crypto.subtle, never stored'],['8 × 8 lattice','Each column is one of 64 hex nibbles'],['Avalanche effect','Similar inputs give unrelated digests'],['Why it matters','A hash reveals nothing about closeness']]})],
+['dk',pair({c:[RED,GRN],k:['05','06'],h:['Inspection.','Weakness, then repair.'],x:`<p class="sub">Every flaw is explained, then fixed locally in one click.</p><svg class="seam" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#fff"/><path d="M24 42H59M45 27L60 42L45 57" fill="none" stroke="#0d0d0f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,cap:['Password1!: integrity 5/100, two weaknesses','One click repair, generated locally with the CSPRNG'],rail:[['Diagnose','Leet Common (critical), Short Length (high)'],['Repair','A new password from crypto.getRandomValues'],['Private','Runs in browser memory, nothing leaves the page']]})],
+['dk',pair({c:[RED,NVY],k:['07','08'],h:['Attacks.','Patterns fall before brute force.'],x:`<p class="f" style="left:100px;top:148px;font-size:33px">Space = N<sup>L</sup> &emsp;·&emsp; log<sub>10</sub> t = L·log<sub>10</sub>N + log<sub>10</sub>0.5 − log<sub>10</sub> rate</p>`,cap:['Dictionary: Password1! matched in 1,021 attempts','Brute force: N = 36, L = 10, offline about 2 days'],rail:[['Dictionary','Matched in 1,021 attempts, search space 4,767'],['Brute force','Bounded cap, 60,000 attempts in this run'],['Full charset, N = 95','About 95 years offline, beyond universe age online']]})],
+['dk',screen({g:G.salt,k:'11',c:GRN,h:['Storage Lab.','What a leak reveals.'],n:['<span style="font-size:.76em">128-bit</span>',''],lead:'unique salt per user breaks identical digests.',cap:'SHA-256 + salt: Alice and Bob no longer match',x:`<p class="f k">Digest = H(salt ∥ password)<br>DK = PBKDF2(HMAC-SHA256, P, salt, c)</p>`,mini:['12','PBKDF2: 25,000 iterations'],rail:[['No key','Plaintext and Base64 read directly'],['Key stretching','PBKDF2, 25,000 iterations per guess']]})],
+['dk',screen({g:G.risk,k:'13',c:RED,h:['Risk.','Likelihood times impact.'],n:[25,'red',25],lead:'Critical, and 80% reducible.',cap:'Password1! on a banking account, 5 × 5 matrix',x:`<p class="f k">Risk = Likelihood × Impact</p>`,rail:[['Likelihood','Driven by the password analysis'],['Impact','Set by account type, here Banking'],['Controls','Ordered: length and patterns first'],['Reduction','80% of the risk is reducible']]})],
+['dk',screen({g:G.dial(97,'#08743a'),k:'14',c:GRN,h:['Improve.','Generate the replacement.'],n:[97,'green',100],lead:'up from 5/100, with a six‑word EFF passphrase.',cap:'Six words from the 7,776-word EFF list',x:`<p class="f k">reject v ≥ ⌊2<sup>k</sup> / size⌋ × size, &ensp;then v mod size</p>`,rail:[['Two modes','Random password or EFF passphrase'],['CSPRNG only','crypto.getRandomValues, never Math.random'],['No modulo bias','Rejection sampling, each word 1 in 7,776']]})],
+['dk',screen({g:G.hash,k:'15',c:NVY,h:['Algorithms.','Honestly classified.'],x:`<div class="kpi"><div style="font-size:92px;font-weight:640;letter-spacing:-.045em;line-height:1.02;white-space:nowrap">Thank you.<br>Questions?</div><p style="font-size:22px;margin-top:38px;white-space:nowrap;max-width:none;letter-spacing:-.02em"><a href="https://github.com/rehmanoncloud9/password-security-lab" target="_blank" rel="noopener" style="color:#1763d6;text-underline-offset:6px">github.com/rehmanoncloud9/password-security-lab</a></p></div>`,cap:'Course concepts · Original logic · Beyond syllabus',rail:[['Course concepts','SHA-256, salting, AES-GCM, attacks'],['Original logic','Pattern detectors, DP segmentation'],['Beyond syllabus','PBKDF2, CSPRNG rejection sampling'],['Verified','Lint, typecheck, tests, canary, build']]})]];
+const st=document.getElementById('stage');
+st.innerHTML=S.map(([c,b],i)=>`<section class="s ${c}" id="s${i+1}">${b}<div class="ft"><span>${i?'Password Security Analyzer · NUST SEECS':'NUST SEECS &nbsp;·&nbsp; Information Security &nbsp;·&nbsp; December 2026'}</span><span>${i+1}</span></div></section>`).join('')+'<div id="bar"></div><div id="zoom"><img alt=""></div>';
+const el=[...st.querySelectorAll('.s')],bar=document.getElementById('bar');
+el.forEach(s=>[...s.querySelectorAll('[data-a],.kpi,.rail>*,.steps>*,.node,.f')].forEach((e,k)=>e.style.setProperty('--d',Math.min(.05+k*.04,.5)+'s')));
+let i=-1;const Z=document.getElementById('zoom'),shut=()=>Z.classList.remove('o'),zoom=p=>{if(p){Z.firstChild.src=p.src;Z.classList.add('o')}};
+function go(n,r){n=Math.max(0,Math.min(S.length-1,n));shut();if(n===i)return;i=n;el.forEach((s,k)=>{s.classList.toggle('on',k===n);s.inert=k!==n});bar.style.transform=`scaleX(${(n+1)/S.length})`;if(!r)history.replaceState(null,'','#'+(n+1))}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`}
+addEventListener('resize',fit);fit();
+const fromHash=()=>go((parseInt(location.hash.slice(1))||1)-1,1);addEventListener('hashchange',fromHash);fromHash();
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(i+1)}
+else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(i-1)}
+else if(k==='Escape')shut();else if(k==='z'||k==='Z')Z.classList.contains('o')?shut():zoom(el[i].querySelector('.pic'));else if(k==='Home')go(0);else if(k==='End')go(99);
+else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('click',e=>{if(Z.classList.contains('o'))return shut();if(e.target.matches('.pic'))return zoom(e.target);if(!e.target.closest('a'))go(i+(e.clientX<innerWidth*.3?-1:1))});
+let wl=0;addEventListener('wheel',e=>{const t=Date.now();if(t-wl<800||Math.abs(e.deltaY)<20)return;wl=t;go(i+(e.deltaY>0?1:-1))},{passive:true});
+</script>
+</body>
+</html>
